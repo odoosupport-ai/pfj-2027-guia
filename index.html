@@ -1,884 +1,1070 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>PFJ 2027 · Guía de Bolsillo (Cías. 7 y 8)</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Playfair Display & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind Config for Custom Palette & Fonts -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            pfj: {
-              bg: '#EAEAEA',
-              white: '#FFFFFF',
-              text: '#141413',
-              gold: '#D4AF37',
-              goldLight: '#FBF6E6',
-              goldDark: '#B59224',
-              muted: '#666660'
-            }
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFJ 2027 · Santa Fe 1 — Compañías 7 y 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
-    /* Custom scrollbar hiding for horizontal day selector */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    :root {
+      --bg: #FFFFFF;
+      --stone: #EAEAEA;
+      --stone-soft: #F5F5F4;
+      --ink: #141413;
+      --muted: #5C5B57;
+      --gold: #D4AF37;
+      --gold-soft: #FBF6E6;
+      --navy: #1A2B4C;
+      --border: #DFDFDD;
+      --ok: #1E6B45;
+      --danger: #9B2C2C;
+      --radius: 14px;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--stone-soft);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--ink);
+    }
+    .brand p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+    .gold-dot { color: var(--gold); }
+    .btn-login {
+      background: var(--stone-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-login:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .btn-login.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-gold {
+      border-left: 4px solid var(--gold);
+      background: linear-gradient(to right, var(--gold-soft), #FFFFFF 45%);
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--stone);
+      color: var(--ink);
+      margin-right: 6px;
+    }
+    .badge-gold { background: var(--gold-soft); color: #7C6008; border: 1px solid #EBD48A; }
+    .badge-navy { background: var(--navy); color: #fff; }
+    .ref-page {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* Pills / Day Selector */
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
-    body {
-      background-color: #EAEAEA;
-      color: #141413;
-      -webkit-tap-highlight-color: transparent;
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
     }
-    /* Smooth accordion transition */
-    .accordion-content {
-      transition: max-height 0.25s ease-out, opacity 0.25s ease-out;
-      max-height: 0;
-      opacity: 0;
+    .pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Schedule list */
+    .sched-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--stone);
+      align-items: start;
+    }
+    .sched-row:last-child { border-bottom: none; }
+    .sched-time { font-size: 0.78rem; font-weight: 600; color: var(--navy); }
+    .sched-title { font-size: 0.88rem; font-weight: 600; }
+    .sched-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* Accordion */
+    .acc-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
       overflow: hidden;
     }
-    .accordion-item.open .accordion-content {
-      max-height: 600px;
-      opacity: 1;
+    .acc-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
     }
-    .accordion-item.open .accordion-chevron {
-      transform: rotate(180deg);
+    .acc-btn:hover { background: var(--stone-soft); }
+    .acc-body {
+      display: none;
+      padding: 0 16px 14px;
+      font-size: 0.86rem;
+      color: #2F2E2B;
+      border-top: 1px solid var(--stone);
+      padding-top: 12px;
     }
-    .accordion-chevron {
-      transition: transform 0.25s ease;
+    .acc-item.open .acc-body { display: block; }
+    .acc-item.open .acc-arrow { transform: rotate(180deg); }
+    .acc-arrow { transition: transform 0.2s ease; font-size: 0.8rem; color: var(--muted); }
+
+    /* Timer */
+    .timer-box {
+      text-align: center;
+      background: var(--stone-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
     }
-    /* Checkbox custom styling */
-    .pfj-checkbox:checked + .pfj-check-label {
-      text-decoration: line-through;
-      color: #787870;
+    .timer-display {
+      font-family: 'Inter', monospace;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 1px;
+      margin: 6px 0;
     }
-    .pfj-checkbox:checked ~ .pfj-check-box {
-      background-color: #D4AF37;
-      border-color: #D4AF37;
+    .timer-label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .pfj-checkbox:checked ~ .pfj-check-box svg {
-      opacity: 1;
+    .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-gold { background: var(--gold); color: var(--ink); border-color: #C29E2B; }
+    .btn-danger { background: #FFF5F5; color: var(--danger); border-color: #FEB2B2; }
+
+    /* Forms & Inputs */
+    label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    input[type="text"], input[type="password"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--bg);
+      color: var(--ink);
+      margin-bottom: 10px;
     }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); }
+
+    /* Checklist */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--stone);
+      font-size: 0.86rem;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--gold); }
+    .check-row.done span { text-decoration: line-through; color: var(--muted); }
+
+    /* Roster */
+    .youth-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      background: var(--stone-soft);
+      border-radius: 9px;
+      margin-bottom: 6px;
+      font-size: 0.86rem;
+    }
+
+    /* Status pill */
+    .sync-status {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--stone);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sync-status.online { background: #E6F4EC; color: var(--ok); }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px max(8px, env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .nav-btn span.ico { font-size: 1.15rem; }
+    .nav-btn.active { color: var(--navy); font-weight: 700; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 19, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg);
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+    }
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      display: none;
+      z-index: 120;
+    }
+    .toast.show { display: block; }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col pb-24">
+<body>
 
-  <!-- HEADER -->
-  <header class="bg-white border-b-2 border-pfj-gold sticky top-0 z-30 shadow-sm">
-    <div class="max-w-xl mx-auto px-4 py-3 text-center">
-      <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-pfj-goldDark mb-0.5">
-        PFJ 2027 · Santa Fe 1
-      </p>
-      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-pfj-text leading-tight">
-        Regocíjate en Cristo
-      </h1>
-      <p class="text-xs text-pfj-muted mt-0.5">
-        Filipenses 4:4 · Guía de bolsillo para consejeros (Cías. 7 y 8)
-      </p>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Regocíjate en Cristo <span class="gold-dot">✦</span></h1>
+        <p>PFJ 2027 · Santa Fe 1 · Compañías 7 y 8</p>
+      </div>
+      <button id="loginOpenBtn" class="btn-login" onclick="openLoginOrPanel()">
+        <span id="loginBtnIcon">🔒</span>
+        <span id="loginBtnText">Acceso</span>
+      </button>
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 max-w-xl w-full mx-auto px-3 sm:px-4 pt-4">
+  <main>
+    <!-- TAB 1: HORARIO -->
+    <section id="tab-horario" class="tab-panel active">
+      <h2 class="section-title">Horario Argentino</h2>
+      <p class="section-sub">Cronograma semanal adaptado para las Compañías 7 y 8.</p>
+      <div class="pills" id="dayPills"></div>
+      <div class="card" id="scheduleList"></div>
+    </section>
 
-    <!-- ========================================== -->
-    <!-- SECCIÓN 1: SEMANA (HORARIO ARGENTINA)      -->
-    <!-- ========================================== -->
-    <section id="tab-semana" class="tab-panel block space-y-4">
-      <!-- Horizontal Day Selector -->
-      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="day-selector">
-        <button data-day="0" class="day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-pfj-text text-white shadow-sm">Día 0</button>
-        <button data-day="1" class="day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-white text-pfj-text border border-gray-300">Lun 1</button>
-        <button data-day="2" class="day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-white text-pfj-text border border-gray-300">Mar 2</button>
-        <button data-day="3" class="day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-white text-pfj-text border border-gray-300">Mié 3</button>
-        <button data-day="4" class="day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-white text-pfj-text border border-gray-300">Jue 4</button>
-        <button data-day="5" class="day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-white text-pfj-text border border-gray-300">Vie 5</button>
-        <button data-day="6" class="day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-white text-pfj-text border border-gray-300">Sáb 6</button>
+    <!-- TAB 2: ACTIVIDADES -->
+    <section id="tab-actividades" class="tab-panel">
+      <h2 class="section-title">Actividades de Compañía</h2>
+      <p class="section-sub">Guía rápida de actividades dirigidas por consejeros y referencias exactas de los manuales.</p>
+
+      <!-- Destacada: Vivir el Evangelio + Temporizador -->
+      <div class="card card-gold">
+        <span class="badge badge-gold">Día 5 · Viernes · 13:45–15:00 h</span>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.18rem; margin-top:6px;">Actividad “Vivir el Evangelio” (75 min)</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin-top:4px;">Todos los consejeros facilitan. Se divide en un grupo por consejero y se rota con el juego <em>La masa</em>.</p>
+
+        <div class="timer-box">
+          <div class="timer-label" id="timerBlockName">Bloque 1: Introducción</div>
+          <div class="timer-display" id="timerDisplay">10:00</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="toggleTimer()" id="timerToggleBtn">Iniciar</button>
+            <button class="btn" onclick="resetTimer()">Reiniciar</button>
+            <button class="btn" onclick="nextTimerBlock()">Siguiente bloque →</button>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn" onclick="setTimerBlock(0)">B1 (10m)</button>
+            <button class="btn" onclick="setTimerBlock(1)">B2 (15m)</button>
+            <button class="btn" onclick="setTimerBlock(2)">B3 (20m)</button>
+            <button class="btn" onclick="setTimerBlock(3)">B4 (20m)</button>
+            <button class="btn" onclick="setTimerBlock(4)">B5 (10m)</button>
+          </div>
+        </div>
+        <div class="ref-page">Ref: Manual para el personal, pág. 146 (orientación) · Manual para el participante, pág. 51 (agenda Día 5).</div>
       </div>
 
-      <!-- Day Card Container -->
-      <div id="schedule-container" class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-        <!-- Populated dynamically via JS -->
+      <div id="activitiesList"></div>
+    </section>
+
+    <!-- TAB 3: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <h2 class="section-title">Checklist de Bolsillo</h2>
+      <p class="section-sub">Tu progreso se guarda automáticamente en este dispositivo.</p>
+      <div class="card" id="checklistContainer"></div>
+      <div style="text-align:right;">
+        <button class="btn" onclick="resetChecklist()">Restablecer checklist</button>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SECCIÓN 2: VIVIR EL EVANGELIO (TEMPORIZADOR)-->
-    <!-- ========================================== -->
-    <section id="tab-vivir" class="tab-panel hidden space-y-4">
-      
-      <!-- Timer Card -->
-      <div class="bg-white rounded-2xl shadow-sm border-2 border-pfj-gold p-4 text-center">
-        <p class="text-[11px] font-bold uppercase tracking-widest text-pfj-goldDark">
-          Viernes · 13:45 a 15:00 h · 75 min
-        </p>
-        <h2 id="timer-block-title" class="font-serif text-xl font-bold text-pfj-text mt-1">
-          1. Introducción
-        </h2>
-        <p id="timer-block-sub" class="text-xs text-pfj-muted">13:45–13:55 (10 min)</p>
+    <!-- TAB 4: FAQ -->
+    <section id="tab-faq" class="tab-panel">
+      <h2 class="section-title">Preguntas Frecuentes (PFJ)</h2>
+      <p class="section-sub">Pautas generales para toda la semana según los manuales oficiales.</p>
+      <div id="faqList"></div>
+    </section>
 
-        <!-- Countdown Display -->
-        <div class="my-4">
-          <div id="timer-display" class="font-serif text-6xl font-bold tracking-tight text-pfj-text tabular-nums">
-            10:00
-          </div>
-          <!-- Progress Bar -->
-          <div class="w-full h-2.5 bg-pfj-bg rounded-full overflow-hidden mt-3">
-            <div id="timer-progress" class="h-full bg-pfj-gold transition-all duration-300" style="width: 100%;"></div>
-          </div>
+    <!-- TAB 5: PANEL PRIVADO (ADMIN O CONSEJERO) -->
+    <section id="tab-panel" class="tab-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <h2 class="section-title" id="panelTitle">Panel Privado</h2>
+          <p class="section-sub" id="panelSub" style="margin-bottom:0;"></p>
         </div>
-
-        <!-- Timer Alert Message (Inline, no alert()) -->
-        <div id="timer-alert" class="hidden mb-3 py-2 px-3 rounded-xl bg-pfj-goldLight border border-pfj-gold text-xs font-semibold text-pfj-text">
-          ¡Tiempo cumplido! Avanza al siguiente bloque.
-        </div>
-
-        <!-- Controls -->
-        <div class="flex items-center justify-center gap-2.5 mb-4">
-          <button id="btn-timer-start" class="flex-1 py-2.5 px-4 rounded-xl bg-pfj-text text-white font-semibold text-sm shadow-sm active:scale-95 transition">
-            Iniciar
-          </button>
-          <button id="btn-timer-pause" class="flex-1 py-2.5 px-4 rounded-xl bg-pfj-bg text-pfj-text font-semibold text-sm border border-gray-300 active:scale-95 transition">
-            Pausar
-          </button>
-          <button id="btn-timer-reset" class="py-2.5 px-4 rounded-xl bg-white text-pfj-text font-semibold text-sm border border-gray-300 active:scale-95 transition">
-            Reiniciar
-          </button>
-        </div>
-
-        <!-- Quick Block Selector -->
-        <div class="grid grid-cols-5 gap-1.5" id="block-selector">
-          <button data-block="0" class="block-btn py-1.5 rounded-lg text-[11px] font-bold bg-pfj-gold text-white">1. Intro</button>
-          <button data-block="1" class="block-btn py-1.5 rounded-lg text-[11px] font-semibold bg-pfj-bg text-pfj-text">2. Relata</button>
-          <button data-block="2" class="block-btn py-1.5 rounded-lg text-[11px] font-semibold bg-pfj-bg text-pfj-text">3. Masa</button>
-          <button data-block="3" class="block-btn py-1.5 rounded-lg text-[11px] font-semibold bg-pfj-bg text-pfj-text">4. Descubre</button>
-          <button data-block="4" class="block-btn py-1.5 rounded-lg text-[11px] font-semibold bg-pfj-bg text-pfj-text">5. Cierre</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="sync-status" id="syncBadge">⏳ Conectando...</span>
+          <button class="btn btn-danger" onclick="logout()">Salir</button>
         </div>
       </div>
 
-      <!-- Step-by-Step Accordion Cards -->
-      <div class="space-y-2.5" id="vivir-steps">
-        <!-- Step 1 -->
-        <div class="accordion-item open bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-          <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left">
-            <div>
-              <span class="text-[11px] font-bold text-pfj-goldDark uppercase tracking-wider">10 min · 13:45–13:55</span>
-              <h3 class="font-serif text-base font-bold text-pfj-text">1. Introducción</h3>
-            </div>
-            <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/90 space-y-2">
-            <p>Reúne a toda la compañía llevando el <strong>estandarte</strong> que hicieron en la Noche de juegos.</p>
-            <p>Explica el propósito de la actividad (recoger a Israel ministrando y conectando con su legado) y divide en <strong>1 grupo por consejero</strong> (Cía. 7: 3 grupos).</p>
+      <!-- Vista ADMIN (auxh / auxm) -->
+      <div id="adminView" style="display:none;">
+        <div class="card card-gold">
+          <h3 style="font-size:1rem; margin-bottom:6px;">📝 Notas del día (Compañías 7 y 8)</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Observaciones de jóvenes, consejeros o pendientes logísticos. Se sincroniza al instante entre Leonel y Ludmila.</p>
+          <label for="adminDaySelect">Día de la semana</label>
+          <select id="adminDaySelect" onchange="renderAdminNotes()">
+            <option value="dia0">Día 0 - Domingo</option>
+            <option value="dia1">Día 1 - Lunes</option>
+            <option value="dia2">Día 2 - Martes</option>
+            <option value="dia3">Día 3 - Miércoles</option>
+            <option value="dia4">Día 4 - Jueves</option>
+            <option value="dia5">Día 5 - Viernes</option>
+            <option value="dia6">Día 6 - Sábado</option>
+          </select>
+          <label for="noteDia">Observaciones del día</label>
+          <textarea id="noteDia" placeholder="Ej: En Cía. 7, revisar apoyo en el recuento..."></textarea>
+
+          <label for="noteReunion">Acuerdos de la reunión nocturna de coordis auxiliares</label>
+          <textarea id="noteReunion" placeholder="Ej: Cambios de sala, anuncios para la reunión de las 06:10 h..."></textarea>
+
+          <div class="btn-row" style="justify-content:flex-start;">
+            <button class="btn btn-primary" onclick="saveAdminNotes()">💾 Guardar y sincronizar</button>
+            <button class="btn btn-gold" onclick="copyWhatsAppSummary()">📲 Copiar resumen para WhatsApp</button>
           </div>
         </div>
 
-        <!-- Step 2 -->
-        <div class="accordion-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-          <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left">
-            <div>
-              <span class="text-[11px] font-bold text-pfj-goldDark uppercase tracking-wider">20 min · 13:55–14:15</span>
-              <h3 class="font-serif text-base font-bold text-pfj-text">2. Relata tu historia</h3>
-            </div>
-            <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/90 space-y-2">
-            <p>Análisis en grupos pequeños con cada consejero.</p>
-            <p class="bg-pfj-goldLight border-l-4 border-pfj-gold p-2.5 rounded-r-lg text-xs">
-              <strong>Clave:</strong> Priorizar la conexión real y el espíritu antes que la cantidad de actividades completadas.
-            </p>
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:6px;">👥 Jóvenes asignados por grupo</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Los nombres que cargues aquí los verá únicamente el consejero que ingrese con la clave de ese grupo.</p>
+          <label for="adminGroupSelect">Seleccionar grupo</label>
+          <select id="adminGroupSelect" onchange="renderAdminYouthList()">
+            <option value="c7g1h">Compañía 7 · Grupo 1 Hombres (clave: c7g1h)</option>
+            <option value="c7g2h">Compañía 7 · Grupo 2 Hombres (clave: c7g2h)</option>
+            <option value="c7g1m">Compañía 7 · Grupo 1 Mujeres (clave: c7g1m)</option>
+            <option value="c8g1h">Compañía 8 · Grupo 1 Hombres (clave: c8g1h)</option>
+            <option value="c8g2h">Compañía 8 · Grupo 2 Hombres (clave: c8g2h)</option>
+            <option value="c8g1m">Compañía 8 · Grupo 1 Mujeres (clave: c8g1m)</option>
+          </select>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="newYouthName" placeholder="Nombre y apellido del joven" style="margin-bottom:0;" />
+            <button class="btn btn-primary" onclick="addYouth()" style="flex:0 0 auto;">Agregar</button>
           </div>
+          <div id="adminYouthList" style="margin-top:12px;"></div>
         </div>
+      </div>
 
-        <!-- Step 3 -->
-        <div class="accordion-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-          <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left">
-            <div>
-              <span class="text-[11px] font-bold text-pfj-goldDark uppercase tracking-wider">20 min · 14:15–14:35</span>
-              <h3 class="font-serif text-base font-bold text-pfj-text">3. Juego "La masa" y rotación</h3>
-            </div>
-            <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/90 space-y-2">
-            <p><strong>15 min de juego + 5 min de transición/rotación.</strong></p>
-            <ul class="list-disc pl-5 space-y-1">
-              <li>Definir límites físicos claros y seguros.</li>
-              <li>Uno o dos "perseguidores" tocan suavemente a otros para formar una <strong>"masa"</strong> (tomados de la mano o entrelazando brazos).</li>
-              <li>Al llegar a <strong>6 personas</strong>, la masa se divide en dos masas de 3.</li>
-              <li>Al final, todas corren a unirse al consejero para formar la <strong>megamasa</strong>.</li>
-            </ul>
-            <p class="bg-pfj-bg p-2.5 rounded-lg text-xs">
-              <strong>Seguridad:</strong> En la variante sin división, cuando la masa llega a 4 o más integrantes deben <strong>caminar rápido sin correr</strong> para no pisar a nadie.
-            </p>
-          </div>
+      <!-- Vista CONSEJERO (c7g1h, c7g2h, c7g1m, c8g1h, c8g2h, c8g1m) -->
+      <div id="counselorView" style="display:none;">
+        <div class="card card-gold">
+          <h3 style="font-size:1rem; margin-bottom:6px;">👥 Mis jóvenes asignados</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Lista actualizada por Leonel y Ludmila (Coordinadores auxiliares).</p>
+          <div id="counselorYouthList"></div>
         </div>
-
-        <!-- Step 4 -->
-        <div class="accordion-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-          <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left">
-            <div>
-              <span class="text-[11px] font-bold text-pfj-goldDark uppercase tracking-wider">20 min · 14:35–14:55</span>
-              <h3 class="font-serif text-base font-bold text-pfj-text">4. Descubre y registra tu historia</h3>
-            </div>
-            <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/90 space-y-2">
-            <p>Coloca el <strong>estandarte al centro</strong>. Por cada acción completada, el joven dibuja un <strong>corazón</strong> atrás (y en el primero escribe su nombre).</p>
-            <p><strong>Plan personal (5 min):</strong> 1 meta general y pasos específicos para continuar al volver a casa. Compartir en parejas.</p>
-            <p class="text-xs text-pfj-muted">
-              <em>Ejemplos del manual:</em> Carta de gratitud a un familiar, Testimonio para tu posteridad, Visita tu historia.
-            </p>
-          </div>
-        </div>
-
-        <!-- Step 5 -->
-        <div class="accordion-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-          <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left">
-            <div>
-              <span class="text-[11px] font-bold text-pfj-goldDark uppercase tracking-wider">5 min · 14:55–15:00</span>
-              <h3 class="font-serif text-base font-bold text-pfj-text">5. Conclusión</h3>
-            </div>
-            <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/90 space-y-2">
-            <p>Reúne a la compañía, <strong>levanta el estandarte</strong> mostrando los nombres de todos, comparte testimonios breves sobre recoger a Israel y termina con una oración.</p>
-          </div>
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:6px;">🗒️ Mis notas de grupo (solo este celular)</h3>
+          <textarea id="counselorLocalNote" placeholder="Anota recordatorios rápidos de tu grupo..."></textarea>
+          <button class="btn btn-primary" onclick="saveCounselorNote()">Guardar nota</button>
         </div>
       </div>
     </section>
-
-    <!-- ========================================== -->
-    <!-- SECCIÓN 3: CHECKLIST (LOCALSTORAGE)        -->
-    <!-- ========================================== -->
-    <section id="tab-checklist" class="tab-panel hidden space-y-4">
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4">
-        <div class="flex items-center justify-between mb-2">
-          <div>
-            <h2 class="font-serif text-xl font-bold text-pfj-text">Checklist del Consejero</h2>
-            <p class="text-xs text-pfj-muted">Tu progreso se guarda automáticamente en este celular.</p>
-          </div>
-          <span id="checklist-count" class="text-sm font-bold text-pfj-goldDark bg-pfj-goldLight px-2.5 py-1 rounded-full">0 / 10</span>
-        </div>
-        <div class="w-full h-2 bg-pfj-bg rounded-full overflow-hidden">
-          <div id="checklist-progress" class="h-full bg-pfj-gold transition-all duration-300" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <div id="checklist-groups" class="space-y-3">
-        <!-- Populated by JS -->
-      </div>
-
-      <div class="text-center pt-2">
-        <button id="btn-reset-checklist" class="text-xs font-semibold text-pfj-muted underline hover:text-pfj-text px-3 py-2">
-          Reiniciar lista de verificación
-        </button>
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- SECCIÓN 4: EQUIPO (CÍAS. 7 Y 8)            -->
-    <!-- ========================================== -->
-    <section id="tab-equipo" class="tab-panel hidden space-y-4">
-      <!-- Coordinadores Auxiliares -->
-      <div class="bg-white rounded-2xl border-2 border-pfj-gold shadow-sm p-4">
-        <p class="text-[11px] font-bold uppercase tracking-widest text-pfj-goldDark">Coordinadores Auxiliares</p>
-        <h2 class="font-serif text-xl font-bold text-pfj-text mt-0.5 mb-2">A cargo de Vivir el Evangelio</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div class="bg-pfj-goldLight rounded-xl p-3 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-pfj-gold text-white font-serif font-bold flex items-center justify-center shrink-0">LM</div>
-            <div>
-              <p class="font-semibold text-sm text-pfj-text">Ludmila Morizon</p>
-              <p class="text-[11px] text-pfj-muted">Coord. Auxiliar</p>
-            </div>
-          </div>
-          <div class="bg-pfj-goldLight rounded-xl p-3 flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-pfj-gold text-white font-serif font-bold flex items-center justify-center shrink-0">LC</div>
-            <div>
-              <p class="font-semibold text-sm text-pfj-text">Leonel Carrera</p>
-              <p class="text-[11px] text-pfj-muted">Coord. Auxiliar</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Compañía 7 -->
-      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-serif text-lg font-bold text-pfj-text">Compañía 7</h3>
-          <span class="text-[11px] font-semibold bg-pfj-bg text-pfj-text px-2.5 py-1 rounded-full">3 consejeros = 3 grupos</span>
-        </div>
-        <ul class="divide-y divide-gray-100 text-sm">
-          <li class="py-2.5 flex items-center gap-3">
-            <span class="w-2 h-2 rounded-full bg-pfj-gold"></span>
-            <span class="font-medium text-pfj-text">Irina Leiva</span>
-          </li>
-          <li class="py-2.5 flex items-center gap-3">
-            <span class="w-2 h-2 rounded-full bg-pfj-gold"></span>
-            <span class="font-medium text-pfj-text">Franco Diaz</span>
-          </li>
-          <li class="py-2.5 flex items-center gap-3">
-            <span class="w-2 h-2 rounded-full bg-pfj-gold"></span>
-            <span class="font-medium text-pfj-text">Yerko Norris</span>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Compañía 8 -->
-      <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="font-serif text-lg font-bold text-pfj-text">Compañía 8</h3>
-          <span class="text-[11px] font-semibold bg-pfj-bg text-pfj-muted px-2.5 py-1 rounded-full">Por completar</span>
-        </div>
-        <ul class="divide-y divide-gray-100 text-sm">
-          <li class="py-2.5 flex items-center gap-3">
-            <span class="w-2 h-2 rounded-full bg-pfj-gold"></span>
-            <span class="font-medium text-pfj-text">Emma Leonello</span>
-          </li>
-          <li class="py-2.5 flex items-center gap-3 text-pfj-muted italic">
-            <span class="w-2 h-2 rounded-full bg-gray-300"></span>
-            <span>(vacante)</span>
-          </li>
-          <li class="py-2.5 flex items-center gap-3 text-pfj-muted italic">
-            <span class="w-2 h-2 rounded-full bg-gray-300"></span>
-            <span>vacante</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- SECCIÓN 5: FAQ (PREGUNTAS FRECUENTES)      -->
-    <!-- ========================================== -->
-    <section id="tab-faq" class="tab-panel hidden space-y-2.5">
-      <div class="mb-2 px-1">
-        <h2 class="font-serif text-xl font-bold text-pfj-text">Preguntas Frecuentes</h2>
-        <p class="text-xs text-pfj-muted">Respuestas rápidas basadas en el Manual y las pautas de la sesión.</p>
-      </div>
-
-      <div class="accordion-item open bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left gap-3">
-          <span class="font-semibold text-sm text-pfj-text">¿Qué pasa si un joven no tiene celular o familiares disponibles en la actividad?</span>
-          <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/85">
-          Ofrécele las alternativas en papel como <strong>“Testimonio para tu posteridad”</strong> o <strong>“Visita tu historia”</strong>.
-        </div>
-      </div>
-
-      <div class="accordion-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left gap-3">
-          <span class="font-semibold text-sm text-pfj-text">¿Qué es más importante: hacer todas las actividades o conectar?</span>
-          <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/85">
-          <strong>Conexión antes que cantidad.</strong> Si logran el objetivo en una actividad, sé flexible.
-        </div>
-      </div>
-
-      <div class="accordion-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left gap-3">
-          <span class="font-semibold text-sm text-pfj-text">¿Cómo es el baile del viernes?</span>
-          <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/85">
-          A las <strong>18:30 (Baile y cena)</strong>. Ya no es formal y los jóvenes se cambian pero <strong>no tienen tiempo de ducharse ni arreglarse antes</strong>.
-        </div>
-      </div>
-
-      <div class="accordion-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <button class="accordion-toggle w-full px-4 py-3.5 flex items-center justify-between text-left gap-3">
-          <span class="font-semibold text-sm text-pfj-text">¿Pueden un consejero y un joven estar solos?</span>
-          <svg class="accordion-chevron w-5 h-5 text-pfj-muted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="accordion-content px-4 pb-4 text-sm text-pfj-text/85">
-          <strong>No.</strong> Nunca un adulto solo con un joven en privado; siempre en espacios públicos o con testigos.
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- FIXED BOTTOM NAVIGATION -->
-  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-40 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
-    <div class="max-w-xl mx-auto grid grid-cols-5 h-16">
-      <button data-tab="semana" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-pfj-goldDark font-semibold">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span class="text-[10px]">Semana</span>
-      </button>
-      <button data-tab="vivir" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-pfj-muted">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span class="text-[10px] leading-tight text-center">Vivir Ev.</span>
-      </button>
-      <button data-tab="checklist" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-pfj-muted">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-        <span class="text-[10px]">Checklist</span>
-      </button>
-      <button data-tab="equipo" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-pfj-muted">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span class="text-[10px]">Equipo</span>
-      </button>
-      <button data-tab="faq" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-pfj-muted">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span class="text-[10px]">FAQ</span>
-      </button>
-    </div>
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="horario" onclick="switchTab('horario')">
+      <span class="ico">📅</span><span>Horario</span>
+    </button>
+    <button class="nav-btn" data-tab="actividades" onclick="switchTab('actividades')">
+      <span class="ico">✨</span><span>Actividades</span>
+    </button>
+    <button class="nav-btn" data-tab="checklist" onclick="switchTab('checklist')">
+      <span class="ico">✅</span><span>Checklist</span>
+    </button>
+    <button class="nav-btn" data-tab="faq" onclick="switchTab('faq')">
+      <span class="ico">❓</span><span>FAQ</span>
+    </button>
+    <button class="nav-btn" data-tab="panel" onclick="openLoginOrPanel()" id="navPanelBtn">
+      <span class="ico">🔒</span><span>Acceso</span>
+    </button>
   </nav>
 
-  <!-- JAVASCRIPT LOGIC -->
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.25rem; margin-bottom:4px;">Acceso Privado</h3>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">Ingresa tu clave de Coordinador Auxiliar o de tu grupo de compañía.</p>
+      <label for="accessKeyInput">Clave de acceso</label>
+      <input type="password" id="accessKeyInput" placeholder="Ej: auxh, auxm, c7g1h..." onkeydown="if(event.key==='Enter') submitLogin()" />
+      <p id="loginError" style="color:var(--danger); font-size:0.78rem; margin-bottom:10px; display:none;">Clave no reconocida. Verifica e intenta de nuevo.</p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn" onclick="closeLoginModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitLogin()">Ingresar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase SDKs (Compat v10 for simple single-file GitHub Pages deploy) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
   <script>
-    // ==========================================
-    // DATA: HORARIO OFICIAL ARGENTINA (DÍA 0–6)
-    // ==========================================
-    const SCHEDULE_DATA = [
+    // =========================================================================
+    // 1. CONFIGURACIÓN FIREBASE (pfj-2027-santafe1)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDuz78C-WYOVxwiydc6F_WYcQ_8C80WPpE",
+      authDomain: "pfj-2027-santafe1.firebaseapp.com",
+      projectId: "pfj-2027-santafe1",
+      storageBucket: "pfj-2027-santafe1.firebasestorage.app",
+      messagingSenderId: "172969845438",
+      appId: "1:172969845438:web:18cf13bf3775ead099b4ef"
+    };
+
+    let db = null;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      setSyncBadge(true, "Nube activa");
+    } catch (e) {
+      setSyncBadge(false, "Modo local");
+    }
+
+    function setSyncBadge(isOnline, text) {
+      const b = document.getElementById("syncBadge");
+      if (!b) return;
+      b.textContent = (isOnline ? "🟢 " : "🟡 ") + text;
+      b.className = "sync-status" + (isOnline ? " online" : "");
+    }
+
+    // =========================================================================
+    // 2. CLAVES Y ROLES
+    // =========================================================================
+    const ACCOUNTS = {
+      auxh:  { role: "admin", label: "Leonel Carrera (Coord. Auxiliar)" },
+      auxm:  { role: "admin", label: "Ludmila Morizon (Coord. Auxiliar)" },
+      c7g1h: { role: "counselor", group: "c7g1h", label: "Compañía 7 · Grupo 1 Hombres" },
+      c7g2h: { role: "counselor", group: "c7g2h", label: "Compañía 7 · Grupo 2 Hombres" },
+      c7g1m: { role: "counselor", group: "c7g1m", label: "Compañía 7 · Grupo 1 Mujeres" },
+      c7m:   { role: "counselor", group: "c7g1m", label: "Compañía 7 · Grupo 1 Mujeres" },
+      c8g1h: { role: "counselor", group: "c8g1h", label: "Compañía 8 · Grupo 1 Hombres" },
+      c8g2h: { role: "counselor", group: "c8g2h", label: "Compañía 8 · Grupo 2 Hombres" },
+      c8g1m: { role: "counselor", group: "c8g1m", label: "Compañía 8 · Grupo 1 Mujeres" },
+      c8m:   { role: "counselor", group: "c8g1m", label: "Compañía 8 · Grupo 1 Mujeres" }
+    };
+
+    let currentSession = JSON.parse(localStorage.getItem("pfj_session") || "null");
+
+    // =========================================================================
+    // 3. DATOS DEL HORARIO (Hora local argentina)
+    // =========================================================================
+    const SCHEDULE = {
+      "Día 0": [
+        ["Por determ.", "Recorrido por las instalaciones", "Coordinadores dirigen · Personal asiste"],
+        ["Por determ.", "Orientación para los consejeros", "Coordinadores dirigen · Auxiliares y consejeros asisten"],
+        ["19:00–20:00", "Mensaje del matrimonio director de sesión", "Matrimonio enseña"],
+        ["20:00–20:45", "Sesión de grupo coord. auxiliares y consejeros", "Coordinadores auxiliares dirigen"],
+        ["20:45–21:45", "Entrevistas y planificación con consejeros adjuntos", "Consejeros dirigen · Auxiliares asisten"]
+      ],
+      "Día 1": [
+        ["07:30–08:20", "Desayuno del personal", "Personal"],
+        ["08:00–08:25", "Reunión de coordinadores y auxiliares", "Coordinación"],
+        ["13:15–14:05", "Almuerzo | Recuento de personas", "Todo el personal"],
+        ["14:10–15:00", "Reúnete con tu consejero", "Consejeros dirigen"],
+        ["15:00–15:35", "Reúnete con tu compañía", "Consejeros dirigen"],
+        ["15:35–15:45", "Nombre y verso cantado de la compañía", "Consejeros"],
+        ["16:00–17:00", "Orientación - Colación", "Coordinadores / Matrimonio"],
+        ["17:00–17:45", "Lección de la noche de hogar", "Consejeros"],
+        ["18:00–19:00", "Juegos de la noche de hogar", "Consejeros"],
+        ["19:00–19:45", "Establecimiento de metas en la noche de hogar", "Consejeros"],
+        ["20:00–20:50", "Cena | Recuento de personas", "Todo el personal"],
+        ["22:20–22:50", "Reflexiona y repasa", "Consejeros"],
+        ["22:50", "Recuento nocturno | Apagar las luces", "Consejeros"]
+      ],
+      "Día 2": [
+        ["06:10–06:40", "Reunión de coord. auxiliares con consejeros", "Auxiliares dirigen"],
+        ["07:15–07:30", "Devocional matutino para participantes", "Participantes / Consejeros"],
+        ["08:30–09:30", "Estudio del Evangelio", "Consejeros (15m enseñanza + 35m personal + 10m compartir)"],
+        ["09:45–10:30", "Devocional matutino (Matrimonio director)", "Coordinadores / Matrimonio"],
+        ["10:45–12:30", "Clases (1er y 2do turno)", "Maestros SEI"],
+        ["12:30–13:30", "Almuerzo | Recuento 13:30", "Todo el personal"],
+        ["13:45–15:30", "Clases (3er y 4to turno)", "Maestros SEI"],
+        ["16:30–17:30", "Preparación del estandarte y versos - Colación", "Consejeros"],
+        ["17:30–17:45", "Repasar pautas para los bailes de PFJ", "Consejeros"],
+        ["18:00–20:00", "Baile", "Todo el personal supervisa"],
+        ["22:20–22:50", "Reflexiona y repasa", "Consejeros"]
+      ],
+      "Día 3": [
+        ["06:10–06:40", "Reunión de coord. auxiliares con consejeros", "Auxiliares dirigen"],
+        ["07:15–07:30", "Devocional matutino para participantes", "Participantes / Consejeros"],
+        ["08:30–09:30", "Estudio del Evangelio", "Consejeros"],
+        ["10:45–12:30", "Actividad Compartir el Evangelio", "Consejeros"],
+        ["13:45–15:30", "Actividad de servicio", "Coord. auxiliar de servicio"],
+        ["16:55–17:30", "Preparación Noche de juegos (Camiseta PFJ)", "Consejeros"],
+        ["17:30–17:45", "Foto de compañía", "Consejeros / Fotógrafo"],
+        ["18:00–19:00", "Noche de juegos y competencia de versos", "Coord. auxiliar / Consejeros"],
+        ["19:15–19:45", "Final de versos cantados", "Todos"],
+        ["22:20–22:50", "Reflexiona y repasa", "Consejeros"]
+      ],
+      "Día 4": [
+        ["06:10–06:40", "Reunión de coord. auxiliares con consejeros", "Auxiliares dirigen"],
+        ["08:30–09:30", "Estudio del Evangelio", "Consejeros"],
+        ["09:40–10:55", "Devocional HJ | Actividad MJ", "Coord. auxiliar / Consejeros"],
+        ["11:05–12:20", "Devocional MJ | Actividad HJ", "Coord. auxiliar / Consejeros"],
+        ["13:45–14:00", "Pautas para el espectáculo de variedades", "Consejeros / Auxiliar"],
+        ["14:10–15:25", "Espectáculo de variedades", "Todos"],
+        ["16:25–16:40", "Análisis sobre la reverencia y el testimonio", "Consejeros"],
+        ["16:55–17:35", "Programa musical", "Todos"],
+        ["17:35–18:15", "Devocional vespertino", "Coordinadores / Matrimonio"],
+        ["18:50–19:50", "Reuniones de testimonios", "Consejeros dirigen en salas"],
+        ["22:20–22:50", "Reflexiona y repasa", "Consejeros"]
+      ],
+      "Día 5": [
+        ["06:10–06:40", "Reunión de coord. auxiliares con consejeros", "Auxiliares dirigen"],
+        ["08:30–09:30", "Estudio del Evangelio", "Consejeros"],
+        ["09:30–10:00", "Repaso del establecimiento de metas", "Consejeros"],
+        ["10:10–10:55", "Devocional matutino (Matrimonio director)", "Coordinadores / Matrimonio"],
+        ["11:05–12:20", "Actividad guía Para la Fortaleza de la Juventud", "Auxiliar presenta / Consejeros guían"],
+        ["13:45–15:00", "Actividad Vivir el Evangelio", "Consejeros dirigen (75 min)"],
+        ["15:00–16:15", "Tiempo libre (empacar)", "Supervisión"],
+        ["16:30–16:45", "Toma de fotografías - Colación", "Consejeros"],
+        ["17:00–17:30", "Mensaje Llévatelo a casa", "Matrimonio director"],
+        ["17:45–18:15", "Llévatelo a casa de la compañía", "Consejeros"],
+        ["18:30–21:00", "Baile y cena", "Todo el personal supervisa"],
+        ["21:00–21:15", "Presentación de diapositivas | Recuento", "Todos"],
+        ["22:50", "Guardia nocturna | Apagar las luces", "Todo el personal"]
+      ],
+      "Día 6": [
+        ["06:30–07:00", "Reunión final del personal", "Coordinadores"],
+        ["07:00–07:30", "Prepararse para partir", "Todos"],
+        ["07:30–08:00", "Revisión de habitaciones y partida", "Consejeros / Auxiliares"]
+      ]
+    };
+
+    const ACTIVITIES = [
       {
-        title: "Día 0 · Domingo",
-        dress: "Ropa de domingo",
-        items: [
-          { time: "Por determinar", desc: "Recorrido por las instalaciones y el recinto / Orientación para consejeros" },
-          { time: "18:00–19:00", desc: "Charla" },
-          { time: "19:00–20:00", desc: "Mensaje del matrimonio director de sesión" },
-          { time: "20:00–20:45", desc: "Reunión de grupo de coordinadores auxiliares y consejeros" },
-          { time: "20:45–21:45", desc: "Entrevistas y planificación con los consejeros adjuntos" },
-          { time: "21:45–22:45", desc: "Cena" }
-        ]
+        title: "Estudio del Evangelio (Diario · 08:30–09:30 h)",
+        body: "Consta de tres partes: (1) Enseñanza formal / análisis en grupo de 15 min dirigida por el consejero, recordando las metas de la compañía; (2) Tiempo de estudio personal de 35 min; (3) Tiempo para compartir de 10 min.",
+        ref: "Ref: Manual para el personal, pág. 146 y sección Día 3."
       },
       {
-        title: "Día 1 · Lunes",
-        dress: "Camiseta del personal de PFJ",
-        items: [
-          { time: "07:30–08:20", desc: "Desayuno del personal" },
-          { time: "08:00–08:25", desc: "Reunión coordinadores y auxiliares" },
-          { time: "08:30–09:15", desc: "Reunión del personal" },
-          { time: "09:15–10:00", desc: "Planificación con consejeros adjuntos" },
-          { time: "09:15–10:50", desc: "Distribución de materiales, check-in y decoración" },
-          { time: "11:00–13:15", desc: "Llegada / Práctica de bailarines / Revisión de habitaciones y equipaje" },
-          { time: "13:15–14:05", desc: "Almuerzo | Recuento de personas" },
-          { time: "14:10–15:00", desc: "Reúnete con tu consejero" },
-          { time: "15:00–15:35", desc: "Reúnete con tu compañía" },
-          { time: "15:35–15:45", desc: "Nombre y verso cantado de la compañía" },
-          { time: "16:00–17:00", desc: "Orientación - Colación" },
-          { time: "17:00–17:45", desc: "Lección de la noche de hogar" },
-          { time: "18:00–19:00", desc: "Juegos de la noche de hogar" },
-          { time: "19:00–19:45", desc: "Establecimiento de metas en la noche de hogar" },
-          { time: "20:00–20:50", desc: "Cena | Recuento de personas" },
-          { time: "20:50–22:20", desc: "Aseo personal (duchas) | Tiempo para meditar | Reunión coordinadores/auxiliares" },
-          { time: "22:20–22:50", desc: "Reflexiona y repasa" },
-          { time: "22:50", desc: "Recuento nocturno | Apagar las luces" }
-        ]
+        title: "Reúnete con tu consejero (Día 1 · 14:10–15:00 h)",
+        body: "Revisión de conducta en actividades de la Iglesia, pulseras, uso responsable de la tecnología, normas de vestir, salud/seguridad y compromiso de no abandonar el recinto.",
+        ref: "Ref: Manual para el participante, pág. 88 · Manual para el personal, pág. 146."
       },
       {
-        title: "Día 2 · Martes",
-        dress: "Camiseta del personal de PFJ",
-        items: [
-          { time: "06:10–06:40", desc: "Reunión de auxiliares con sus consejeros" },
-          { time: "06:40–07:10", desc: "Aseo personal" },
-          { time: "07:15–07:30", desc: "Devocional matutino para participantes" },
-          { time: "07:30–08:20", desc: "Desayuno" },
-          { time: "08:30–09:30", desc: "Estudio del Evangelio" },
-          { time: "09:45–10:30", desc: "Devocional matutino con matrimonio director de sesión" },
-          { time: "10:45–11:30", desc: "Clases primer turno (SEI)" },
-          { time: "11:45–12:30", desc: "Clases segundo turno (SEI)" },
-          { time: "12:30–13:30", desc: "Almuerzo | Ensayo programa musical y variedades" },
-          { time: "13:30", desc: "Reúnete con tu compañía | Recuento de personas" },
-          { time: "13:45–14:30", desc: "Clases tercer turno" },
-          { time: "14:45–15:30", desc: "Clases cuarto turno" },
-          { time: "15:30–16:30", desc: "Ensayo programa musical/variedades | Tiempo libre" },
-          { time: "16:30", desc: "Reúnete con tu compañía | Recuento de personas" },
-          { time: "16:30–17:30", desc: "Preparación del estandarte y versos cantados - Colación" },
-          { time: "17:30–17:45", desc: "Repasar pautas para los bailes de PFJ" },
-          { time: "18:00–20:00", desc: "Baile - Actividades de baile" },
-          { time: "20:00–20:50", desc: "Cena | Recuento de personas" },
-          { time: "20:50–22:20", desc: "Aseo personal (duchas) | Tiempo para meditar" },
-          { time: "22:20–22:50", desc: "Reflexiona y repasa | Reunión coordinadores/auxiliares" },
-          { time: "22:50", desc: "Recuento nocturno | Apagar las luces" }
-        ]
+        title: "Lección, juegos y metas de noche de hogar (Día 1)",
+        body: "Se presenta el lema anual para los jóvenes, se realizan juegos rompehielos con análisis y se fijan las metas de la compañía para toda la semana.",
+        ref: "Ref: Manual para el personal, págs. 146–147."
       },
       {
-        title: "Día 3 · Miércoles",
-        dress: "Camiseta del personal de PFJ",
-        items: [
-          { time: "06:10–06:40", desc: "Reunión de auxiliares con sus consejeros" },
-          { time: "06:40–07:10", desc: "Aseo personal" },
-          { time: "07:15–07:30", desc: "Devocional matutino para participantes" },
-          { time: "07:30–08:20", desc: "Desayuno" },
-          { time: "08:30–09:30", desc: "Estudio del Evangelio" },
-          { time: "09:45–10:30", desc: "Devocional matutino con matrimonio director de sesión" },
-          { time: "10:45–12:30", desc: "Actividad Compartir el Evangelio" },
-          { time: "12:30–13:30", desc: "Almuerzo | Ensayo programa musical y variedades" },
-          { time: "13:30", desc: "Reúnete con tu compañía | Recuento de personas" },
-          { time: "13:45–15:30", desc: "Actividad de servicio" },
-          { time: "15:40–16:40", desc: "Ensayo musical/variedades | Tiempo libre" },
-          { time: "15:45–16:25", desc: "Reunión coordinadores y auxiliares" },
-          { time: "16:40", desc: "Reúnete con tu compañía | Recuento de personas" },
-          { time: "16:55–17:30", desc: "Preparación Noche de juegos (Usar camiseta PFJ) - Colación" },
-          { time: "17:30–17:45", desc: "Foto de compañía" },
-          { time: "18:00–19:00", desc: "Noche de juegos y competencia de versos cantados" },
-          { time: "19:15–19:45", desc: "Final de versos cantados" },
-          { time: "20:00–20:50", desc: "Cena | Recuento de personas" },
-          { time: "20:50–22:20", desc: "Aseo personal | Tiempo para meditar | Reunión coordinadores/auxiliares" },
-          { time: "22:20–22:50", desc: "Reflexiona y repasa" },
-          { time: "22:50", desc: "Recuento nocturno | Apagar las luces" }
-        ]
+        title: "Actividad de Hombres y Mujeres Jóvenes (Día 4)",
+        body: "Un coordinador auxiliar realiza la introducción y los consejeros guían el análisis grupal usando las páginas 66–77 del Manual para el participante sobre el Libro de Mormón y la revelación personal.",
+        ref: "Ref: Manual para el personal (sección Día 3/4) · Manual para el participante, págs. 66–77."
       },
       {
-        title: "Día 4 · Jueves",
-        dress: "Ropa de domingo",
-        items: [
-          { time: "06:10–06:40", desc: "Reunión de auxiliares con sus consejeros" },
-          { time: "06:40–07:10", desc: "Aseo personal" },
-          { time: "07:15–07:30", desc: "Devocional matutino para participantes" },
-          { time: "07:30–08:20", desc: "Desayuno" },
-          { time: "08:30–09:30", desc: "Estudio del Evangelio" },
-          { time: "09:40–10:55", desc: "Devocional HJ / Popurrí | Actividad de Mujeres Jóvenes" },
-          { time: "11:05–12:20", desc: "Devocional MJ / Popurrí | Actividad de Hombres Jóvenes" },
-          { time: "12:30–13:45", desc: "Almuerzo | Ensayo general variedades y musical" },
-          { time: "13:45", desc: "Reúnete con tu compañía en el auditorio | Recuento" },
-          { time: "13:45–14:00", desc: "Pautas para el espectáculo de variedades" },
-          { time: "14:10–15:25", desc: "Espectáculo de variedades" },
-          { time: "15:25–16:25", desc: "Ensayo general musical | Tiempo libre - Colación" },
-          { time: "15:30–16:10", desc: "Reunión coordinadores y auxiliares" },
-          { time: "16:25–16:40", desc: "Análisis sobre la reverencia y el testimonio" },
-          { time: "16:55–17:35", desc: "Programa musical" },
-          { time: "17:35–18:15", desc: "Devocional vespertino" },
-          { time: "18:15–18:20", desc: "Video de Apertura Reunión de Testimonios" },
-          { time: "18:20–18:35", desc: "Escribir el testimonio | Cantar el Popurrí de PFJ" },
-          { time: "18:50–19:50", desc: "Reuniones de testimonios" },
-          { time: "20:00–20:50", desc: "Cena | Recuento de personas" },
-          { time: "20:50–22:20", desc: "Aseo personal | Tiempo para meditar | Reunión coordinadores/auxiliares" },
-          { time: "22:20–22:50", desc: "Reflexiona y repasa" },
-          { time: "22:50", desc: "Recuento nocturno | Apagar las luces" }
-        ]
+        title: "Actividad guía Para la Fortaleza de la Juventud (Día 5)",
+        body: "Un coordinador auxiliar presenta la actividad y los consejeros dirigen la parte de análisis en grupo (15 min para familiarizarse con la guía y 15 min de relatos y análisis).",
+        ref: "Ref: Manual para el personal, pág. 90 · Manual para el participante, págs. 162–169."
       },
       {
-        title: "Día 5 · Viernes",
-        dress: "Camiseta del personal de PFJ",
-        items: [
-          { time: "06:10–06:40", desc: "Reunión de auxiliares con sus consejeros" },
-          { time: "06:40–07:10", desc: "Aseo personal" },
-          { time: "07:15–07:30", desc: "Devocional matutino para participantes" },
-          { time: "07:30–08:30", desc: "Desayuno" },
-          { time: "08:30–09:30", desc: "Estudio del Evangelio" },
-          { time: "09:30–10:00", desc: "Repaso del establecimiento de metas" },
-          { time: "10:10–10:55", desc: "Devocional matutino con matrimonio director de sesión" },
-          { time: "11:05–12:20", desc: "Actividad de la guía Para la Fortaleza de la Juventud" },
-          { time: "12:30–13:30", desc: "Almuerzo" },
-          { time: "13:30", desc: "Reúnete con tu compañía | Recuento de personas" },
-          { time: "13:45–15:00", desc: "Actividad Vivir el Evangelio", highlight: true },
-          { time: "15:00–16:15", desc: "Tiempo libre (los jóvenes deben empacar)" },
-          { time: "15:05–15:45", desc: "Reunión coordinadores y auxiliares" },
-          { time: "16:15", desc: "Reúnete con tu compañía | Recuento de personas" },
-          { time: "16:30–16:45", desc: "Toma de fotografías - Colación" },
-          { time: "17:00–17:30", desc: "Mensaje Llévatelo a casa" },
-          { time: "17:45–18:15", desc: "Mensaje Llévatelo a casa de la compañía" },
-          { time: "18:30–21:00", desc: "Baile y cena (sin tiempo para ducharse antes)" },
-          { time: "21:00–21:15", desc: "Presentación de diapositivas | Recuento de personas" },
-          { time: "21:20–22:50", desc: "Aseo personal (duchas) | Tiempo para meditar | Reunión coordinadores/auxiliares" },
-          { time: "22:50", desc: "Recuento nocturno | Apagar las luces" }
-        ]
-      },
-      {
-        title: "Día 6 · Sábado",
-        dress: "Camiseta del personal de PFJ",
-        items: [
-          { time: "06:30–07:00", desc: "Reunión final del personal" },
-          { time: "07:00–07:30", desc: "Prepararse para partir" },
-          { time: "07:30–08:00", desc: "Revisión de habitaciones | Partida de los participantes" }
-        ]
+        title: "Llévatelo a casa de la compañía (Día 5 · 17:45–18:15 h)",
+        body: "Cierre espiritual de la compañía para repasar lo vivido, escribir metas personales y aplicar la invitación a actuar al volver a casa.",
+        ref: "Ref: Manual para el personal, pág. 197."
       }
     ];
 
-    function renderDay(dayIndex) {
-      const data = SCHEDULE_DATA[dayIndex];
-      const container = document.getElementById('schedule-container');
-      
-      let html = `
-        <div class="bg-pfj-text text-white px-4 py-3 flex items-center justify-between">
+    const FAQS = [
+      {
+        q: "¿Qué hacer con los teléfonos celulares?",
+        a: "Los jóvenes son responsables de sus pertenencias y el personal no debe guardar teléfonos. Se usan solo en momentos apropiados (Escrituras y recursos del Evangelio). Los consejeros deben mantener el suyo en vibración.",
+        ref: "Ref: Manual para el personal, pág. 26 · Manual para el participante, págs. 6–7."
+      },
+      {
+        q: "¿Cómo manejar normas de vestimenta y arreglo personal?",
+        a: "Se invita a los jóvenes a meditar y comprometerse con los principios de la sección “Tu cuerpo es sagrado” de la guía Para la Fortaleza de la Juventud.",
+        ref: "Ref: Manual para el personal, pág. 26 · Manual para el participante, págs. 162–169."
+      },
+      {
+        q: "¿Cuál es el protocolo en dormitorios y con daños/llaves?",
+        a: "No se permite la presencia de participantes en dormitorios del sexo opuesto. Todo daño previo se informa el Día 1 y al final de la sesión se revisan habitaciones y se devuelven las llaves antes de partir.",
+        ref: "Ref: Manual para el personal, págs. 26, 82 y 84."
+      },
+      {
+        q: "¿Qué es la guardia nocturna del Día 5?",
+        a: "Es una mayor supervisión la última noche para asegurar que todos los jóvenes descansen seguros y tengan un cierre espiritual. Los consejeros se ubican en salidas, escaleras y pasillos según turnos.",
+        ref: "Ref: Manual para el personal, pág. 144 y sección Día 5."
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      "Revisar horarios locales de mi compañía para hoy",
+      "Asistir a la reunión de coord. auxiliares con consejeros (06:10 h)",
+      "Preparar los 15 min iniciales del Estudio del Evangelio",
+      "Pasar lista en el recuento del almuerzo (13:30 h) y reportar",
+      "Supervisar puestos en bailes / clases / tiempo libre",
+      "Completar Reflexiona y repasa y recuento nocturno (22:50 h)"
+    ];
+
+    // =========================================================================
+    // 4. RENDER UI
+    // =========================================================================
+    let activeDay = "Día 1";
+    function renderDays() {
+      const pills = document.getElementById("dayPills");
+      pills.innerHTML = Object.keys(SCHEDULE).map(d =>
+        `<button class="pill ${d === activeDay ? 'active' : ''}" onclick="selectDay('${d}')">${d}</button>`
+      ).join("");
+      const list = document.getElementById("scheduleList");
+      list.innerHTML = SCHEDULE[activeDay].map(item => `
+        <div class="sched-row">
+          <div class="sched-time">${item[0]}</div>
           <div>
-            <h2 class="font-serif text-lg font-bold leading-tight">${data.title}</h2>
-            <p class="text-[11px] text-pfj-gold font-medium mt-0.5">${data.dress}</p>
+            <div class="sched-title">${item[1]}</div>
+            <div class="sched-meta">${item[2]}</div>
           </div>
         </div>
-        <div class="divide-y divide-gray-100">
-      `;
-
-      data.items.forEach(item => {
-        if (item.highlight) {
-          html += `
-            <div class="px-4 py-3 bg-pfj-goldLight border-l-4 border-pfj-gold flex gap-3 items-start">
-              <span class="text-xs font-bold text-pfj-goldDark w-24 shrink-0 pt-0.5">${item.time}</span>
-              <span class="text-sm font-bold text-pfj-text leading-snug">${item.desc}</span>
-            </div>
-          `;
-        } else {
-          html += `
-            <div class="px-4 py-2.5 flex gap-3 items-start">
-              <span class="text-xs font-semibold text-pfj-muted w-24 shrink-0 pt-0.5 tabular-nums">${item.time}</span>
-              <span class="text-sm text-pfj-text leading-snug">${item.desc}</span>
-            </div>
-          `;
-        }
-      });
-
-      html += `</div>`;
-      container.innerHTML = html;
-
-      // Update button states
-      document.querySelectorAll('.day-btn').forEach(btn => {
-        if (parseInt(btn.dataset.day) === dayIndex) {
-          btn.className = "day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-pfj-text text-white shadow-sm";
-        } else {
-          btn.className = "day-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-white text-pfj-text border border-gray-300";
-        }
-      });
+      `).join("");
     }
+    function selectDay(d) { activeDay = d; renderDays(); }
 
-    document.querySelectorAll('.day-btn').forEach(btn => {
-      btn.addEventListener('click', () => renderDay(parseInt(btn.dataset.day)));
-    });
-
-    // Initial render
-    renderDay(0);
-
-    // ==========================================
-    // NAVIGATION TABS
-    // ==========================================
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        
-        document.querySelectorAll('.tab-panel').forEach(panel => {
-          panel.classList.add('hidden');
-          panel.classList.remove('block');
-        });
-        document.getElementById(`tab-${target}`).classList.remove('hidden');
-        document.getElementById(`tab-${target}`).classList.add('block');
-
-        document.querySelectorAll('.nav-btn').forEach(b => {
-          b.classList.remove('text-pfj-goldDark', 'font-semibold');
-          b.classList.add('text-pfj-muted');
-        });
-        btn.classList.remove('text-pfj-muted');
-        btn.classList.add('text-pfj-goldDark', 'font-semibold');
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    // ==========================================
-    // ACCORDIONS (VIVIR EL EVANGELIO & FAQ)
-    // ==========================================
-    document.querySelectorAll('.accordion-toggle').forEach(toggle => {
-      toggle.addEventListener('click', () => {
-        toggle.closest('.accordion-item').classList.toggle('open');
-      });
-    });
-
-    // ==========================================
-    // TIMER: VIVIR EL EVANGELIO (5 BLOQUES)
-    // ==========================================
-    const BLOCKS = [
-      { title: "1. Introducción", sub: "13:45–13:55 (10 min)", seconds: 600 },
-      { title: "2. Relata tu historia", sub: "13:55–14:15 (20 min)", seconds: 1200 },
-      { title: "3. Juego \"La masa\" y rotación", sub: "14:15–14:35 (20 min)", seconds: 1200 },
-      { title: "4. Descubre y registra tu historia", sub: "14:35–14:55 (20 min)", seconds: 1200 },
-      { title: "5. Conclusión", sub: "14:55–15:00 (5 min)", seconds: 300 }
-    ];
-
-    let currentBlock = 0;
-    let remainingSeconds = BLOCKS[0].seconds;
-    let timerInterval = null;
-
-    const timerDisplay = document.getElementById('timer-display');
-    const timerProgress = document.getElementById('timer-progress');
-    const timerTitle = document.getElementById('timer-block-title');
-    const timerSub = document.getElementById('timer-block-sub');
-    const timerAlert = document.getElementById('timer-alert');
-
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    function updateTimerUI() {
-      timerDisplay.textContent = formatTime(remainingSeconds);
-      const pct = (remainingSeconds / BLOCKS[currentBlock].seconds) * 100;
-      timerProgress.style.width = `${pct}%`;
-    }
-
-    function selectBlock(index) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      currentBlock = index;
-      remainingSeconds = BLOCKS[index].seconds;
-      timerTitle.textContent = BLOCKS[index].title;
-      timerSub.textContent = BLOCKS[index].sub;
-      timerAlert.classList.add('hidden');
-      updateTimerUI();
-
-      document.querySelectorAll('.block-btn').forEach(btn => {
-        if (parseInt(btn.dataset.block) === index) {
-          btn.className = "block-btn py-1.5 rounded-lg text-[11px] font-bold bg-pfj-gold text-white";
-        } else {
-          btn.className = "block-btn py-1.5 rounded-lg text-[11px] font-semibold bg-pfj-bg text-pfj-text";
-        }
-      });
-    }
-
-    document.getElementById('btn-timer-start').addEventListener('click', () => {
-      if (timerInterval) return;
-      timerAlert.classList.add('hidden');
-      if (remainingSeconds <= 0) remainingSeconds = BLOCKS[currentBlock].seconds;
-      timerInterval = setInterval(() => {
-        if (remainingSeconds > 0) {
-          remainingSeconds--;
-          updateTimerUI();
-        } else {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          timerAlert.classList.remove('hidden');
-        }
-      }, 1000);
-    });
-
-    document.getElementById('btn-timer-pause').addEventListener('click', () => {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    });
-
-    document.getElementById('btn-timer-reset').addEventListener('click', () => {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      remainingSeconds = BLOCKS[currentBlock].seconds;
-      timerAlert.classList.add('hidden');
-      updateTimerUI();
-    });
-
-    document.querySelectorAll('.block-btn').forEach(btn => {
-      btn.addEventListener('click', () => selectBlock(parseInt(btn.dataset.block)));
-    });
-
-    // ==========================================
-    // CHECKLIST (PERSISTENT IN LOCALSTORAGE)
-    // ==========================================
-    const CHECKLIST_KEY = 'pfj2027_checklist_c78';
-    const CHECKLIST_DATA = [
-      {
-        group: "Antes de la conferencia",
-        items: [
-          { id: "c1", text: "Leer “Juventud de Israel” (Pdte. Nelson, junio 2018)" },
-          { id: "c2", text: "Repasar pautas de Vivir el Evangelio y juego “La masa”" }
-        ]
-      },
-      {
-        group: "Día 0 y durante la semana",
-        items: [
-          { id: "c3", text: "Definir punto de reunión de la compañía" },
-          { id: "c4", text: "Coordinar asignaciones con tu consejero adjunto" },
-          { id: "c5", text: "Cuidar el estandarte (se usa el Día 5)" },
-          { id: "c6", text: "Tomar fotos de los jóvenes (sin que se vean claramente los nombres en las tarjetas)" }
-        ]
-      },
-      {
-        group: "Viernes (Día 5)",
-        items: [
-          { id: "c7", text: "Traer el estandarte a las 13:30" },
-          { id: "c8", text: "Confirmar división de grupos (1 grupo por consejero)" },
-          { id: "c9", text: "Recordar que el baile de las 18:30 no es formal y no hay ducha previa" },
-          { id: "c10", text: "Revisar llaves y recuento nocturno (22:50)" }
-        ]
-      }
-    ];
-
-    function getChecklistState() {
-      try {
-        return JSON.parse(localStorage.getItem(CHECKLIST_KEY)) || {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function saveChecklistState(state) {
-      try {
-        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-
-    function updateChecklistProgress() {
-      const state = getChecklistState();
-      const total = CHECKLIST_DATA.reduce((acc, g) => acc + g.items.length, 0);
-      const done = Object.values(state).filter(Boolean).length;
-      document.getElementById('checklist-count').textContent = `${done} / ${total}`;
-      document.getElementById('checklist-progress').style.width = `${(done / total) * 100}%`;
+    function renderAccordions(id, items, isFaq) {
+      document.getElementById(id).innerHTML = items.map((it, i) => `
+        <div class="acc-item" id="${id}-${i}">
+          <button class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span>${isFaq ? it.q : it.title}</span>
+            <span class="acc-arrow">▼</span>
+          </button>
+          <div class="acc-body">
+            <p>${isFaq ? it.a : it.body}</p>
+            <div class="ref-page">${it.ref}</div>
+          </div>
+        </div>
+      `).join("");
     }
 
     function renderChecklist() {
-      const container = document.getElementById('checklist-groups');
-      const state = getChecklistState();
-      let html = '';
-
-      CHECKLIST_DATA.forEach(group => {
-        html += `
-          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4">
-            <h3 class="font-serif text-base font-bold text-pfj-text mb-2.5 border-b border-gray-100 pb-1.5">${group.group}</h3>
-            <div class="space-y-2.5">
-        `;
-        group.items.forEach(item => {
-          const checked = state[item.id] ? 'checked' : '';
-          html += `
-            <label class="flex items-start gap-3 cursor-pointer relative select-none">
-              <input type="checkbox" data-id="${item.id}" class="pfj-checkbox sr-only" ${checked}>
-              <span class="pfj-check-box w-5 h-5 rounded-md border-2 border-gray-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
-                <svg class="w-3.5 h-3.5 text-white opacity-0 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
-              </span>
-              <span class="pfj-check-label text-sm text-pfj-text leading-snug transition-colors">${item.text}</span>
-            </label>
-          `;
-        });
-        html += `</div></div>`;
-      });
-
-      container.innerHTML = html;
-      updateChecklistProgress();
-
-      container.querySelectorAll('.pfj-checkbox').forEach(cb => {
-        cb.addEventListener('change', () => {
-          const newState = getChecklistState();
-          newState[cb.dataset.id] = cb.checked;
-          saveChecklistState(newState);
-          updateChecklistProgress();
-        });
-      });
+      const saved = JSON.parse(localStorage.getItem("pfj_checklist") || "{}");
+      document.getElementById("checklistContainer").innerHTML = CHECKLIST_ITEMS.map((txt, i) => `
+        <label class="check-row ${saved[i] ? 'done' : ''}">
+          <input type="checkbox" ${saved[i] ? 'checked' : ''} onchange="toggleCheck(${i}, this.checked)" />
+          <span>${txt}</span>
+        </label>
+      `).join("");
+    }
+    function toggleCheck(i, val) {
+      const saved = JSON.parse(localStorage.getItem("pfj_checklist") || "{}");
+      saved[i] = val;
+      localStorage.setItem("pfj_checklist", JSON.stringify(saved));
+      renderChecklist();
+    }
+    function resetChecklist() {
+      localStorage.removeItem("pfj_checklist");
+      renderChecklist();
+      showToast("Checklist reiniciado");
     }
 
-    document.getElementById('btn-reset-checklist').addEventListener('click', () => {
-      saveChecklistState({});
-      renderChecklist();
-    });
+    // =========================================================================
+    // 5. TEMPORIZADOR (Vivir el Evangelio - 75 min)
+    // =========================================================================
+    const TIMER_BLOCKS = [
+      { name: "Bloque 1: Introducción", sec: 10 * 60 },
+      { name: "Bloque 2: Análisis inicial", sec: 15 * 60 },
+      { name: "Bloque 3: Rotación 1 (Juego / Taller)", sec: 20 * 60 },
+      { name: "Bloque 4: Rotación 2 (Juego / Taller)", sec: 20 * 60 },
+      { name: "Bloque 5: Cierre y aplicación", sec: 10 * 60 }
+    ];
+    let blockIdx = 0, remaining = TIMER_BLOCKS[0].sec, timerInt = null;
 
+    function updateTimerUI() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+      document.getElementById("timerBlockName").textContent = TIMER_BLOCKS[blockIdx].name;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById("timerToggleBtn");
+      if (timerInt) {
+        clearInterval(timerInt); timerInt = null; btn.textContent = "Reanudar";
+      } else {
+        btn.textContent = "Pausar";
+        timerInt = setInterval(() => {
+          if (remaining > 0) { remaining--; updateTimerUI(); }
+          else { clearInterval(timerInt); timerInt = null; btn.textContent = "Iniciar"; showToast("¡Tiempo terminado!"); }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerInt); timerInt = null;
+      remaining = TIMER_BLOCKS[blockIdx].sec;
+      document.getElementById("timerToggleBtn").textContent = "Iniciar";
+      updateTimerUI();
+    }
+    function setTimerBlock(i) { blockIdx = i; resetTimer(); }
+    function nextTimerBlock() { blockIdx = (blockIdx + 1) % TIMER_BLOCKS.length; resetTimer(); }
+
+    // =========================================================================
+    // 6. NAVEGACIÓN Y LOGIN
+    // =========================================================================
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLoginOrPanel() {
+      if (currentSession) {
+        renderPrivatePanel();
+        switchTab("panel");
+      } else {
+        document.getElementById("loginError").style.display = "none";
+        document.getElementById("accessKeyInput").value = "";
+        document.getElementById("loginModal").classList.add("open");
+        setTimeout(() => document.getElementById("accessKeyInput").focus(), 100);
+      }
+    }
+    function closeLoginModal() { document.getElementById("loginModal").classList.remove("open"); }
+
+    function submitLogin() {
+      const key = document.getElementById("accessKeyInput").value.trim().toLowerCase();
+      const acc = ACCOUNTS[key];
+      if (!acc) {
+        document.getElementById("loginError").style.display = "block";
+        return;
+      }
+      currentSession = { key, ...acc };
+      localStorage.setItem("pfj_session", JSON.stringify(currentSession));
+      closeLoginModal();
+      updateHeaderAuth();
+      renderPrivatePanel();
+      switchTab("panel");
+      showToast("Bienvenido/a: " + acc.label);
+    }
+
+    function logout() {
+      currentSession = null;
+      localStorage.removeItem("pfj_session");
+      updateHeaderAuth();
+      switchTab("horario");
+      showToast("Sesión cerrada");
+    }
+
+    function updateHeaderAuth() {
+      const btn = document.getElementById("loginOpenBtn");
+      const txt = document.getElementById("loginBtnText");
+      const ico = document.getElementById("loginBtnIcon");
+      if (currentSession) {
+        btn.classList.add("active");
+        txt.textContent = currentSession.role === "admin" ? "Admin" : currentSession.group.toUpperCase();
+        ico.textContent = "👤";
+      } else {
+        btn.classList.remove("active");
+        txt.textContent = "Acceso";
+        ico.textContent = "🔒";
+      }
+    }
+
+    // =========================================================================
+    // 7. PANEL PRIVADO (FIRESTORE + RESPALDO LOCAL)
+    // =========================================================================
+    let notesCache = JSON.parse(localStorage.getItem("pfj_admin_notes") || "{}");
+    let youthCache = JSON.parse(localStorage.getItem("pfj_youth_groups") || "{}");
+
+    function renderPrivatePanel() {
+      if (!currentSession) return;
+      document.getElementById("panelTitle").textContent = currentSession.role === "admin" ? "Panel Admin · Auxiliares" : currentSession.label;
+      document.getElementById("panelSub").textContent = currentSession.label;
+      document.getElementById("adminView").style.display = currentSession.role === "admin" ? "block" : "none";
+      document.getElementById("counselorView").style.display = currentSession.role === "counselor" ? "block" : "none";
+
+      if (currentSession.role === "admin") {
+        renderAdminNotes();
+        renderAdminYouthList();
+      } else {
+        renderCounselorYouthList();
+        document.getElementById("counselorLocalNote").value = localStorage.getItem("pfj_cnote_" + currentSession.group) || "";
+      }
+    }
+
+    function renderAdminNotes() {
+      const day = document.getElementById("adminDaySelect").value;
+      const local = notesCache[day] || { dia: "", reunion: "" };
+      document.getElementById("noteDia").value = local.dia || "";
+      document.getElementById("noteReunion").value = local.reunion || "";
+
+      if (db) {
+        db.collection("admin_notes").doc(day).get().then(doc => {
+          if (doc.exists) {
+            const d = doc.data();
+            notesCache[day] = d;
+            localStorage.setItem("pfj_admin_notes", JSON.stringify(notesCache));
+            document.getElementById("noteDia").value = d.dia || "";
+            document.getElementById("noteReunion").value = d.reunion || "";
+          }
+          setSyncBadge(true, "Sincronizado");
+        }).catch(() => setSyncBadge(false, "Respaldo local"));
+      }
+    }
+
+    function saveAdminNotes() {
+      const day = document.getElementById("adminDaySelect").value;
+      const payload = {
+        dia: document.getElementById("noteDia").value,
+        reunion: document.getElementById("noteReunion").value,
+        updatedBy: currentSession.key,
+        updatedAt: new Date().toISOString()
+      };
+      notesCache[day] = payload;
+      localStorage.setItem("pfj_admin_notes", JSON.stringify(notesCache));
+      if (db) {
+        db.collection("admin_notes").doc(day).set(payload)
+          .then(() => { setSyncBadge(true, "Guardado en nube"); showToast("Notas sincronizadas con Firebase"); })
+          .catch(() => { setSyncBadge(false, "Guardado local"); showToast("Sin conexión: guardado localmente"); });
+      } else {
+        showToast("Guardado en este dispositivo");
+      }
+    }
+
+    function copyWhatsAppSummary() {
+      const dayText = document.getElementById("adminDaySelect").selectedOptions[0].text;
+      const d = document.getElementById("noteDia").value.trim() || "(sin notas)";
+      const r = document.getElementById("noteReunion").value.trim() || "(sin notas)";
+      const msg = `*PFJ 2027 · Cías. 7 y 8 — ${dayText}*\n\n📝 *Observaciones del día:*\n${d}\n\n🌙 *Reunión nocturna coord. auxiliares:*\n${r}`;
+      navigator.clipboard.writeText(msg).then(() => showToast("Resumen copiado para WhatsApp"));
+    }
+
+    function renderAdminYouthList() {
+      const grp = document.getElementById("adminGroupSelect").value;
+      const draw = (arr) => {
+        const el = document.getElementById("adminYouthList");
+        if (!arr.length) { el.innerHTML = `<p style="font-size:0.82rem; color:var(--muted);">Aún no hay jóvenes cargados en este grupo.</p>`; return; }
+        el.innerHTML = arr.map((name, i) => `
+          <div class="youth-item">
+            <span>${i + 1}. ${name}</span>
+            <button class="btn btn-danger" style="padding:4px 8px; font-size:0.72rem;" onclick="removeYouth('${grp}', ${i})">Quitar</button>
+          </div>
+        `).join("");
+      };
+      draw(youthCache[grp] || []);
+      if (db) {
+        db.collection("youth_groups").doc(grp).get().then(doc => {
+          if (doc.exists && Array.isArray(doc.data().members)) {
+            youthCache[grp] = doc.data().members;
+            localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache));
+            draw(youthCache[grp]);
+          }
+        }).catch(() => {});
+      }
+    }
+
+    function addYouth() {
+      const grp = document.getElementById("adminGroupSelect").value;
+      const input = document.getElementById("newYouthName");
+      const name = input.value.trim();
+      if (!name) return;
+      const arr = youthCache[grp] ? [...youthCache[grp]] : [];
+      arr.push(name);
+      youthCache[grp] = arr;
+      localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache));
+      input.value = "";
+      renderAdminYouthList();
+      if (db) {
+        db.collection("youth_groups").doc(grp).set({ members: arr })
+          .then(() => showToast("Joven agregado y sincronizado"))
+          .catch(() => showToast("Guardado localmente"));
+      }
+    }
+
+    function removeYouth(grp, idx) {
+      const arr = (youthCache[grp] || []).filter((_, i) => i !== idx);
+      youthCache[grp] = arr;
+      localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache));
+      renderAdminYouthList();
+      if (db) db.collection("youth_groups").doc(grp).set({ members: arr }).catch(() => {});
+    }
+
+    function renderCounselorYouthList() {
+      const grp = currentSession.group;
+      const draw = (arr) => {
+        const el = document.getElementById("counselorYouthList");
+        if (!arr.length) { el.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);">Aún no hay jóvenes asignados a este grupo.</p>`; return; }
+        el.innerHTML = arr.map((name, i) => `<div class="youth-item"><span>${i + 1}. ${name}</span></div>`).join("");
+      };
+      draw(youthCache[grp] || []);
+      if (db) {
+        db.collection("youth_groups").doc(grp).get().then(doc => {
+          if (doc.exists && Array.isArray(doc.data().members)) {
+            youthCache[grp] = doc.data().members;
+            localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache));
+            draw(youthCache[grp]);
+          }
+          setSyncBadge(true, "Actualizado");
+        }).catch(() => setSyncBadge(false, "Respaldo local"));
+      }
+    }
+
+    function saveCounselorNote() {
+      localStorage.setItem("pfj_cnote_" + currentSession.group, document.getElementById("counselorLocalNote").value);
+      showToast("Nota guardada en tu celular");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Init
+    renderDays();
+    renderAccordions("activitiesList", ACTIVITIES, false);
+    renderAccordions("faqList", FAQS, true);
     renderChecklist();
+    updateTimerUI();
+    updateHeaderAuth();
   </script>
 </body>
 </html>
