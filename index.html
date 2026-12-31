@@ -369,9 +369,10 @@
             <option value="c8g1m">Cía. 8 · G1 Mujeres (c8g1m)</option>
           </select>
           <div style="display:flex; gap:8px;">
-            <input type="text" id="adminYouthSearch" class="search-box" placeholder="🔎 Filtrar joven por nombre..." oninput="renderAdminYouthList()" style="margin-top:8px; margin-bottom:6px;" />
+            <input type="text" id="newYouthName" placeholder="Nombre y apellido" style="margin-bottom:0;" />
             <button class="btn btn-primary" onclick="addYouth()">Agregar</button>
           </div>
+          <input type="text" id="adminYouthSearch" class="search-box" placeholder="🔎 Filtrar joven por nombre..." oninput="renderAdminYouthList()" style="margin-top:8px; margin-bottom:6px;" />
           <div id="adminYouthList" style="margin-top:10px;"></div>
         </div>
       </div>
