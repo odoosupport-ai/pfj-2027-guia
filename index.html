@@ -792,7 +792,80 @@
       { k: ["llave", "daño"], r: "Llaves: Día 1 informar daños; Día 6 entregar bolsa de llaves al auxiliar." }
     ];
 
-    let activeDay = "Día 1";
+   let activeDay = "Día 1";
+
+    // Convierte "08:30–09:30 h" o "22:50 h" a minutos desde las 00:00
+    function parseTimeRange(str) {
+      if (!str || str.toLowerCase().includes("por determ")) return null;
+      const matches = str.match(/(\d{1,2}):(\d{2})/g);
+      if (!matches || !matches.length) return null;
+      const toMin = (hhmm) => {
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+      };
+      const start = toMin(matches[0]);
+      const end = matches.length > 1 ? toMin(matches[1]) : start + 30;
+      return { start, end };
+    }
+
+    function updateDashboardNow() {
+      const now = new Date();
+      // Hora real de Argentina (UTC-3)
+      const argStr = now.toLocaleTimeString("es-AR", {
+        timeZone: "America/Argentina/Buenos_Aires",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+      const [h, m] = argStr.split(":").map(Number);
+      const nowMin = h * 60 + m;
+
+      document.getElementById("nowClock").textContent = `${argStr} h · ${activeDay} (AR)`;
+
+      const items = SCHEDULE[activeDay] || [];
+      let current = null;
+      let next = null;
+
+      for (let i = 0; i < items.length; i++) {
+        const range = parseTimeRange(items[i][0]);
+        if (!range) continue;
+        if (nowMin >= range.start && nowMin < range.end) {
+          current = { item: items[i], range };
+          next = items[i + 1] ? { item: items[i + 1], range: parseTimeRange(items[i + 1][0]) } : null;
+          break;
+        }
+        if (nowMin < range.start && !next) {
+          next = { item: items[i], range };
+          break;
+        }
+      }
+
+      const badge = document.getElementById("nowStatusBadge");
+      const title = document.getElementById("nowTitle");
+      const meta = document.getElementById("nowMeta");
+      const nextEl = document.getElementById("nowNext");
+
+      if (current) {
+        const left = current.range.end - nowMin;
+        badge.textContent = `🟢 EN CURSO · faltan ${left} min`;
+        title.textContent = current.item[1];
+        meta.textContent = `${current.item[0]} · ${current.item[2]}`;
+        nextEl.textContent = next ? `Después: ${next.item[1]} (${next.item[0]})` : "Última actividad del día";
+      } else if (next) {
+        const diff = next.range ? next.range.start - nowMin : null;
+        const waitTxt = diff !== null ? (diff >= 60 ? `en ${Math.floor(diff/60)}h ${diff%60}m` : `en ${diff} min`) : "próximamente";
+        badge.textContent = `🟡 PRÓXIMA · ${waitTxt}`;
+        title.textContent = next.item[1];
+        meta.textContent = `${next.item[0]} · ${next.item[2]}`;
+        nextEl.textContent = "Prepará a tu grupo con anticipación";
+      } else {
+        badge.textContent = "🌙 FINALIZADO";
+        title.textContent = `No quedan bloques pendientes en ${activeDay}`;
+        meta.textContent = "Revisá el día siguiente en las pestañas de abajo.";
+        nextEl.textContent = "Filipenses 4:4 · Regocíjate en Cristo";
+      }
+    }
+
     function renderDays() {
       const pills = document.getElementById("dayPills"); pills.textContent = "";
       Object.keys(SCHEDULE).forEach(d => {
@@ -810,10 +883,11 @@
         row.appendChild(t); row.appendChild(info); list.appendChild(row);
       });
       document.getElementById("dayAnnouncements").textContent = DAY_ANNOUNCEMENTS[activeDay] || "";
-      const first = SCHEDULE[activeDay][0];
-      document.getElementById("nowTitle").textContent = `${activeDay}: ${first[1]}`;
-      document.getElementById("nowNext").textContent = `${first[0]} · ${first[2]}`;
+      updateDashboardNow();
     }
+
+    // Actualiza el reloj y el estado de la actividad cada 30 segundos
+    setInterval(updateDashboardNow, 30000);
 
     let activeActDay = "Todos";
     function renderActivities() {
