@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pfj-sf1-v6';
+const CACHE_NAME = 'pfj-sf1-v7';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
