@@ -1023,17 +1023,55 @@
       document.getElementById("counselorView").style.display = currentRole === "counselor" ? "block" : "none";
       if (currentRole === "admin") {
         renderAdminNotes(); renderAdminTasks(); renderAdminYouthList();
+        const ALL_GROUPS = [
+          { id: "c7g1h", label: "Cía. 7 · G1 Hombres" },
+          { id: "c7g2h", label: "Cía. 7 · G2 Hombres" },
+          { id: "c7g1m", label: "Cía. 7 · G1 Mujeres" },
+          { id: "c8g1h", label: "Cía. 8 · G1 Hombres" },
+          { id: "c8g2h", label: "Cía. 8 · G2 Hombres" },
+          { id: "c8g1m", label: "Cía. 8 · G1 Mujeres" }
+        ];
+
         if (!unsubRecuentos) {
           unsubRecuentos = db.collection("recuentos").onSnapshot(snap => {
-            const box = document.getElementById("adminRecuentosList"); box.textContent = "";
-            if (snap.empty) { box.appendChild(el("p", "", "Sin reportes aún.")); return; }
-            snap.forEach(doc => {
-              const d = doc.data();
+            const box = document.getElementById("adminRecuentosList");
+            box.textContent = "";
+            const map = {};
+            snap.forEach(doc => { map[doc.id] = doc.data(); });
+
+            let pendientes = 0;
+            let incidencias = 0;
+
+            ALL_GROUPS.forEach(g => {
+              const d = map[g.id];
               const row = el("div", "youth-item");
-              row.appendChild(el("span", "", `${doc.id.toUpperCase()} · ${d.status} (${d.present ?? "-"}/${d.expected ?? "-"})`));
-              row.appendChild(el("span", "badge badge-gold", `${d.date || ""} ${d.time || ""}`));
+              if (!d) {
+                pendientes++;
+                row.appendChild(el("span", "", `${g.label} (${g.id.toUpperCase()})`));
+                row.appendChild(el("span", "badge badge-gold", "⏳ PENDIENTE"));
+              } else {
+                const isOk = d.status === "Todos presentes";
+                if (!isOk) incidencias++;
+                row.appendChild(el("span", "", `${g.label} · ${d.status} (${d.present ?? "-"}/${d.expected ?? "-"})`));
+                const b = el("span", "badge", `${isOk ? "✅" : "⚠️"} ${d.date || ""} ${d.time || ""}`);
+                if (!isOk) {
+                  b.style.background = "#FFF5F5";
+                  b.style.color = "var(--danger)";
+                  b.style.border = "1px solid #FEB2B2";
+                }
+                row.appendChild(b);
+              }
               box.appendChild(row);
             });
+
+            const summary = el(
+              "div",
+              "tip-box",
+              `Resumen: ${ALL_GROUPS.length - pendientes}/${ALL_GROUPS.length} reportaron · ${pendientes} pendientes · ${incidencias} con incidencia.`
+            );
+            box.prepend(summary);
+          }, () => {
+            setSyncBadge(false, "Error leyendo recuentos");
           });
         }
       } else {
@@ -1047,20 +1085,47 @@
     }
 
     function sendRecuento(status) {
+      if (!currentGroup) return;
+      const present = Number(document.getElementById("recPresent").value);
+      const expected = Number(document.getElementById("recExpected").value);
+
+      if (Number.isNaN(present) || Number.isNaN(expected) || present < 0 || expected <= 0) {
+        showToast("Ingresá números válidos de presentes y total.");
+        return;
+      }
+      if (present > expected) {
+        showToast("Presentes no puede ser mayor al total esperado.");
+        return;
+      }
+
       const now = new Date();
       const payload = {
         status,
-        present: Number(document.getElementById("recPresent").value || 0),
-        expected: Number(document.getElementById("recExpected").value || 0),
+        present,
+        expected,
         date: now.toLocaleDateString("es-AR"),
         time: now.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" })
       };
-      document.getElementById("myRecuentoStatus").textContent = `Enviado: ${status} (${payload.date} ${payload.time})`;
-      db.collection("recuentos").doc(currentGroup).set(payload)
-        .then(() => showToast("Recuento enviado en vivo"))
-        .catch(() => showToast("Guardado offline (se enviará con señal)"));
-    }
 
+      const statusEl = document.getElementById("myRecuentoStatus");
+      statusEl.textContent = "⏳ Enviando recuento...";
+
+      const docRef = db.collection("recuentos").doc(currentGroup);
+      const histRef = docRef.collection("historial").doc();
+
+      Promise.all([
+        docRef.set(payload),
+        histRef.set({ ...payload, sentBy: currentUser.email, createdAt: Date.now() })
+      ])
+        .then(() => {
+          statusEl.textContent = `✅ Confirmado: ${status} (${present}/${expected}) · ${payload.date} ${payload.time}`;
+          showToast("Recuento guardado e historizado");
+        })
+        .catch(() => {
+          statusEl.textContent = "🟡 Pendiente de sincronizar (sin señal). No cierres sesión hasta volver a tener internet.";
+          showToast("Guardado en cola local");
+        });
+    }
     function renderAdminNotes() {
       const day = document.getElementById("adminDaySelect").value;
       db.collection("admin_notes").doc(day).get().then(doc => {
