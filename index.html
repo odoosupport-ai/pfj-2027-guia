@@ -207,10 +207,19 @@
   <main>
     <!-- TAB 1: HORARIO -->
     <section id="tab-horario" class="tab-panel active">
-      <div class="card card-gold">
-        <div style="font-size:0.7rem; font-weight:700; color:var(--gold-dark); text-transform:uppercase; letter-spacing:0.5px;">Ahora / Después</div>
-        <div style="font-size:0.95rem; font-weight:700; margin-top:2px;" id="nowTitle">Seleccioná el día actual</div>
-        <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;" id="nowNext">Filipenses 4:4 · Horario argentino</div>
+      <div class="card card-gold" id="dashboardNowCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="badge badge-gold" id="nowStatusBadge">⏳ Calculando...</span>
+          <span style="font-size:0.74rem; color:var(--muted); font-weight:600;" id="nowClock">--:-- h (AR)</span>
+        </div>
+        <div style="font-size:1.05rem; font-weight:700; margin-top:6px; color:var(--ink);" id="nowTitle">Cargando actividad...</div>
+        <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;" id="nowMeta"></div>
+        <div style="font-size:0.8rem; color:var(--gold-dark); font-weight:600; margin-top:6px; padding-top:6px; border-top:1px solid var(--gold-border);" id="nowNext"></div>
+        <div class="btn-row" style="justify-content:flex-start; margin-top:10px;">
+          <button class="btn btn-primary" onclick="switchTab('actividades')">⏱️ Temporizador</button>
+          <button class="btn btn-gold" onclick="openLoginOrPanel()">📋 Recuento / Panel</button>
+          <button class="btn" onclick="switchTab('checklist'); renderChecklist();">✅ Tareas</button>
+        </div>
       </div>
 
       <h2 class="section-title">Horario Argentino</h2>
