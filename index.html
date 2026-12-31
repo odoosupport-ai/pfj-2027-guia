@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1A2B4C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>PFJ 2027 · Santa Fe 1 — Compañías 7 y 8</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +31,7 @@
       background: var(--stone-soft);
       color: var(--ink);
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 90px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -49,12 +51,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .brand h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
     .brand p { font-size: 0.72rem; color: var(--muted); }
     .gold-dot { color: var(--gold); }
     .btn-login {
@@ -78,19 +75,10 @@
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-    .card-gold {
-      border-left: 4px solid var(--gold);
-      background: linear-gradient(to right, var(--gold-soft), #FFFFFF 45%);
-    }
+    .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
+    .card-gold { border-left: 4px solid var(--gold); background: linear-gradient(to right, var(--gold-soft), #FFFFFF 45%); }
     .section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; margin-bottom: 4px; }
-    .section-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .section-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
     .badge {
       display: inline-block;
       font-size: 0.68rem;
@@ -103,17 +91,29 @@
       margin-bottom: 4px;
     }
     .badge-gold { background: var(--gold-soft); color: #7C6008; border: 1px solid #EBD48A; }
-    .badge-navy { background: var(--navy); color: #fff; }
     .ref-page { font-size: 0.72rem; color: var(--muted); font-style: italic; margin-top: 8px; }
-
-    .pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
+    .tip-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid #EBD48A;
+      font-size: 0.8rem;
+      color: #4A3A05;
     }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.86rem;
+      background: var(--bg);
+      margin-bottom: 12px;
+    }
+    .search-box:focus { outline: none; border-color: var(--gold); }
+
+    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
       flex: 0 0 auto;
@@ -127,26 +127,13 @@
     }
     .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .sched-row {
-      display: grid;
-      grid-template-columns: 98px 1fr;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--stone);
-      align-items: start;
-    }
+    .sched-row { display: grid; grid-template-columns: 98px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--stone); align-items: start; }
     .sched-row:last-child { border-bottom: none; }
     .sched-time { font-size: 0.78rem; font-weight: 600; color: var(--navy); }
     .sched-title { font-size: 0.88rem; font-weight: 600; }
     .sched-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
-    .acc-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
+    .acc-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
     .acc-btn {
       width: 100%;
       background: none;
@@ -163,13 +150,7 @@
       cursor: pointer;
     }
     .acc-btn:hover { background: var(--stone-soft); }
-    .acc-body {
-      display: none;
-      padding: 12px 15px 14px;
-      font-size: 0.85rem;
-      color: #2F2E2B;
-      border-top: 1px solid var(--stone);
-    }
+    .acc-body { display: none; padding: 12px 15px 14px; font-size: 0.85rem; color: #2F2E2B; border-top: 1px solid var(--stone); }
     .acc-item.open .acc-body { display: block; }
     .acc-item.open .acc-arrow { transform: rotate(180deg); }
     .acc-arrow { transition: transform 0.2s ease; font-size: 0.8rem; color: var(--muted); flex-shrink: 0; }
@@ -187,7 +168,10 @@
     }
     .block-list li strong { color: var(--navy); }
 
-    /* Universal Timer */
+    table.simple-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
+    table.simple-tbl th, table.simple-tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--stone); }
+    table.simple-tbl th { font-weight: 700; color: var(--navy); background: var(--stone-soft); }
+
     .timer-sticky {
       position: sticky;
       top: 62px;
@@ -198,14 +182,7 @@
     }
     .timer-box { text-align: center; padding: 6px 0; }
     .timer-act-title { font-size: 0.78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; }
-    .timer-display {
-      font-family: 'Inter', monospace;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: 1px;
-      margin: 2px 0;
-    }
+    .timer-display { font-family: 'Inter', monospace; font-size: 2.2rem; font-weight: 700; color: var(--navy); letter-spacing: 1px; margin: 2px 0; }
     .timer-label { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
     .btn {
@@ -220,6 +197,7 @@
     }
     .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
     .btn-gold { background: var(--gold); color: var(--ink); border-color: #C29E2B; }
+    .btn-ok { background: #E6F4EC; color: var(--ok); border-color: #9AD4B5; }
     .btn-danger { background: #FFF5F5; color: var(--danger); border-color: #FEB2B2; }
     .btn-pill-active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
@@ -235,49 +213,21 @@
       color: var(--ink);
       margin-bottom: 10px;
     }
-    textarea { min-height: 92px; resize: vertical; }
+    textarea { min-height: 86px; resize: vertical; }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); }
 
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--stone);
-      font-size: 0.86rem;
-    }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--stone); font-size: 0.86rem; }
     .check-row:last-child { border-bottom: none; }
     .check-row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--gold); }
     .check-row.done span { text-decoration: line-through; color: var(--muted); }
 
-    .youth-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 12px;
-      background: var(--stone-soft);
-      border-radius: 9px;
-      margin-bottom: 6px;
-      font-size: 0.86rem;
-    }
-
-    .sync-status {
-      font-size: 0.72rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--stone);
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .youth-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; background: var(--stone-soft); border-radius: 9px; margin-bottom: 6px; font-size: 0.85rem; }
+    .sync-status { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: var(--stone); color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
     .sync-status.online { background: #E6F4EC; color: var(--ok); }
 
     nav.bottom-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       background: var(--bg);
       border-top: 1px solid var(--border);
       display: flex;
@@ -302,38 +252,56 @@
     .nav-btn span.ico { font-size: 1.15rem; }
     .nav-btn.active { color: var(--navy); font-weight: 700; }
 
-    .modal-backdrop {
+    .chat-fab {
       position: fixed;
-      inset: 0;
-      background: rgba(20, 20, 19, 0.52);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--bg);
-      border-radius: 16px;
-      max-width: 400px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
-    }
-    .toast {
-      position: fixed;
+      right: 16px;
       bottom: 78px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
+      background: var(--navy);
       color: #fff;
-      padding: 9px 16px;
+      border: 2px solid var(--gold);
       border-radius: 999px;
-      font-size: 0.8rem;
-      display: none;
-      z-index: 120;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(26,43,76,0.28);
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+    .chat-drawer {
+      position: fixed;
+      right: 16px;
+      bottom: 132px;
+      width: min(360px, calc(100vw - 32px));
+      height: 430px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 60;
+    }
+    .chat-drawer.open { display: flex; }
+    .chat-head { background: var(--navy); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600; }
+    .chat-head button { background: none; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+    .chat-msgs { flex: 1; overflow-y: auto; padding: 12px; background: var(--stone-soft); display: flex; flex-direction: column; gap: 8px; }
+    .msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; font-size: 0.82rem; line-height: 1.45; }
+    .msg-bot { background: var(--bg); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg-user { background: var(--navy); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .chat-quick { display: flex; gap: 5px; overflow-x: auto; padding: 6px 10px; background: var(--bg); border-top: 1px solid var(--stone); scrollbar-width: none; }
+    .chat-quick::-webkit-scrollbar { display: none; }
+    .chat-chip { flex: 0 0 auto; font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--stone-soft); cursor: pointer; }
+    .chat-input-row { display: flex; gap: 6px; padding: 8px; background: var(--bg); border-top: 1px solid var(--border); }
+    .chat-input-row input { margin-bottom: 0; padding: 8px 10px; font-size: 0.82rem; border-radius: 999px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 19, 0.52); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--bg); border-radius: 16px; max-width: 400px; width: 100%; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.18); }
+    .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; display: none; z-index: 120; }
     .toast.show { display: block; }
   </style>
 </head>
@@ -355,23 +323,37 @@
   <main>
     <!-- TAB 1: HORARIO -->
     <section id="tab-horario" class="tab-panel active">
+      <div class="card card-gold" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:0.72rem; font-weight:700; color:var(--navy); text-transform:uppercase;">Acceso rápido</div>
+          <div style="font-size:0.9rem; font-weight:600;" id="nowQuickLabel">¿Qué sigue ahora? Toca para ir al bloque del día.</div>
+        </div>
+        <button class="btn btn-gold" onclick="jumpToNow()">Ir al horario →</button>
+      </div>
+
       <h2 class="section-title">Horario Argentino</h2>
       <p class="section-sub">Cronograma semanal completo para las Compañías 7 y 8.</p>
       <div class="pills" id="dayPills"></div>
       <div class="card" id="scheduleList"></div>
+
+      <!-- Anuncios sugeridos del día -->
+      <div class="card">
+        <h3 style="font-size:0.98rem; margin-bottom:4px;">📣 Anuncios sugeridos del día</h3>
+        <div id="dayAnnouncements" style="font-size:0.84rem; color:#2F2E2B;"></div>
+        <div class="ref-page">Ref: Manual para el personal, págs. 45 y 54.</div>
+      </div>
     </section>
 
-    <!-- TAB 2: ACTIVIDADES (36 actividades marcadas SÍ + Temporizador universal) -->
+    <!-- TAB 2: ACTIVIDADES -->
     <section id="tab-actividades" class="tab-panel">
       <h2 class="section-title">Actividades por Bloques</h2>
-      <p class="section-sub">Las 36 actividades seleccionadas del Excel, con sus bloques de tiempo y páginas de referencia.</p>
+      <p class="section-sub">Las 36 actividades seleccionadas del Excel, con temporizador universal y tips de transición.</p>
 
-      <!-- Temporizador Universal -->
       <div class="card timer-sticky">
         <div class="timer-box">
           <div class="timer-act-title" id="timerActTitle">Vivir el Evangelio · Día 5</div>
           <div class="timer-display" id="timerDisplay">10:00</div>
-          <div class="timer-label" id="timerBlockName">Bloque 1: Introducción</div>
+          <div class="timer-label" id="timerBlockName">B1: Introducción (10 min)</div>
           <div class="btn-row">
             <button class="btn btn-primary" onclick="toggleTimer()" id="timerToggleBtn">Iniciar</button>
             <button class="btn" onclick="resetTimer()">Reiniciar</button>
@@ -381,18 +363,38 @@
         </div>
       </div>
 
-      <!-- Filtros por día -->
+      <input type="text" id="actSearch" class="search-box" placeholder="🔎 Buscar actividad (ej: estandarte, Estudio, baile, metas)..." oninput="renderActivities()" />
       <div class="pills" id="actDayPills"></div>
       <div id="activitiesList"></div>
     </section>
 
-    <!-- TAB 3: CHECKLIST -->
+    <!-- TAB 3: CHECKLIST PERSONALIZADO POR ROL -->
     <section id="tab-checklist" class="tab-panel">
-      <h2 class="section-title">Checklist de Bolsillo</h2>
-      <p class="section-sub">Tu progreso se guarda automáticamente en este dispositivo.</p>
+      <h2 class="section-title" id="checklistTitle">Checklist de Bolsillo</h2>
+      <p class="section-sub" id="checklistSub">Inicia sesión con tu clave (auxh, auxm, c7g1h...) para ver tus tareas personalizadas.</p>
+
+      <!-- Tareas asignadas por Admin (solo se muestra si es consejero logueado) -->
+      <div class="card card-gold" id="assignedTasksCard" style="display:none;">
+        <h3 style="font-size:0.98rem; margin-bottom:6px;">📌 Mis tareas asignadas (en vivo)</h3>
+        <div id="myAssignedTasksList"></div>
+      </div>
+
+      <!-- Checklist del rol -->
       <div class="card" id="checklistContainer"></div>
+
+      <!-- Tabla de puestos de baile -->
+      <div class="card">
+        <h3 style="font-size:0.98rem; margin-bottom:4px;">💃 Puestos de Baile (Día 2 y Día 5)</h3>
+        <p style="font-size:0.78rem; color:var(--muted);">Asignaciones de supervisión para las Compañías 7 y 8.</p>
+        <table class="simple-tbl" id="dancePostsTable">
+          <thead><tr><th>Puesto</th><th>Grupo / Responsable</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="ref-page">Ref: Manual para el personal, págs. 14 y 84.</div>
+      </div>
+
       <div style="text-align:right;">
-        <button class="btn" onclick="resetChecklist()">Restablecer checklist</button>
+        <button class="btn" onclick="resetChecklist()">Restablecer mis tildes</button>
       </div>
     </section>
 
@@ -400,10 +402,11 @@
     <section id="tab-faq" class="tab-panel">
       <h2 class="section-title">Preguntas Frecuentes (PFJ)</h2>
       <p class="section-sub">Pautas generales para toda la semana según los manuales oficiales.</p>
+      <input type="text" id="faqSearch" class="search-box" placeholder="🔎 Buscar en FAQ (ej: celulares, llaves, comedor, diapositivas)..." oninput="renderFaq()" />
       <div id="faqList"></div>
     </section>
 
-    <!-- TAB 5: PANEL PRIVADO (ADMIN O CONSEJERO) -->
+    <!-- TAB 5: PANEL PRIVADO -->
     <section id="tab-panel" class="tab-panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <div>
@@ -416,10 +419,10 @@
         </div>
       </div>
 
+      <!-- ADMIN (auxh / auxm) -->
       <div id="adminView" style="display:none;">
         <div class="card card-gold">
           <h3 style="font-size:1rem; margin-bottom:6px;">📝 Notas del día (Compañías 7 y 8)</h3>
-          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Sincronizadas al instante entre Leonel y Ludmila vía Firebase.</p>
           <label for="adminDaySelect">Día de la semana</label>
           <select id="adminDaySelect" onchange="renderAdminNotes()">
             <option value="dia0">Día 0 - Domingo</option>
@@ -433,24 +436,65 @@
           <label for="noteDia">Observaciones del día</label>
           <textarea id="noteDia" placeholder="Ej: En Cía. 7, revisar apoyo en el recuento..."></textarea>
           <label for="noteReunion">Acuerdos de la reunión nocturna de coordis auxiliares</label>
-          <textarea id="noteReunion" placeholder="Ej: Cambios de sala, anuncios para la reunión de las 06:10 h..."></textarea>
+          <textarea id="noteReunion" placeholder="Ej: Cambios de sala, anuncios para las 06:10 h..."></textarea>
           <div class="btn-row" style="justify-content:flex-start;">
             <button class="btn btn-primary" onclick="saveAdminNotes()">💾 Guardar y sincronizar</button>
-            <button class="btn btn-gold" onclick="copyWhatsAppSummary()">📲 Copiar resumen para WhatsApp</button>
+            <button class="btn btn-gold" onclick="copyWhatsAppSummary()">📲 Copiar resumen WhatsApp</button>
           </div>
         </div>
 
+        <!-- Asignar tareas al Checklist de cada grupo -->
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:6px;">📌 Asignar tareas al Checklist por grupo</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Lo que cargues aquí aparecerá arriba de todo en el Checklist de ese consejero.</p>
+          <label for="assignGroupSelect">Grupo / Consejero</label>
+          <select id="assignGroupSelect" onchange="renderAdminTasks()">
+            <option value="c7g1h">Compañía 7 · Grupo 1 Hombres (c7g1h)</option>
+            <option value="c7g2h">Compañía 7 · Grupo 2 Hombres (c7g2h)</option>
+            <option value="c7g1m">Compañía 7 · Grupo 1 Mujeres (c7g1m)</option>
+            <option value="c8g1h">Compañía 8 · Grupo 1 Hombres (c8g1h)</option>
+            <option value="c8g2h">Compañía 8 · Grupo 2 Hombres (c8g2h)</option>
+            <option value="c8g1m">Compañía 8 · Grupo 1 Mujeres (c8g1m)</option>
+          </select>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="newTaskInput" placeholder="Ej: Dirigir Estudio del Evangelio Día 3" style="margin-bottom:0;" />
+            <button class="btn btn-primary" onclick="addGroupTask()" style="flex:0 0 auto;">Asignar</button>
+          </div>
+          <div id="adminTasksList" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- Estado de recuentos -->
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:6px;">📋 Estado de Recuentos (reportes rápidos)</h3>
+          <div id="adminRecuentosList"><p style="font-size:0.82rem; color:var(--muted);">Aún no hay reportes de recuento hoy.</p></div>
+        </div>
+
+        <!-- Observación de consejeros -->
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:6px;">👁️ Checklist de Observación de Consejeros</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Preguntas clave: ¿Cómo cree que le fue? ¿Cómo reaccionaron los jóvenes? ¿Qué salió bien? ¿Qué mejorar?</p>
+          <div id="obsChecklist"></div>
+        </div>
+
+        <!-- Notas de agradecimiento -->
+        <div class="card">
+          <h3 style="font-size:1rem; margin-bottom:6px;">💛 Notas de agradecimiento (Día 1 al 6)</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">Anota personas a agradecer al final de la sesión (matrimonio director, maestros, comedor, limpieza).</p>
+          <textarea id="thanksNote" placeholder="Ej: Personal del comedor, Hermano Pérez (audiovisuales)..."></textarea>
+          <button class="btn btn-primary" onclick="saveThanksNote()">Guardar agradecimientos</button>
+        </div>
+
+        <!-- Jóvenes asignados -->
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:6px;">👥 Jóvenes asignados por grupo</h3>
-          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Cada consejero ve únicamente su grupo al ingresar con su clave.</p>
           <label for="adminGroupSelect">Seleccionar grupo</label>
           <select id="adminGroupSelect" onchange="renderAdminYouthList()">
-            <option value="c7g1h">Compañía 7 · Grupo 1 Hombres (clave: c7g1h)</option>
-            <option value="c7g2h">Compañía 7 · Grupo 2 Hombres (clave: c7g2h)</option>
-            <option value="c7g1m">Compañía 7 · Grupo 1 Mujeres (clave: c7g1m)</option>
-            <option value="c8g1h">Compañía 8 · Grupo 1 Hombres (clave: c8g1h)</option>
-            <option value="c8g2h">Compañía 8 · Grupo 2 Hombres (clave: c8g2h)</option>
-            <option value="c8g1m">Compañía 8 · Grupo 1 Mujeres (clave: c8g1m)</option>
+            <option value="c7g1h">Compañía 7 · Grupo 1 Hombres (c7g1h)</option>
+            <option value="c7g2h">Compañía 7 · Grupo 2 Hombres (c7g2h)</option>
+            <option value="c7g1m">Compañía 7 · Grupo 1 Mujeres (c7g1m)</option>
+            <option value="c8g1h">Compañía 8 · Grupo 1 Hombres (c8g1h)</option>
+            <option value="c8g2h">Compañía 8 · Grupo 2 Hombres (c8g2h)</option>
+            <option value="c8g1m">Compañía 8 · Grupo 1 Mujeres (c8g1m)</option>
           </select>
           <div style="display:flex; gap:8px;">
             <input type="text" id="newYouthName" placeholder="Nombre y apellido del joven" style="margin-bottom:0;" />
@@ -460,10 +504,20 @@
         </div>
       </div>
 
+      <!-- CONSEJERO -->
       <div id="counselorView" style="display:none;">
         <div class="card card-gold">
+          <h3 style="font-size:1rem; margin-bottom:6px;">📣 Reporte rápido de recuento</h3>
+          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Envía el estado actual de tu grupo directo al Panel de Leonel y Ludmila.</p>
+          <div class="btn-row" style="justify-content:flex-start;">
+            <button class="btn btn-ok" onclick="sendRecuento('Todos presentes')">✅ Todos presentes</button>
+            <button class="btn btn-danger" onclick="sendRecuento('Falta 1 o más (revisar)')">⚠️ Falta alguien</button>
+          </div>
+          <p id="myRecuentoStatus" style="font-size:0.76rem; color:var(--muted); margin-top:8px;"></p>
+        </div>
+
+        <div class="card">
           <h3 style="font-size:1rem; margin-bottom:6px;">👥 Mis jóvenes asignados</h3>
-          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Lista actualizada por Leonel y Ludmila.</p>
           <div id="counselorYouthList"></div>
         </div>
         <div class="card">
@@ -475,22 +529,35 @@
     </section>
   </main>
 
+  <!-- Mini-Chat Offline -->
+  <button class="chat-fab" onclick="toggleChat()">💬 Ayuda PFJ</button>
+  <div class="chat-drawer" id="chatDrawer">
+    <div class="chat-head">
+      <span>🤖 Ayuda PFJ (Offline)</span>
+      <button onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg msg-bot">¡Hola! Soy tu asistente offline de los manuales de PFJ. Pregúntame sobre <strong>estandartes, Estudio del Evangelio, baile, llaves, celulares, recuento, diapositivas</strong> o cualquier actividad.</div>
+    </div>
+    <div class="chat-quick">
+      <button class="chat-chip" onclick="quickAsk('estandarte')">Estandartes</button>
+      <button class="chat-chip" onclick="quickAsk('estudio del evangelio')">Estudio</button>
+      <button class="chat-chip" onclick="quickAsk('baile')">Baile</button>
+      <button class="chat-chip" onclick="quickAsk('llaves')">Llaves</button>
+      <button class="chat-chip" onclick="quickAsk('recuento')">Recuento</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Escribe tu duda..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="btn btn-primary" onclick="sendChat()" style="border-radius:999px;">Enviar</button>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="horario" onclick="switchTab('horario')">
-      <span class="ico">📅</span><span>Horario</span>
-    </button>
-    <button class="nav-btn" data-tab="actividades" onclick="switchTab('actividades')">
-      <span class="ico">✨</span><span>Actividades</span>
-    </button>
-    <button class="nav-btn" data-tab="checklist" onclick="switchTab('checklist')">
-      <span class="ico">✅</span><span>Checklist</span>
-    </button>
-    <button class="nav-btn" data-tab="faq" onclick="switchTab('faq')">
-      <span class="ico">❓</span><span>FAQ</span>
-    </button>
-    <button class="nav-btn" data-tab="panel" onclick="openLoginOrPanel()" id="navPanelBtn">
-      <span class="ico">🔒</span><span>Acceso</span>
-    </button>
+    <button class="nav-btn active" data-tab="horario" onclick="switchTab('horario')"><span class="ico">📅</span><span>Horario</span></button>
+    <button class="nav-btn" data-tab="actividades" onclick="switchTab('actividades')"><span class="ico">✨</span><span>Actividades</span></button>
+    <button class="nav-btn" data-tab="checklist" onclick="switchTab('checklist'); renderChecklist();"><span class="ico">✅</span><span>Checklist</span></button>
+    <button class="nav-btn" data-tab="faq" onclick="switchTab('faq')"><span class="ico">❓</span><span>FAQ</span></button>
+    <button class="nav-btn" data-tab="panel" onclick="openLoginOrPanel()" id="navPanelBtn"><span class="ico">🔒</span><span>Acceso</span></button>
   </nav>
 
   <div class="modal-backdrop" id="loginModal">
@@ -513,9 +580,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
-    // =========================================================================
-    // 1. FIREBASE (pfj-2027-santafe1)
-    // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyDuz78C-WYOVxwiydc6F_WYcQ_8C80WPpE",
       authDomain: "pfj-2027-santafe1.firebaseapp.com",
@@ -524,15 +588,9 @@
       messagingSenderId: "172969845438",
       appId: "1:172969845438:web:18cf13bf3775ead099b4ef"
     };
-
     let db = null;
-    try {
-      firebase.initializeApp(firebaseConfig);
-      db = firebase.firestore();
-      setSyncBadge(true, "Nube activa");
-    } catch (e) {
-      setSyncBadge(false, "Modo local");
-    }
+    try { firebase.initializeApp(firebaseConfig); db = firebase.firestore(); setSyncBadge(true, "Nube activa"); }
+    catch (e) { setSyncBadge(false, "Modo local"); }
     function setSyncBadge(isOnline, text) {
       const b = document.getElementById("syncBadge");
       if (!b) return;
@@ -540,9 +598,6 @@
       b.className = "sync-status" + (isOnline ? " online" : "");
     }
 
-    // =========================================================================
-    // 2. CLAVES Y ROLES
-    // =========================================================================
     const ACCOUNTS = {
       auxh:  { role: "admin", label: "Leonel Carrera (Coord. Auxiliar)" },
       auxm:  { role: "admin", label: "Ludmila Morizon (Coord. Auxiliar)" },
@@ -557,9 +612,6 @@
     };
     let currentSession = JSON.parse(localStorage.getItem("pfj_session") || "null");
 
-    // =========================================================================
-    // 3. HORARIO ARGENTINO
-    // =========================================================================
     const SCHEDULE = {
       "Día 0": [
         ["Por determ.", "Recorrido por las instalaciones", "Coordinadores dirigen · Personal asiste"],
@@ -646,547 +698,255 @@
       ]
     };
 
-    // =========================================================================
-    // 4. LAS 36 ACTIVIDADES MARCADAS CON "SÍ" EN EL EXCEL (CON SUS BLOQUES)
-    // =========================================================================
+    const DAY_ANNOUNCEMENTS = {
+      "Día 0": "Recuerden tener lista la lista de teléfonos de sus consejeros y entregar los sobres de llaves si corresponde.",
+      "Día 1": "Asegúrense de que cada joven tenga su pulsera puesta, manual identificado y conozca el punto de recuento.",
+      "Día 2": "Recordar lugar de recuento tras el almuerzo (13:30 h), audiciones del espectáculo de variedades, ensayos del Programa musical (no colarse delante de gente ajena a FSY) y dónde preparar el estandarte.",
+      "Día 3": "Recordar llevar la camiseta PFJ para la Noche de juegos y el horario de la foto de compañía.",
+      "Día 4": "Recordar a los participantes del espectáculo de variedades llevar toda la utilería y vestuario al ensayo general. Preparar el espíritu de reverencia para los testimonios.",
+      "Día 5": "Comenzar a empacar en el tiempo libre. Prepararse para Vivir el Evangelio, fotos, Baile, diapositivas y guardia nocturna.",
+      "Día 6": "Revisar habitaciones, reportar daños y entregar la bolsa de llaves al coordinador auxiliar en la reunión final."
+    };
+
+    const DANCE_POSTS = [
+      ["Entrada y pulseras", "Por asignar (Auxiliares confirman)"],
+      ["Acompañante en pista", "Todo el personal disponible"],
+      ["Mesa de agua", "Por asignar"],
+      ["Baños y salidas", "Por asignar"]
+    ];
+
     const ACTIVITIES = [
-      // --- DÍA 1 (7 actividades) ---
-      {
-        day: "Día 1", time: "14:10–15:00", title: "Reúnete con tu consejero",
-        dirige: "Consejeros", ref: "Manual participante, págs. 9–10 · Manual personal, pág. 146",
-        desc: "Revisión de conducta en actividades de la Iglesia, pulseras, uso responsable de la tecnología, normas de vestir, salud/seguridad y firma de compromiso.",
-        blocks: [
-          { name: "Bienvenida y presentación", min: 10 },
-          { name: "Repaso de reglas y tecnología", min: 25 },
-          { name: "Compromiso, firmas y dudas", min: 15 }
-        ]
-      },
-      {
-        day: "Día 1", time: "15:00–15:35", title: "Reúnete con tu compañía",
-        dirige: "Consejeros (supervisan coord. auxiliares)", ref: "Manual participante, págs. 11–12",
-        desc: "Integración de toda la compañía, conocer a cada joven y establecer un ambiente de amor puro de Jesucristo.",
-        blocks: [
-          { name: "Dinámica para conocerse", min: 15 },
-          { name: "Unidad y metas del grupo", min: 15 },
-          { name: "Cierre y preparación", min: 5 }
-        ]
-      },
-      {
-        day: "Día 1", time: "15:35–15:45", title: "Nombre y verso cantado de la compañía",
-        dirige: "Consejeros", ref: "Manual personal, pág. 30 · Manual participante, pág. 12",
-        desc: "Leer el pasaje de las Escrituras de la compañía, anunciar su nombre y crear un verso cantado breve que los represente.",
-        blocks: [
-          { name: "Pasaje y significado del nombre", min: 5 },
-          { name: "Armar verso cantado", min: 5 }
-        ]
-      },
-      {
-        day: "Día 1", time: "17:00–17:45", title: "Lección de la noche de hogar",
-        dirige: "Consejeros (o matrimonio según sesión)", ref: "Manual personal, pág. 30",
-        desc: "Se presenta el lema anual para los jóvenes y el ejemplo tradicional de la noche de hogar.",
-        blocks: [
-          { name: "Apertura y reverencia", min: 5 },
-          { name: "Mensaje y lema anual", min: 35 },
-          { name: "Cierre", min: 5 }
-        ]
-      },
-      {
-        day: "Día 1", time: "18:00–19:00", title: "Juegos de la noche de hogar",
-        dirige: "Consejeros (con apoyo de coord. auxiliares)", ref: "Manual personal, pág. 146",
-        desc: "Juegos rompehielos con toda la compañía para fomentar amistad e inclusión, seguidos de un breve análisis.",
-        blocks: [
-          { name: "Explicación y organización", min: 10 },
-          { name: "Juegos rompehielos", min: 40 },
-          { name: "Análisis posterior", min: 10 }
-        ]
-      },
-      {
-        day: "Día 1", time: "19:00–19:45", title: "Establecimiento de metas en la noche de hogar",
-        dirige: "Consejeros", ref: "Manual personal, pág. 146",
-        desc: "Ayudar a los jóvenes a establecer metas personales y de compañía para vivir durante la semana de PFJ.",
-        blocks: [
-          { name: "Introducción a las metas", min: 10 },
-          { name: "Metas personales y de compañía", min: 25 },
-          { name: "Compartir y compromiso", min: 10 }
-        ]
-      },
-      {
-        day: "Día 1", time: "22:20–22:50", title: "Reflexiona y repasa",
-        dirige: "Consejeros (observan coord. auxiliares)", ref: "Manual personal, pág. 30 · Manual participante, pág. 56",
-        desc: "Cierre espiritual diario para meditar, escribir en el diario y compartir experiencias del primer día.",
-        blocks: [
-          { name: "Meditación y diario personal", min: 15 },
-          { name: "Compartir experiencias", min: 15 }
-        ]
-      },
-
-      // --- DÍA 2 (6 actividades) ---
-      {
-        day: "Día 2", time: "07:15–07:30", title: "Devocional matutino para participantes",
-        dirige: "Participantes asignados / Consejeros (supervisan)", ref: "Manual participante, pág. 59",
-        desc: "Himno, oración, pensamiento espiritual breve de un participante y anuncios del día por el consejero.",
-        blocks: [
-          { name: "Himno y oración", min: 3 },
-          { name: "Pensamiento espiritual", min: 9 },
-          { name: "Anuncios del consejero", min: 3 }
-        ]
-      },
-      {
-        day: "Día 2", time: "08:30–09:30", title: "Estudio del Evangelio (Día 2)",
-        dirige: "Consejeros (observan coord. auxiliares)", ref: "Manual personal, pág. 43",
-        desc: "Recordar las metas de la compañía al inicio, enseñar el tema del día y dar tiempo para estudio personal y compartir.",
-        blocks: [
-          { name: "Enseñanza formal / análisis en grupo", min: 20 },
-          { name: "Tiempo de estudio personal", min: 30 },
-          { name: "Tiempo para compartir", min: 10 }
-        ]
-      },
-      {
-        day: "Día 2", time: "16:30–17:30", title: "Preparación del estandarte y versos cantados",
-        dirige: "Consejeros (supervisa coord. auxiliar de Noche de juegos)", ref: "Manual personal, págs. 30 y 43",
-        desc: "Confeccionar el estandarte de la compañía y practicar el verso cantado para la Noche de juegos (y usarlo en Vivir el Evangelio).",
-        blocks: [
-          { name: "Diseño del estandarte", min: 35 },
-          { name: "Práctica de versos cantados", min: 20 },
-          { name: "Colación y orden", min: 5 }
-        ]
-      },
-      {
-        day: "Día 2", time: "17:30–17:45", title: "Repasar las pautas para los bailes de PFJ",
-        dirige: "Consejeros", ref: "Manual personal, pág. 26",
-        desc: "Recordar normas de respeto, inclusión, vestimenta y puestos de supervisión antes de ingresar al baile.",
-        blocks: [
-          { name: "Repaso de pautas y dudas", min: 15 }
-        ]
-      },
-      {
-        day: "Día 2", time: "18:00–20:00", title: "Baile — Actividades de baile",
-        dirige: "Coord. auxiliar de baile / Coordinadores (todo el personal supervisa)", ref: "Manual personal, pág. 168",
-        desc: "Actividad recreativa principal de baile; el personal supervisa el ambiente seguro, amigable e inclusivo.",
-        blocks: [
-          { name: "Inicio y bailes grupales", min: 60 },
-          { name: "Segundo bloque de baile", min: 50 },
-          { name: "Cierre y recuento", min: 10 }
-        ]
-      },
-      {
-        day: "Día 2", time: "22:20–22:50", title: "Reflexiona y repasa",
-        dirige: "Consejeros (observan coord. auxiliares)", ref: "Manual personal, pág. 30 · Manual participante, pág. 56",
-        desc: "Cierre espiritual del Día 2: meditar, escribir en el diario y compartir aprendizajes.",
-        blocks: [
-          { name: "Meditación y diario personal", min: 15 },
-          { name: "Compartir experiencias", min: 15 }
-        ]
-      },
-
-      // --- DÍA 3 (7 actividades) ---
-      {
-        day: "Día 3", time: "07:15–07:30", title: "Devocional matutino para participantes",
-        dirige: "Participantes asignados / Consejeros (supervisan)", ref: "Manual participante, pág. 59",
-        desc: "Himno, oración, pensamiento espiritual breve de un participante y anuncios del día.",
-        blocks: [
-          { name: "Himno y oración", min: 3 },
-          { name: "Pensamiento espiritual", min: 9 },
-          { name: "Anuncios del consejero", min: 3 }
-        ]
-      },
-      {
-        day: "Día 3", time: "08:30–09:30", title: "Estudio del Evangelio (Día 3)",
-        dirige: "Consejeros (observan coord. auxiliares)", ref: "Manual personal, pág. 43 (1 Nefi 4:1–3)",
-        desc: "Recordar metas de la compañía al inicio. Análisis grupal con 1 Nefi 4:1–3 (y Mateo 7:24–27; 1 Nefi 19:22–23; 2 Nefi 6:5).",
-        blocks: [
-          { name: "Enseñanza formal / análisis en grupo", min: 15 },
-          { name: "Tiempo de estudio personal", min: 35 },
-          { name: "Tiempo para compartir", min: 10 }
-        ]
-      },
-      {
-        day: "Día 3", time: "10:45–12:30", title: "Actividad Compartir el Evangelio",
-        dirige: "Consejeros (supervisan coord. auxiliares)", ref: "Manual personal (sección Día 3)",
-        desc: "Dinámicas y análisis en compañía enfocados en compartir el amor de Cristo y el Evangelio restaurado.",
-        blocks: [
-          { name: "Introducción e instrucciones", min: 15 },
-          { name: "Dinámicas en compañía", min: 65 },
-          { name: "Análisis y cierre", min: 25 }
-        ]
-      },
-      {
-        day: "Día 3", time: "13:45–15:30", title: "Actividad de servicio",
-        dirige: "Matrimonio director (presenta) / Coord. auxiliar de servicio", ref: "Manual personal (sección Día 3)",
-        desc: "Proyecto de servicio de la sesión para bendecir a otros y fortalecer la unidad de las compañías.",
-        blocks: [
-          { name: "Presentación e instrucciones", min: 15 },
-          { name: "Servicio en grupos", min: 75 },
-          { name: "Limpieza y cierre", min: 15 }
-        ]
-      },
-      {
-        day: "Día 3", time: "16:55–17:30", title: "Preparación para la Noche de juegos (Camiseta PFJ)",
-        dirige: "Consejeros", ref: "Manual personal (sección Día 3)",
-        desc: "Organizar a la compañía con la camiseta de PFJ, repasar el verso cantado y tomar la colación antes de competir.",
-        blocks: [
-          { name: "Práctica del verso cantado", min: 20 },
-          { name: "Colación y traslado", min: 15 }
-        ]
-      },
-      {
-        day: "Día 3", time: "18:00–19:00", title: "Noche de juegos y competencia de versos cantados",
-        dirige: "Coord. auxiliar de Noche de juegos (con apoyo de consejeros)", ref: "Manual personal, págs. 43 y 90–93",
-        desc: "Juegos (Árbol, tronco, puente; Sonidos de animales; Por dentro y por fuera) y ronda de versos cantados.",
-        blocks: [
-          { name: "Juegos rotativos", min: 40 },
-          { name: "Ronda de versos cantados", min: 20 }
-        ]
-      },
-      {
-        day: "Día 3", time: "22:20–22:50", title: "Reflexiona y repasa",
-        dirige: "Consejeros (observan coord. auxiliares)", ref: "Manual personal, pág. 30 · Manual participante, pág. 56",
-        desc: "Cierre espiritual del Día 3: meditar, escribir en el diario y compartir.",
-        blocks: [
-          { name: "Meditación y diario personal", min: 15 },
-          { name: "Compartir experiencias", min: 15 }
-        ]
-      },
-
-      // --- DÍA 4 (9 actividades) ---
-      {
-        day: "Día 4", time: "07:15–07:30", title: "Devocional matutino para participantes",
-        dirige: "Participantes asignados / Consejeros (supervisan)", ref: "Manual participante, pág. 59",
-        desc: "Tema del Día 4: “Tu cuerpo es sagrado” (págs. 162–169 del Manual para el participante).",
-        blocks: [
-          { name: "Himno y oración", min: 3 },
-          { name: "Pensamiento espiritual", min: 9 },
-          { name: "Anuncios del consejero", min: 3 }
-        ]
-      },
-      {
-        day: "Día 4", time: "08:30–09:30", title: "Estudio del Evangelio (Día 4)",
-        dirige: "Consejeros (observan coord. auxiliares)", ref: "Manual personal, pág. 43",
-        desc: "Recordar metas de la compañía al inicio, enseñar el tema del día y facilitar estudio personal y tiempo para compartir.",
-        blocks: [
-          { name: "Enseñanza formal / análisis en grupo", min: 15 },
-          { name: "Tiempo de estudio personal", min: 35 },
-          { name: "Tiempo para compartir", min: 10 }
-        ]
-      },
-      {
-        day: "Día 4", time: "09:40–10:55", title: "Devocional HJ | Actividad de Mujeres Jóvenes",
-        dirige: "Coord. auxiliar (intro) / Consejeros (grupos) / Matrimonio (devocional)", ref: "Manual personal, págs. 55–56 · Manual participante, págs. 66–77",
-        desc: "El Libro de Mormón: Otro Testamento de Jesucristo y principios de revelación personal.",
-        blocks: [
-          { name: "Canción, oración e intro (auxiliar)", min: 20 },
-          { name: "Traslado a grupos de consejeros", min: 10 },
-          { name: "Análisis del consejero", min: 30 },
-          { name: "Aplicación y testimonio", min: 15 }
-        ]
-      },
-      {
-        day: "Día 4", time: "11:05–12:20", title: "Devocional MJ | Actividad de Hombres Jóvenes",
-        dirige: "Coord. auxiliar (intro) / Consejeros (grupos) / Matrimonio (devocional)", ref: "Manual personal, págs. 55–56 · Manual participante, págs. 66–77",
-        desc: "Segundo turno rotativo: Hombres Jóvenes en actividad sobre el Libro de Mormón y Mujeres Jóvenes en devocional.",
-        blocks: [
-          { name: "Canción, oración e intro (auxiliar)", min: 20 },
-          { name: "Traslado a grupos de consejeros", min: 10 },
-          { name: "Análisis del consejero", min: 30 },
-          { name: "Aplicación y testimonio", min: 15 }
-        ]
-      },
-      {
-        day: "Día 4", time: "13:45–14:00", title: "Pautas para el espectáculo de variedades",
-        dirige: "Coord. auxiliar de Espectáculo de variedades", ref: "Manual participante, pág. 13",
-        desc: "Repasar normas de reverencia, apoyo y respeto hacia todos los participantes en el auditorio.",
-        blocks: [
-          { name: "Repaso de pautas y asientos", min: 15 }
-        ]
-      },
-      {
-        day: "Día 4", time: "16:25–16:40", title: "Análisis sobre la reverencia y el testimonio",
-        dirige: "Consejeros", ref: "Manual personal, pág. 128 · Manual participante, pág. 80",
-        desc: "Preparar el espíritu de la compañía antes del Programa musical y las reuniones de testimonios.",
-        blocks: [
-          { name: "Análisis y preparación espiritual", min: 15 }
-        ]
-      },
-      {
-        day: "Día 4", time: "18:20–18:35", title: "Escribir el testimonio | Cantar el Popurrí de PFJ",
-        dirige: "Coordinadores / Coord. auxiliar (música/popurrí)", ref: "Manual personal, pág. 128",
-        desc: "Tiempo en silencio para escribir el testimonio personal y luego cantar el popurrí de PFJ.",
-        blocks: [
-          { name: "Escribir testimonio", min: 10 },
-          { name: "Cantar Popurrí de PFJ", min: 5 }
-        ]
-      },
-      {
-        day: "Día 4", time: "18:50–19:50", title: "Reuniones de testimonios",
-        dirige: "Consejeros (salas asignadas por coord. auxiliar)", ref: "Manual personal, pág. 102",
-        desc: "Un consejero dirige la reunión en la sala asignada (himno, oraciones, testimonios y cierre).",
-        blocks: [
-          { name: "Himno y apertura", min: 5 },
-          { name: "Testimonios de los jóvenes", min: 50 },
-          { name: "Cierre y última oración", min: 5 }
-        ]
-      },
-      {
-        day: "Día 4", time: "22:20–22:50", title: "Reflexiona y repasa",
-        dirige: "Consejeros (observan coord. auxiliares)", ref: "Manual personal, pág. 30 · Manual participante, pág. 56",
-        desc: "Cierre espiritual del Día 4: meditar, escribir en el diario y compartir.",
-        blocks: [
-          { name: "Meditación y diario personal", min: 15 },
-          { name: "Compartir experiencias", min: 15 }
-        ]
-      },
-
-      // --- DÍA 5 (7 actividades) ---
-      {
-        day: "Día 5", time: "07:15–07:30", title: "Devocional matutino para participantes",
-        dirige: "Participantes asignados / Consejeros (supervisan)", ref: "Manual participante, pág. 59",
-        desc: "Himno, oración, pensamiento espiritual breve de un participante y anuncios del día.",
-        blocks: [
-          { name: "Himno y oración", min: 3 },
-          { name: "Pensamiento espiritual", min: 9 },
-          { name: "Anuncios del consejero", min: 3 }
-        ]
-      },
-      {
-        day: "Día 5", time: "08:30–09:30", title: "Estudio del Evangelio (Día 5)",
-        dirige: "Consejeros (observan coord. auxiliares)", ref: "Manual personal, pág. 43",
-        desc: "Recordar metas de la compañía al inicio, enseñar el tema del último día y facilitar estudio personal y compartir.",
-        blocks: [
-          { name: "Enseñanza formal / análisis en grupo", min: 15 },
-          { name: "Tiempo de estudio personal", min: 35 },
-          { name: "Tiempo para compartir", min: 10 }
-        ]
-      },
-      {
-        day: "Día 5", time: "09:30–10:00", title: "Repaso del establecimiento de metas",
-        dirige: "Consejeros", ref: "Manual personal, pág. 146",
-        desc: "Evaluar cómo avanzaron con las metas de la semana y enfocarse en la senda de los convenios.",
-        blocks: [
-          { name: "Reunión de análisis", min: 15 },
-          { name: "Aplicación personal", min: 10 },
-          { name: "Conclusión", min: 5 }
-        ]
-      },
-      {
-        day: "Día 5", time: "11:05–12:20", title: "Actividad guía Para la Fortaleza de la Juventud",
-        dirige: "Coord. auxiliar (presenta) / Consejeros (grupos)", ref: "Manual personal, pág. 56 · Manual participante, pág. 98",
-        desc: "Presentación y juego seguido de grupos con los consejeros para explorar la guía Para la Fortaleza de la Juventud.",
-        blocks: [
-          { name: "Presentación y juego (auxiliar)", min: 30 },
-          { name: "Familiarizarse con la guía", min: 15 },
-          { name: "Análisis grupal y cierre", min: 30 }
-        ]
-      },
-      {
-        day: "Día 5", time: "13:45–15:00", title: "Actividad Vivir el Evangelio",
-        dirige: "Consejeros (dirigen) / Leonel Carrera (coordina)", ref: "Manual personal, pág. 128 y 146",
-        desc: "Recoger a Israel: compartir el amor de Cristo, ser más conscientes de las necesidades y planificar cómo ministrar.",
-        blocks: [
-          { name: "B1: Introducción", min: 10 },
-          { name: "B2: Juego La masa (parte 1)", min: 20 },
-          { name: "B3: Análisis / Rotación", min: 20 },
-          { name: "B4: Plan de ministración", min: 20 },
-          { name: "B5: Cierre y testimonio", min: 5 }
-        ]
-      },
-      {
-        day: "Día 5", time: "17:45–18:15", title: "Mensaje Llévatelo a casa de la compañía",
-        dirige: "Consejeros", ref: "Manual personal, pág. 197",
-        desc: "Cierre espiritual de la compañía para repasar la experiencia y fijar metas personales para volver a casa.",
-        blocks: [
-          { name: "Repasar la experiencia", min: 10 },
-          { name: "Escribir metas personales", min: 10 },
-          { name: "Compartir metas y cierre", min: 10 }
-        ]
-      },
-      {
-        day: "Día 5", time: "18:30–21:00", title: "Baile y cena",
-        dirige: "Todo el personal (supervisan coord. auxiliares y consejeros)", ref: "Manual personal (sección Día 5)",
-        desc: "Última noche de baile y cena. Al finalizar se proyectan las diapositivas y luego inicia la guardia nocturna.",
-        blocks: [
-          { name: "Cena y apertura", min: 45 },
-          { name: "Bloque principal de baile", min: 90 },
-          { name: "Cierre y transición a diapositivas", min: 15 }
-        ]
-      }
+      { day: "Día 1", time: "14:10–15:00", title: "Reúnete con tu consejero", dirige: "Consejeros", ref: "Manual participante, pág. 10 · Manual personal, pág. 25", desc: "Revisar Conducta en las actividades de la Iglesia, pulseras, manual/guía, tecnología y firmas.", blocks: [{ name: "Bienvenida y presentación", min: 10 }, { name: "Repaso de reglas y tecnología", min: 25 }, { name: "Compromiso y firmas", min: 15 }] },
+      { day: "Día 1", time: "15:00–15:35", title: "Reúnete con tu compañía", dirige: "Consejeros", ref: "Manual participante, págs. 11–12", desc: "Integración de toda la compañía y establecer un tono de amor y pertenencia.", blocks: [{ name: "Dinámica para conocerse", min: 15 }, { name: "Unidad y metas del grupo", min: 15 }, { name: "Cierre y preparación", min: 5 }] },
+      { day: "Día 1", time: "15:35–15:45", title: "Nombre y verso cantado de la compañía", dirige: "Consejeros", ref: "Manual personal, pág. 30", desc: "Leer el pasaje de la compañía y crear el verso cantado breve que los represente.", blocks: [{ name: "Pasaje y significado", min: 5 }, { name: "Armar verso cantado", min: 5 }] },
+      { day: "Día 1", time: "17:00–17:45", title: "Lección de la noche de hogar", dirige: "Consejeros / Matrimonio", ref: "Manual personal, pág. 30", desc: "Presentar el lema anual y el ejemplo de la noche de hogar.", blocks: [{ name: "Apertura y reverencia", min: 5 }, { name: "Mensaje y lema anual", min: 35 }, { name: "Cierre", min: 5 }] },
+      { day: "Día 1", time: "18:00–19:00", title: "Juegos de la noche de hogar", dirige: "Consejeros (apoya auxiliar)", ref: "Manual personal, pág. 117", desc: "Juegos rompehielos con toda la compañía seguidos de análisis.", tip: "Preguntas de emergencia: ¿Qué les gustó del juego? ¿Qué sintieron? ¿Cómo se aplica al Evangelio?", blocks: [{ name: "Explicación", min: 10 }, { name: "Juegos rompehielos", min: 40 }, { name: "Análisis posterior", min: 10 }] },
+      { day: "Día 1", time: "19:00–19:45", title: "Establecimiento de metas en la noche de hogar", dirige: "Consejeros", ref: "Manual personal, pág. 38", desc: "Fijar metas usando descubrir, planificar y actuar.", blocks: [{ name: "Introducción", min: 10 }, { name: "Metas personales y compañía", min: 25 }, { name: "Compartir y compromiso", min: 10 }] },
+      { day: "Día 1", time: "22:20–22:50", title: "Reflexiona y repasa", dirige: "Consejeros", ref: "Manual personal, pág. 38", desc: "Cierre espiritual diario (3 Nefi 17:2–3): 5 min silencio/diario y 15 min compartir.", blocks: [{ name: "Reflexionar (silencio y diario)", min: 10 }, { name: "Repasar (compartir)", min: 20 }] },
+      { day: "Día 2", time: "07:15–07:30", title: "Devocional matutino para participantes", dirige: "Participantes / Consejeros", ref: "Manual personal, pág. 38", desc: "Himno, oración, pensamiento espiritual basado en la guía Para la Fortaleza de la Juventud y anuncios.", blocks: [{ name: "Himno y oración", min: 3 }, { name: "Pensamiento espiritual", min: 9 }, { name: "Anuncios", min: 3 }] },
+      { day: "Día 2", time: "08:30–09:30", title: "Estudio del Evangelio (Día 2)", dirige: "Consejeros", ref: "Manual personal, pág. 43", desc: "Un consejero enseña y el otro apoya al frente. Recordar metas de la compañía al inicio.", blocks: [{ name: "Enseñanza formal / análisis", min: 20 }, { name: "Estudio personal", min: 30 }, { name: "Tiempo para compartir", min: 10 }] },
+      { day: "Día 2", time: "16:30–17:30", title: "Preparación del estandarte y versos cantados", dirige: "Consejeros (supervisa aux. juegos)", ref: "Manual personal, pág. 168", desc: "Confeccionar el estandarte con los materiales recibidos y practicar los versos cantados.", tip: "Recuerda: el objetivo es crear unidad dentro de la compañía, no competir contra las demás.", blocks: [{ name: "Diseño del estandarte", min: 35 }, { name: "Práctica de versos", min: 20 }, { name: "Colación y orden", min: 5 }] },
+      { day: "Día 2", time: "17:30–17:45", title: "Repasar las pautas para los bailes de PFJ", dirige: "Consejeros", ref: "Manual personal, pág. 168", desc: "Acordar punto de reunión de la compañía, normas de respeto y supervisión.", blocks: [{ name: "Repaso de pautas", min: 15 }] },
+      { day: "Día 2", time: "18:00–20:00", title: "Baile — Actividades de baile", dirige: "Aux. de baile / Todo el personal", ref: "Manual personal, pág. 168", desc: "Supervisión de ambiente seguro e inclusivo (iluminación suficiente para ver rostros al otro lado de la pista).", blocks: [{ name: "Inicio y bailes grupales", min: 60 }, { name: "Segundo bloque", min: 50 }, { name: "Cierre y recuento", min: 10 }] },
+      { day: "Día 2", time: "22:20–22:50", title: "Reflexiona y repasa", dirige: "Consejeros", ref: "Manual personal, pág. 38", desc: "Cierre espiritual del Día 2.", blocks: [{ name: "Reflexionar (silencio)", min: 10 }, { name: "Repasar (compartir)", min: 20 }] },
+      { day: "Día 3", time: "07:15–07:30", title: "Devocional matutino para participantes", dirige: "Participantes / Consejeros", ref: "Manual personal, pág. 38", desc: "Himno, oración, pensamiento espiritual breve y anuncios del día.", blocks: [{ name: "Himno y oración", min: 3 }, { name: "Pensamiento espiritual", min: 9 }, { name: "Anuncios", min: 3 }] },
+      { day: "Día 3", time: "08:30–09:30", title: "Estudio del Evangelio (Día 3)", dirige: "Consejeros", ref: "Manual personal, pág. 43", desc: "Repaso de metas de la compañía al inicio, enseñanza de técnica de estudio, estudio personal y compartir.", blocks: [{ name: "Enseñanza formal / análisis", min: 15 }, { name: "Estudio personal", min: 35 }, { name: "Tiempo para compartir", min: 10 }] },
+      { day: "Día 3", time: "10:45–12:30", title: "Actividad Compartir el Evangelio", dirige: "Consejeros", ref: "Manual personal (Día 3)", desc: "Dinámicas y análisis en compañía enfocados en compartir el amor de Cristo.", tip: "Antes de salir: ¿Manual y bolígrafo? ¿Agua? ¿Recuento listo?", blocks: [{ name: "Intro e instrucciones", min: 15 }, { name: "Dinámicas en compañía", min: 65 }, { name: "Análisis y cierre", min: 25 }] },
+      { day: "Día 3", time: "13:45–15:30", title: "Actividad de servicio", dirige: "Matrimonio / Aux. de servicio", ref: "Manual personal (Día 3)", desc: "Proyecto de servicio para bendecir a otros y unir a las compañías.", blocks: [{ name: "Presentación", min: 15 }, { name: "Servicio en grupos", min: 75 }, { name: "Limpieza y cierre", min: 15 }] },
+      { day: "Día 3", time: "16:55–17:30", title: "Preparación Noche de juegos (Camiseta PFJ)", dirige: "Consejeros", ref: "Manual personal (Día 3)", desc: "Ponerse la camiseta de PFJ, repasar verso cantado y tomar colación.", blocks: [{ name: "Práctica del verso", min: 20 }, { name: "Colación y traslado", min: 15 }] },
+      { day: "Día 3", time: "18:00–19:00", title: "Noche de juegos y competencia de versos", dirige: "Aux. de juegos / Consejeros", ref: "Manual personal, pág. 168", desc: "Juegos rotativos y ronda de versos cantados con toda la sesión.", tip: "Fomenten el ánimo y la unidad sin competencia tóxica.", blocks: [{ name: "Juegos rotativos", min: 40 }, { name: "Versos cantados", min: 20 }] },
+      { day: "Día 3", time: "22:20–22:50", title: "Reflexiona y repasa", dirige: "Consejeros", ref: "Manual personal, pág. 38", desc: "Cierre espiritual del Día 3.", blocks: [{ name: "Reflexionar (silencio)", min: 10 }, { name: "Repasar (compartir)", min: 20 }] },
+      { day: "Día 4", time: "07:15–07:30", title: "Devocional matutino para participantes", dirige: "Participantes / Consejeros", ref: "Manual personal, pág. 38", desc: "Himno, oración, pensamiento espiritual y anuncios.", blocks: [{ name: "Himno y oración", min: 3 }, { name: "Pensamiento espiritual", min: 9 }, { name: "Anuncios", min: 3 }] },
+      { day: "Día 4", time: "08:30–09:30", title: "Estudio del Evangelio (Día 4)", dirige: "Consejeros", ref: "Manual personal, pág. 43", desc: "Metas de compañía al inicio, estudio personal y tiempo para compartir.", blocks: [{ name: "Enseñanza formal / análisis", min: 15 }, { name: "Estudio personal", min: 35 }, { name: "Tiempo para compartir", min: 10 }] },
+      { day: "Día 4", time: "09:40–10:55", title: "Devocional HJ | Actividad de Mujeres Jóvenes", dirige: "Auxiliar / Consejeros / Matrimonio", ref: "Manual personal, pág. 109 y 115", desc: "Desplazamiento 10m, análisis en grupo 30m y conclusión 15m.", blocks: [{ name: "Intro y canción", min: 20 }, { name: "Traslado a grupos", min: 10 }, { name: "Análisis del consejero", min: 30 }, { name: "Conclusión y oración", min: 15 }] },
+      { day: "Día 4", time: "11:05–12:20", title: "Devocional MJ | Actividad de Hombres Jóvenes", dirige: "Auxiliar / Consejeros / Matrimonio", ref: "Manual personal, pág. 109 y 115", desc: "Segundo turno rotativo de HJ y MJ.", blocks: [{ name: "Intro y canción", min: 20 }, { name: "Traslado a grupos", min: 10 }, { name: "Análisis del consejero", min: 30 }, { name: "Conclusión y oración", min: 15 }] },
+      { day: "Día 4", time: "13:45–14:00", title: "Pautas para el espectáculo de variedades", dirige: "Aux. Espectáculo de variedades", ref: "Manual personal, pág. 103", desc: "Normas de reverencia y apoyo; destacar el valor de la variedad de actos.", blocks: [{ name: "Pautas y ubicación", min: 15 }] },
+      { day: "Día 4", time: "16:25–16:40", title: "Análisis sobre la reverencia y el testimonio", dirige: "Consejeros", ref: "Manual personal, pág. 16", desc: "Preparar el espíritu antes del Programa musical y los testimonios.", blocks: [{ name: "Análisis y reverencia", min: 15 }] },
+      { day: "Día 4", time: "18:20–18:35", title: "Escribir el testimonio | Popurrí de PFJ", dirige: "Coordinadores / Auxiliares", ref: "Manual personal, pág. 168", desc: "Tiempo en silencio para escribir el testimonio y cantar el popurrí.", blocks: [{ name: "Escribir testimonio", min: 10 }, { name: "Cantar Popurrí", min: 5 }] },
+      { day: "Día 4", time: "18:50–19:50", title: "Reuniones de testimonios", dirige: "Consejeros en salas", ref: "Manual personal, pág. 16", desc: "Himno, primera oración, testimonios (reservar asientos adelante), última oración y salida reverente.", blocks: [{ name: "Himno y apertura", min: 5 }, { name: "Testimonios", min: 50 }, { name: "Cierre y oración", min: 5 }] },
+      { day: "Día 4", time: "22:20–22:50", title: "Reflexiona y repasa", dirige: "Consejeros", ref: "Manual personal, pág. 38", desc: "Los jóvenes que no alcanzaron a dar testimonio pueden compartirlo aquí.", blocks: [{ name: "Reflexionar (silencio)", min: 10 }, { name: "Repasar (compartir)", min: 20 }] },
+      { day: "Día 5", time: "07:15–07:30", title: "Devocional matutino para participantes", dirige: "Participantes / Consejeros", ref: "Manual personal, pág. 38", desc: "Himno, oración, pensamiento espiritual y anuncios.", blocks: [{ name: "Himno y oración", min: 3 }, { name: "Pensamiento espiritual", min: 9 }, { name: "Anuncios", min: 3 }] },
+      { day: "Día 5", time: "08:30–09:30", title: "Estudio del Evangelio (Día 5)", dirige: "Consejeros", ref: "Manual personal, pág. 43", desc: "Metas de la compañía al inicio, estudio personal y compartir.", blocks: [{ name: "Enseñanza formal / análisis", min: 15 }, { name: "Estudio personal", min: 35 }, { name: "Tiempo para compartir", min: 10 }] },
+      { day: "Día 5", time: "09:30–10:00", title: "Repaso del establecimiento de metas", dirige: "Consejeros", ref: "Manual personal, pág. 64", desc: "Evaluar metas de la semana y prepararse para Llévatelo a casa.", blocks: [{ name: "Análisis", min: 15 }, { name: "Aplicación personal", min: 10 }, { name: "Conclusión", min: 5 }] },
+      { day: "Día 5", time: "11:05–12:20", title: "Actividad guía Para la Fortaleza de la Juventud", dirige: "Auxiliar presenta / Consejeros", ref: "Manual personal, págs. 66–67", desc: "No juzgar versiones anteriores; enfocarse en que Jesucristo es la fortaleza de la juventud.", blocks: [{ name: "Presentación y juego", min: 30 }, { name: "Familiarizarse con la guía", min: 15 }, { name: "Relatos y análisis", min: 30 }] },
+      { day: "Día 5", time: "13:45–15:00", title: "Actividad Vivir el Evangelio", dirige: "Consejeros / Leonel Carrera", ref: "Manual personal, págs. 70–71 y 9", desc: "Equipos de 4 o 5 personas, juego La masa / historia familiar, rotación y conclusión.", blocks: [{ name: "B1: Introducción", min: 10 }, { name: "B2: Actividad / La masa", min: 20 }, { name: "B3: Análisis / Rotación", min: 20 }, { name: "B4: Segunda parte", min: 20 }, { name: "B5: Conclusión", min: 5 }] },
+      { day: "Día 5", time: "17:45–18:15", title: "Mensaje Llévatelo a casa de la compañía", dirige: "Consejeros", ref: "Manual personal, pág. 9", desc: "Cierre espiritual de la compañía y metas personales para el regreso a casa.", blocks: [{ name: "Repasar experiencia", min: 10 }, { name: "Metas personales", min: 10 }, { name: "Compartir y cierre", min: 10 }] },
+      { day: "Día 5", time: "18:30–21:00", title: "Baile y cena", dirige: "Todo el personal", ref: "Manual personal, pág. 9", desc: "Última noche de baile; luego diapositivas y guardia nocturna.", blocks: [{ name: "Cena y apertura", min: 45 }, { name: "Baile principal", min: 90 }, { name: "Cierre y diapositivas", min: 15 }] }
     ];
 
     const FAQS = [
-      {
-        q: "¿Qué hacer con los teléfonos celulares?",
-        a: "Los jóvenes son responsables de sus pertenencias y el personal no debe guardar teléfonos. Se usan solo en momentos apropiados (Escrituras y recursos del Evangelio). Los consejeros deben mantener el suyo en vibración.",
-        ref: "Ref: Manual para el personal, pág. 26 · Manual para el participante, págs. 6–7."
-      },
-      {
-        q: "¿Cómo manejar normas de vestimenta y arreglo personal?",
-        a: "Se invita a los jóvenes a meditar y comprometerse con los principios de la sección “Tu cuerpo es sagrado” de la guía Para la Fortaleza de la Juventud.",
-        ref: "Ref: Manual para el personal, pág. 26 · Manual para el participante, págs. 162–169."
-      },
-      {
-        q: "¿Cuál es el protocolo en dormitorios y con daños/llaves?",
-        a: "No se permite la presencia de participantes en dormitorios del sexo opuesto. Todo daño previo se informa el Día 1 y al final de la sesión se revisan habitaciones y se devuelven las llaves antes de partir.",
-        ref: "Ref: Manual para el personal, págs. 26, 82 y 84."
-      },
-      {
-        q: "¿Qué es la guardia nocturna del Día 5?",
-        a: "Es una mayor supervisión la última noche para asegurar que todos los jóvenes descansen seguros y tengan un cierre espiritual. Los consejeros se ubican en salidas, escaleras y pasillos según turnos.",
-        ref: "Ref: Manual para el personal, pág. 144 y sección Día 5."
-      }
+      { q: "¿Qué hacer con los teléfonos celulares?", a: "Los jóvenes cuidan sus pertenencias; el personal no guarda teléfonos. Solo se usan en momentos apropiados. Los consejeros mantienen el suyo en vibración.", ref: "Manual personal, pág. 26." },
+      { q: "¿Cómo manejar vestimenta y arreglo personal?", a: "Invitar con amor a meditar los principios de “Tu cuerpo es sagrado” en la guía Para la Fortaleza de la Juventud.", ref: "Manual personal, pág. 147." },
+      { q: "¿Qué pasa con el comedor si un joven ensaya el Programa musical?", a: "Deben comer rápido; pueden pasar al frente de la fila de PFJ si es necesario, pero NUNCA delante de personas ajenas a la conferencia.", ref: "Manual personal, pág. 45." },
+      { q: "¿Qué se cuida en las fotos y presentación de diapositivas?", a: "Que no se vean claramente las tarjetas de identificación, evitar señas/gestos con las manos, cuidar la privacidad y usar música acorde a Para la Fortaleza de la Juventud.", ref: "Manual personal, pág. 103." },
+      { q: "¿Cuándo y cómo se devuelven las llaves y se informan daños?", a: "El Día 1 se revisan e informan daños previos. El Día 6 se revisan habitaciones, se entregan las bolsas de llaves al coordinador auxiliar en la reunión final y se reporta cualquier pérdida o daño.", ref: "Manual personal, págs. 25, 77–78 y 134." },
+      { q: "¿Qué es la guardia nocturna del Día 5?", a: "Mayor supervisión la última noche en salidas, pasillos y dormitorios para cuidar el descanso y seguridad de los jóvenes.", ref: "Manual personal, pág. 9 y 133." }
     ];
 
-    const CHECKLIST_ITEMS = [
-      "Revisar horarios locales de mi compañía para hoy",
-      "Asistir a la reunión de coord. auxiliares con consejeros (06:10 h)",
-      "Preparar los 15–20 min iniciales del Estudio del Evangelio",
+    // CHECKLISTS DIFERENCIADOS POR ROL
+    const CHECKLIST_ADMIN = [
+      "Recopilar informes de daños de habitaciones antes de la tarde del Día 1",
+      "Anotar teléfonos de consejeros y compartir la lista con coordinadores",
+      "Verificar mapa de puestos para bailes y almuerzos",
+      "Dirigir reunión matutina de las 06:10 h con consejeros",
+      "Observar Estudio del Evangelio y Reflexiona y repasa sin interrumpir",
+      "Preparar notas de la reunión nocturna para pasar por WhatsApp",
+      "Asegurar entrega de todas las llaves de los consejeros el Día 6",
+      "Coordinar notas de agradecimiento (comedor, maestros, limpieza, lugar)"
+    ];
+    const CHECKLIST_COUNSELOR = [
+      "Llegar 30 min antes si tengo turno de almuerzo",
+      "Revisar habitaciones y reportar cualquier daño previo al auxiliar",
+      "Verificar que todos lleven pulsera y manual identificado",
+      "Dirigir los 15–20 min iniciales del Estudio del Evangelio",
       "Pasar lista en el recuento del almuerzo (13:30 h) y reportar",
-      "Supervisar puestos en bailes / clases / tiempo libre",
-      "Completar Reflexiona y repasa y recuento nocturno (22:50 h)"
+      "Recordar anuncios del día (utilería, camiseta PFJ, comedor)",
+      "Completar Reflexiona y repasa y cierre de luces (22:50 h)"
     ];
 
-    // =========================================================================
-    // 5. RENDER UI (HORARIO, ACTIVIDADES + FILTRO, FAQ, CHECKLIST)
-    // =========================================================================
+    const CHAT_KB = [
+      { k: ["estandarte", "verso", "bandera"], r: "🚩 <strong>Estandarte y versos (Día 2, 16:30–17:30 h):</strong> Confeccionen el estandarte con los materiales del aux. de Noche de juegos y practiquen su verso cantado. El objetivo es <em>unidad</em>, no competir. <em>(Manual personal, pág. 168)</em>" },
+      { k: ["estudio", "evangelio", "enseñanza"], r: "📖 <strong>Estudio del Evangelio (Diario, 08:30–09:30 h):</strong> 15–20 min enseñanza formal, 30–35 min estudio personal y 10 min para compartir. <em>(Manual personal, pág. 43)</em>" },
+      { k: ["vivir", "masa", "historia familiar"], r: "✨ <strong>Vivir el Evangelio (Día 5, 13:45–15:00 h):</strong> Equipos de 4–5 jóvenes, juego <em>La masa</em> y rotación de grupos. Usa el temporizador en Actividades. <em>(Manual personal, págs. 70–71)</em>" },
+      { k: ["baile", "dj", "musica", "iluminacion"], r: "💃 <strong>Baile (Día 2 y Día 5):</strong> Acordar punto de reunión de la compañía. Iluminación suficiente para ver rostros al otro lado de la pista. <em>(Manual personal, pág. 168)</em>" },
+      { k: ["llave", "daño", "habitacion", "dormitorio"], r: "🔑 <strong>Llaves y daños:</strong> Día 1 revisen e informen daños previos. Día 6 revisen habitaciones y entreguen la bolsa de llaves al aux. en la reunión final. <em>(Manual personal, págs. 25, 77–78 y 134)</em>" },
+      { k: ["recuento", "lista", "luces", "dormir"], r: "🌙 <strong>Recuento y luces:</strong> Al mediodía (13:30 h) pasar lista y dar anuncios. Por la noche (22:50 h) todos en dormitorios, persianas cerradas y sin salir. <em>(Manual personal, págs. 27 y 45)</em>" },
+      { k: ["celular", "telefono", "reloj"], r: "📱 <strong>Celulares:</strong> Los jóvenes cuidan sus cosas; el personal no guarda teléfonos. Consejeros en modo vibración. <em>(Manual personal, pág. 26)</em>" },
+      { k: ["diapositiva", "foto", "camara", "privacidad"], r: "📸 <strong>Fotos y diapositivas:</strong> Sin tarjetas visibles, sin gestos con manos, cuidar modestia y usar música acorde a Para la Fortaleza de la Juventud." },
+      { k: ["testimonio", "reverencia"], r: "🕯️ <strong>Reunión de testimonios (Día 4, 18:50–19:50 h):</strong> Reservar asientos adelante, himno, oraciones y salida reverente." },
+      { k: ["comedor", "fila", "comida", "ensayo"], r: "🍽️ <strong>Comedor en ensayos:</strong> Quienes ensayan el Programa musical pueden pasar adelante en la fila de PFJ, pero <strong>nunca</strong> delante de gente ajena a la conferencia. <em>(Manual personal, pág. 45)</em>" }
+    ];
+
+    const OBS_GROUPS = ["c7g1h (Cía. 7 G1 H)", "c7g2h (Cía. 7 G2 H)", "c7g1m (Cía. 7 Mujeres)", "c8g1h (Cía. 8 G1 H)", "c8g2h (Cía. 8 G2 H)", "c8g1m (Cía. 8 Mujeres)"];
+
+    // RENDER UI
     let activeDay = "Día 1";
     function renderDays() {
       document.getElementById("dayPills").innerHTML = Object.keys(SCHEDULE).map(d =>
         `<button class="pill ${d === activeDay ? 'active' : ''}" onclick="activeDay='${d}'; renderDays();">${d}</button>`
       ).join("");
       document.getElementById("scheduleList").innerHTML = SCHEDULE[activeDay].map(item => `
-        <div class="sched-row">
-          <div class="sched-time">${item[0]}</div>
-          <div>
-            <div class="sched-title">${item[1]}</div>
-            <div class="sched-meta">${item[2]}</div>
-          </div>
-        </div>
+        <div class="sched-row"><div class="sched-time">${item[0]}</div><div><div class="sched-title">${item[1]}</div><div class="sched-meta">${item[2]}</div></div></div>
       `).join("");
+      document.getElementById("dayAnnouncements").textContent = DAY_ANNOUNCEMENTS[activeDay] || "";
+    }
+    function jumpToNow() {
+      activeDay = "Día 1"; renderDays();
+      document.getElementById("dayPills").scrollIntoView({ behavior: "smooth" });
     }
 
     let activeActDay = "Todos";
     const ACT_DAYS = ["Todos", "Día 1", "Día 2", "Día 3", "Día 4", "Día 5"];
     function renderActivities() {
+      const q = (document.getElementById("actSearch")?.value || "").toLowerCase();
       document.getElementById("actDayPills").innerHTML = ACT_DAYS.map(d =>
         `<button class="pill ${d === activeActDay ? 'active' : ''}" onclick="activeActDay='${d}'; renderActivities();">${d}</button>`
       ).join("");
-
-      const filtered = activeActDay === "Todos"
-        ? ACTIVITIES.map((a, i) => ({ ...a, origIdx: i }))
-        : ACTIVITIES.map((a, i) => ({ ...a, origIdx: i })).filter(a => a.day === activeActDay);
-
-      document.getElementById("activitiesList").innerHTML = filtered.map(act => `
+      const filtered = ACTIVITIES.map((a, i) => ({ ...a, origIdx: i }))
+        .filter(a => (activeActDay === "Todos" || a.day === activeActDay))
+        .filter(a => !q || (a.title + " " + a.desc + " " + a.dirige).toLowerCase().includes(q));
+      document.getElementById("activitiesList").innerHTML = filtered.length ? filtered.map(act => `
         <div class="acc-item">
           <button class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
-            <span>
-              <span class="badge badge-gold">${act.day}</span>
-              <span class="badge">${act.time}</span>
-              <div style="margin-top:4px;">${act.title}</div>
-            </span>
+            <span><span class="badge badge-gold">${act.day}</span><span class="badge">${act.time}</span><div style="margin-top:4px;">${act.title}</div></span>
             <span class="acc-arrow">▼</span>
           </button>
           <div class="acc-body">
             <p style="font-size:0.78rem; color:var(--navy); font-weight:600; margin-bottom:6px;">Dirige: ${act.dirige}</p>
             <p>${act.desc}</p>
-            <ul class="block-list">
-              ${act.blocks.map(b => `<li><span>${b.name}</span><strong>${b.min} min</strong></li>`).join("")}
-            </ul>
-            <button class="btn btn-gold" onclick="loadActivityIntoTimer(${act.origIdx})">⏱️ Cargar en temporizador</button>
+            <ul class="block-list">${act.blocks.map(b => `<li><span>${b.name}</span><strong>${b.min} min</strong></li>`).join("")}</ul>
+            ${act.tip ? `<div class="tip-box">💡 ${act.tip}</div>` : ""}
+            <button class="btn btn-gold" style="margin-top:10px;" onclick="loadActivityIntoTimer(${act.origIdx})">⏱️ Cargar en temporizador</button>
             <div class="ref-page">${act.ref}</div>
           </div>
         </div>
-      `).join("");
+      `).join("") : `<div class="card"><p style="font-size:0.85rem; color:var(--muted);">No se encontraron actividades con "${q}".</p></div>`;
     }
 
     function renderFaq() {
-      document.getElementById("faqList").innerHTML = FAQS.map(it => `
+      const q = (document.getElementById("faqSearch")?.value || "").toLowerCase();
+      const filtered = FAQS.filter(it => !q || (it.q + " " + it.a).toLowerCase().includes(q));
+      document.getElementById("faqList").innerHTML = filtered.map(it => `
         <div class="acc-item">
-          <button class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
-            <span>${it.q}</span><span class="acc-arrow">▼</span>
-          </button>
-          <div class="acc-body">
-            <p>${it.a}</p>
-            <div class="ref-page">${it.ref}</div>
-          </div>
+          <button class="acc-btn" onclick="this.parentElement.classList.toggle('open')"><span>${it.q}</span><span class="acc-arrow">▼</span></button>
+          <div class="acc-body"><p>${it.a}</p><div class="ref-page">${it.ref}</div></div>
         </div>
       `).join("");
     }
 
+    // CHECKLIST POR ROL + TAREAS ASIGNADAS
+    let tasksCache = JSON.parse(localStorage.getItem("pfj_group_tasks") || "{}");
     function renderChecklist() {
-      const saved = JSON.parse(localStorage.getItem("pfj_checklist") || "{}");
-      document.getElementById("checklistContainer").innerHTML = CHECKLIST_ITEMS.map((txt, i) => `
+      const isAdmin = currentSession && currentSession.role === "admin";
+      const isCounselor = currentSession && currentSession.role === "counselor";
+      const roleKey = isAdmin ? "admin" : (isCounselor ? currentSession.group : "guest");
+      const items = isAdmin ? CHECKLIST_ADMIN : CHECKLIST_COUNSELOR;
+
+      document.getElementById("checklistTitle").textContent = isAdmin
+        ? "Checklist · Coord. Auxiliares"
+        : (isCounselor ? `Checklist · ${currentSession.group.toUpperCase()}` : "Checklist de Bolsillo");
+      document.getElementById("checklistSub").textContent = isAdmin
+        ? "Tareas clave de Leonel y Ludmila según el manual."
+        : (isCounselor ? "Tus tareas base más las asignaciones en vivo." : "Inicia sesión para ver tu checklist personalizado.");
+
+      const saved = JSON.parse(localStorage.getItem("pfj_chk_" + roleKey) || "{}");
+      document.getElementById("checklistContainer").innerHTML = items.map((txt, i) => `
         <label class="check-row ${saved[i] ? 'done' : ''}">
-          <input type="checkbox" ${saved[i] ? 'checked' : ''} onchange="toggleCheck(${i}, this.checked)" />
+          <input type="checkbox" ${saved[i] ? 'checked' : ''} onchange="toggleCheck('${roleKey}', ${i}, this.checked)" />
           <span>${txt}</span>
         </label>
       `).join("");
+
+      // Mostrar tabla de puestos de baile
+      document.querySelector("#dancePostsTable tbody").innerHTML = DANCE_POSTS.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join("");
+
+      // Si es consejero, cargar tareas asignadas desde Firebase
+      const card = document.getElementById("assignedTasksCard");
+      if (isCounselor) {
+        card.style.display = "block";
+        const drawTasks = (arr) => {
+          document.getElementById("myAssignedTasksList").innerHTML = arr.length
+            ? arr.map(t => `<div class="youth-item"><span>• ${t}</span></div>`).join("")
+            : `<p style="font-size:0.82rem; color:var(--muted);">Aún no tienes tareas extra asignadas por Leonel y Ludmila.</p>`;
+        };
+        drawTasks(tasksCache[currentSession.group] || []);
+        if (db) {
+          db.collection("group_tasks").doc(currentSession.group).get().then(doc => {
+            if (doc.exists && Array.isArray(doc.data().tasks)) {
+              tasksCache[currentSession.group] = doc.data().tasks;
+              localStorage.setItem("pfj_group_tasks", JSON.stringify(tasksCache));
+              drawTasks(tasksCache[currentSession.group]);
+            }
+          }).catch(() => {});
+        }
+      } else {
+        card.style.display = "none";
+      }
     }
-    function toggleCheck(i, val) {
-      const saved = JSON.parse(localStorage.getItem("pfj_checklist") || "{}");
-      saved[i] = val;
-      localStorage.setItem("pfj_checklist", JSON.stringify(saved));
-      renderChecklist();
+    function toggleCheck(roleKey, i, val) {
+      const saved = JSON.parse(localStorage.getItem("pfj_chk_" + roleKey) || "{}");
+      saved[i] = val; localStorage.setItem("pfj_chk_" + roleKey, JSON.stringify(saved)); renderChecklist();
     }
     function resetChecklist() {
-      localStorage.removeItem("pfj_checklist");
-      renderChecklist();
-      showToast("Checklist reiniciado");
+      const roleKey = currentSession ? (currentSession.role === "admin" ? "admin" : currentSession.group) : "guest";
+      localStorage.removeItem("pfj_chk_" + roleKey); renderChecklist(); showToast("Checklist reiniciado");
     }
 
-    // =========================================================================
-    // 6. TEMPORIZADOR UNIVERSAL POR BLOQUES
-    // =========================================================================
+    // MINI-CHAT
+    function toggleChat() { document.getElementById("chatDrawer").classList.toggle("open"); }
+    function quickAsk(txt) { document.getElementById("chatInput").value = txt; sendChat(); }
+    function sendChat() {
+      const inp = document.getElementById("chatInput"), text = inp.value.trim();
+      if (!text) return;
+      const box = document.getElementById("chatMsgs");
+      box.innerHTML += `<div class="msg msg-user">${text}</div>`; inp.value = "";
+      const low = text.toLowerCase();
+      const hit = CHAT_KB.find(item => item.k.some(kw => low.includes(kw)));
+      const reply = hit ? hit.r : "No encontré una entrada exacta. Probá con: <em>estandarte, Estudio, baile, llaves, recuento, celulares, diapositivas, testimonios</em>.";
+      setTimeout(() => { box.innerHTML += `<div class="msg msg-bot">${reply}</div>`; box.scrollTop = box.scrollHeight; }, 220);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // TEMPORIZADOR UNIVERSAL
     let currentActIdx = ACTIVITIES.findIndex(a => a.title.includes("Vivir el Evangelio"));
-    let blockIdx = 0;
-    let remaining = ACTIVITIES[currentActIdx].blocks[0].min * 60;
-    let timerInt = null;
-
-    function loadActivityIntoTimer(idx) {
-      currentActIdx = idx;
-      blockIdx = 0;
-      resetTimer();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("Cargado: " + ACTIVITIES[idx].title);
-    }
-
+    let blockIdx = 0, remaining = ACTIVITIES[currentActIdx].blocks[0].min * 60, timerInt = null;
+    function loadActivityIntoTimer(idx) { currentActIdx = idx; blockIdx = 0; resetTimer(); window.scrollTo({ top: 0, behavior: "smooth" }); showToast("Cargado: " + ACTIVITIES[idx].title); }
     function updateTimerUI() {
-      const act = ACTIVITIES[currentActIdx];
-      const blk = act.blocks[blockIdx];
-      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
-      const s = String(remaining % 60).padStart(2, "0");
+      const act = ACTIVITIES[currentActIdx], blk = act.blocks[blockIdx];
       document.getElementById("timerActTitle").textContent = `${act.title} · ${act.day}`;
-      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+      document.getElementById("timerDisplay").textContent = `${String(Math.floor(remaining/60)).padStart(2,"0")}:${String(remaining%60).padStart(2,"0")}`;
       document.getElementById("timerBlockName").textContent = `${blk.name} (${blk.min} min)`;
-      document.getElementById("timerBlockButtons").innerHTML = act.blocks.map((b, i) =>
-        `<button class="btn ${i === blockIdx ? 'btn-pill-active' : ''}" onclick="setTimerBlock(${i})">B${i+1} (${b.min}m)</button>`
-      ).join("");
+      document.getElementById("timerBlockButtons").innerHTML = act.blocks.map((b, i) => `<button class="btn ${i === blockIdx ? 'btn-pill-active' : ''}" onclick="blockIdx=${i}; resetTimer();">B${i+1} (${b.min}m)</button>`).join("");
     }
     function toggleTimer() {
       const btn = document.getElementById("timerToggleBtn");
-      if (timerInt) {
-        clearInterval(timerInt); timerInt = null; btn.textContent = "Reanudar";
-      } else {
-        btn.textContent = "Pausar";
-        timerInt = setInterval(() => {
-          if (remaining > 0) { remaining--; updateTimerUI(); }
-          else { clearInterval(timerInt); timerInt = null; btn.textContent = "Iniciar"; showToast("¡Bloque finalizado!"); }
-        }, 1000);
-      }
+      if (timerInt) { clearInterval(timerInt); timerInt = null; btn.textContent = "Reanudar"; }
+      else { btn.textContent = "Pausar"; timerInt = setInterval(() => { if (remaining > 0) { remaining--; updateTimerUI(); } else { clearInterval(timerInt); timerInt = null; btn.textContent = "Iniciar"; showToast("¡Bloque finalizado!"); } }, 1000); }
     }
-    function resetTimer() {
-      clearInterval(timerInt); timerInt = null;
-      remaining = ACTIVITIES[currentActIdx].blocks[blockIdx].min * 60;
-      document.getElementById("timerToggleBtn").textContent = "Iniciar";
-      updateTimerUI();
-    }
-    function setTimerBlock(i) { blockIdx = i; resetTimer(); }
-    function nextTimerBlock() {
-      const len = ACTIVITIES[currentActIdx].blocks.length;
-      blockIdx = (blockIdx + 1) % len;
-      resetTimer();
-    }
+    function resetTimer() { clearInterval(timerInt); timerInt = null; remaining = ACTIVITIES[currentActIdx].blocks[blockIdx].min * 60; document.getElementById("timerToggleBtn").textContent = "Iniciar"; updateTimerUI(); }
+    function nextTimerBlock() { blockIdx = (blockIdx + 1) % ACTIVITIES[currentActIdx].blocks.length; resetTimer(); }
 
-    // =========================================================================
-    // 7. NAVEGACIÓN, LOGIN Y PANEL PRIVADO (FIRESTORE)
-    // =========================================================================
+    // NAVEGACIÓN, LOGIN Y FIREBASE
     function switchTab(tab) {
       document.querySelectorAll(".tab-panel").forEach(el => el.classList.remove("active"));
       document.getElementById("tab-" + tab).classList.add("active");
@@ -1195,138 +955,127 @@
     }
     function openLoginOrPanel() {
       if (currentSession) { renderPrivatePanel(); switchTab("panel"); }
-      else {
-        document.getElementById("loginError").style.display = "none";
-        document.getElementById("accessKeyInput").value = "";
-        document.getElementById("loginModal").classList.add("open");
-        setTimeout(() => document.getElementById("accessKeyInput").focus(), 100);
-      }
+      else { document.getElementById("loginError").style.display = "none"; document.getElementById("accessKeyInput").value = ""; document.getElementById("loginModal").classList.add("open"); setTimeout(() => document.getElementById("accessKeyInput").focus(), 100); }
     }
     function closeLoginModal() { document.getElementById("loginModal").classList.remove("open"); }
     function submitLogin() {
-      const key = document.getElementById("accessKeyInput").value.trim().toLowerCase();
-      const acc = ACCOUNTS[key];
+      const key = document.getElementById("accessKeyInput").value.trim().toLowerCase(), acc = ACCOUNTS[key];
       if (!acc) { document.getElementById("loginError").style.display = "block"; return; }
-      currentSession = { key, ...acc };
-      localStorage.setItem("pfj_session", JSON.stringify(currentSession));
-      closeLoginModal(); updateHeaderAuth(); renderPrivatePanel(); switchTab("panel");
-      showToast("Bienvenido/a: " + acc.label);
+      currentSession = { key, ...acc }; localStorage.setItem("pfj_session", JSON.stringify(currentSession));
+      closeLoginModal(); updateHeaderAuth(); renderChecklist(); renderPrivatePanel(); switchTab("panel"); showToast("Bienvenido/a: " + acc.label);
     }
-    function logout() {
-      currentSession = null;
-      localStorage.removeItem("pfj_session");
-      updateHeaderAuth(); switchTab("horario"); showToast("Sesión cerrada");
-    }
+    function logout() { currentSession = null; localStorage.removeItem("pfj_session"); updateHeaderAuth(); renderChecklist(); switchTab("horario"); showToast("Sesión cerrada"); }
     function updateHeaderAuth() {
-      const btn = document.getElementById("loginOpenBtn");
-      const txt = document.getElementById("loginBtnText");
-      const ico = document.getElementById("loginBtnIcon");
-      if (currentSession) {
-        btn.classList.add("active");
-        txt.textContent = currentSession.role === "admin" ? "Admin" : currentSession.group.toUpperCase();
-        ico.textContent = "👤";
-      } else {
-        btn.classList.remove("active");
-        txt.textContent = "Acceso";
-        ico.textContent = "🔒";
-      }
+      const btn = document.getElementById("loginOpenBtn"), txt = document.getElementById("loginBtnText"), ico = document.getElementById("loginBtnIcon");
+      if (currentSession) { btn.classList.add("active"); txt.textContent = currentSession.role === "admin" ? "Admin" : currentSession.group.toUpperCase(); ico.textContent = "👤"; }
+      else { btn.classList.remove("active"); txt.textContent = "Acceso"; ico.textContent = "🔒"; }
     }
 
     let notesCache = JSON.parse(localStorage.getItem("pfj_admin_notes") || "{}");
     let youthCache = JSON.parse(localStorage.getItem("pfj_youth_groups") || "{}");
+
     function renderPrivatePanel() {
       if (!currentSession) return;
       document.getElementById("panelTitle").textContent = currentSession.role === "admin" ? "Panel Admin · Auxiliares" : currentSession.label;
       document.getElementById("panelSub").textContent = currentSession.label;
       document.getElementById("adminView").style.display = currentSession.role === "admin" ? "block" : "none";
       document.getElementById("counselorView").style.display = currentSession.role === "counselor" ? "block" : "none";
-      if (currentSession.role === "admin") { renderAdminNotes(); renderAdminYouthList(); }
-      else {
+      if (currentSession.role === "admin") {
+        renderAdminNotes(); renderAdminTasks(); renderAdminYouthList(); renderObsChecklist(); renderAdminRecuentos();
+        document.getElementById("thanksNote").value = localStorage.getItem("pfj_thanks_note") || "";
+      } else {
         renderCounselorYouthList();
         document.getElementById("counselorLocalNote").value = localStorage.getItem("pfj_cnote_" + currentSession.group) || "";
       }
     }
+
+    // Asignar tareas a grupos desde Admin
+    function renderAdminTasks() {
+      const grp = document.getElementById("assignGroupSelect").value;
+      const draw = (arr) => {
+        document.getElementById("adminTasksList").innerHTML = arr.length
+          ? arr.map((t, i) => `<div class="youth-item"><span>${t}</span><button class="btn btn-danger" style="padding:4px 8px; font-size:0.72rem;" onclick="removeGroupTask('${grp}', ${i})">Quitar</button></div>`).join("")
+          : `<p style="font-size:0.82rem; color:var(--muted);">Sin tareas asignadas aún para ${grp.toUpperCase()}.</p>`;
+      };
+      draw(tasksCache[grp] || []);
+      if (db) db.collection("group_tasks").doc(grp).get().then(doc => { if (doc.exists && Array.isArray(doc.data().tasks)) { tasksCache[grp] = doc.data().tasks; localStorage.setItem("pfj_group_tasks", JSON.stringify(tasksCache)); draw(tasksCache[grp]); } }).catch(() => {});
+    }
+    function addGroupTask() {
+      const grp = document.getElementById("assignGroupSelect").value, inp = document.getElementById("newTaskInput"), txt = inp.value.trim();
+      if (!txt) return;
+      const arr = tasksCache[grp] ? [...tasksCache[grp]] : []; arr.push(txt); tasksCache[grp] = arr;
+      localStorage.setItem("pfj_group_tasks", JSON.stringify(tasksCache)); inp.value = ""; renderAdminTasks();
+      if (db) db.collection("group_tasks").doc(grp).set({ tasks: arr }).then(() => showToast("Tarea asignada a " + grp.toUpperCase())).catch(() => {});
+    }
+    function removeGroupTask(grp, idx) {
+      const arr = (tasksCache[grp] || []).filter((_, i) => i !== idx); tasksCache[grp] = arr;
+      localStorage.setItem("pfj_group_tasks", JSON.stringify(tasksCache)); renderAdminTasks();
+      if (db) db.collection("group_tasks").doc(grp).set({ tasks: arr }).catch(() => {});
+    }
+
+    function saveThanksNote() { localStorage.setItem("pfj_thanks_note", document.getElementById("thanksNote").value); showToast("Notas de agradecimiento guardadas"); }
+    function renderObsChecklist() {
+      const saved = JSON.parse(localStorage.getItem("pfj_obs_checks") || "{}");
+      document.getElementById("obsChecklist").innerHTML = OBS_GROUPS.map((g, i) => `
+        <label class="check-row ${saved[i] ? 'done' : ''}"><input type="checkbox" ${saved[i] ? 'checked' : ''} onchange="const s=JSON.parse(localStorage.getItem('pfj_obs_checks')||'{}'); s[${i}]=this.checked; localStorage.setItem('pfj_obs_checks', JSON.stringify(s)); renderObsChecklist();" /><span>${g}</span></label>
+      `).join("");
+    }
+    function sendRecuento(status) {
+      const payload = { group: currentSession.group, label: currentSession.label, status, time: new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) };
+      document.getElementById("myRecuentoStatus").textContent = `Último reporte: ${status} (${payload.time} h)`;
+      if (db) db.collection("recuentos").doc(currentSession.group).set(payload).then(() => showToast("Recuento enviado a Leonel y Ludmila")).catch(() => showToast("Sin señal: guardado local"));
+    }
+    function renderAdminRecuentos() {
+      if (!db) return;
+      db.collection("recuentos").get().then(snap => {
+        if (snap.empty) return;
+        let html = "";
+        snap.forEach(doc => { const d = doc.data(), ok = d.status.includes("Todos"); html += `<div class="youth-item"><span><strong>${d.group.toUpperCase()}</strong> · ${d.status}</span><span class="badge ${ok ? '' : 'badge-gold'}">${d.time} h</span></div>`; });
+        document.getElementById("adminRecuentosList").innerHTML = html;
+      }).catch(() => {});
+    }
     function renderAdminNotes() {
-      const day = document.getElementById("adminDaySelect").value;
-      const local = notesCache[day] || { dia: "", reunion: "" };
-      document.getElementById("noteDia").value = local.dia || "";
-      document.getElementById("noteReunion").value = local.reunion || "";
-      if (db) {
-        db.collection("admin_notes").doc(day).get().then(doc => {
-          if (doc.exists) {
-            notesCache[day] = doc.data();
-            localStorage.setItem("pfj_admin_notes", JSON.stringify(notesCache));
-            document.getElementById("noteDia").value = doc.data().dia || "";
-            document.getElementById("noteReunion").value = doc.data().reunion || "";
-          }
-          setSyncBadge(true, "Sincronizado");
-        }).catch(() => setSyncBadge(false, "Respaldo local"));
-      }
+      const day = document.getElementById("adminDaySelect").value, local = notesCache[day] || { dia: "", reunion: "" };
+      document.getElementById("noteDia").value = local.dia || ""; document.getElementById("noteReunion").value = local.reunion || "";
+      if (db) db.collection("admin_notes").doc(day).get().then(doc => { if (doc.exists) { notesCache[day] = doc.data(); localStorage.setItem("pfj_admin_notes", JSON.stringify(notesCache)); document.getElementById("noteDia").value = doc.data().dia || ""; document.getElementById("noteReunion").value = doc.data().reunion || ""; } setSyncBadge(true, "Sincronizado"); }).catch(() => setSyncBadge(false, "Respaldo local"));
     }
     function saveAdminNotes() {
-      const day = document.getElementById("adminDaySelect").value;
-      const payload = { dia: document.getElementById("noteDia").value, reunion: document.getElementById("noteReunion").value, updatedBy: currentSession.key, updatedAt: new Date().toISOString() };
-      notesCache[day] = payload;
-      localStorage.setItem("pfj_admin_notes", JSON.stringify(notesCache));
-      if (db) {
-        db.collection("admin_notes").doc(day).set(payload)
-          .then(() => { setSyncBadge(true, "Guardado en nube"); showToast("Notas sincronizadas"); })
-          .catch(() => { setSyncBadge(false, "Guardado local"); showToast("Sin conexión: guardado localmente"); });
-      }
+      const day = document.getElementById("adminDaySelect").value, payload = { dia: document.getElementById("noteDia").value, reunion: document.getElementById("noteReunion").value, updatedBy: currentSession.key, updatedAt: new Date().toISOString() };
+      notesCache[day] = payload; localStorage.setItem("pfj_admin_notes", JSON.stringify(notesCache));
+      if (db) db.collection("admin_notes").doc(day).set(payload).then(() => { setSyncBadge(true, "Guardado en nube"); showToast("Notas sincronizadas"); }).catch(() => { setSyncBadge(false, "Guardado local"); showToast("Guardado localmente"); });
     }
     function copyWhatsAppSummary() {
-      const dayText = document.getElementById("adminDaySelect").selectedOptions[0].text;
-      const d = document.getElementById("noteDia").value.trim() || "(sin notas)";
-      const r = document.getElementById("noteReunion").value.trim() || "(sin notas)";
+      const dayText = document.getElementById("adminDaySelect").selectedOptions[0].text, d = document.getElementById("noteDia").value.trim() || "(sin notas)", r = document.getElementById("noteReunion").value.trim() || "(sin notas)";
       navigator.clipboard.writeText(`*PFJ 2027 · Cías. 7 y 8 — ${dayText}*\n\n📝 *Observaciones del día:*\n${d}\n\n🌙 *Reunión nocturna coord. auxiliares:*\n${r}`).then(() => showToast("Resumen copiado para WhatsApp"));
     }
     function renderAdminYouthList() {
       const grp = document.getElementById("adminGroupSelect").value;
-      const draw = (arr) => {
-        const el = document.getElementById("adminYouthList");
-        if (!arr.length) { el.innerHTML = `<p style="font-size:0.82rem; color:var(--muted);">Aún no hay jóvenes cargados.</p>`; return; }
-        el.innerHTML = arr.map((name, i) => `<div class="youth-item"><span>${i+1}. ${name}</span><button class="btn btn-danger" style="padding:4px 8px; font-size:0.72rem;" onclick="removeYouth('${grp}', ${i})">Quitar</button></div>`).join("");
-      };
+      const draw = (arr) => { document.getElementById("adminYouthList").innerHTML = arr.length ? arr.map((name, i) => `<div class="youth-item"><span>${i+1}. ${name}</span><button class="btn btn-danger" style="padding:4px 8px; font-size:0.72rem;" onclick="removeYouth('${grp}', ${i})">Quitar</button></div>`).join("") : `<p style="font-size:0.82rem; color:var(--muted);">Aún no hay jóvenes cargados.</p>`; };
       draw(youthCache[grp] || []);
       if (db) db.collection("youth_groups").doc(grp).get().then(doc => { if (doc.exists && Array.isArray(doc.data().members)) { youthCache[grp] = doc.data().members; localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache)); draw(youthCache[grp]); } }).catch(() => {});
     }
     function addYouth() {
-      const grp = document.getElementById("adminGroupSelect").value;
-      const input = document.getElementById("newYouthName");
-      const name = input.value.trim();
+      const grp = document.getElementById("adminGroupSelect").value, input = document.getElementById("newYouthName"), name = input.value.trim();
       if (!name) return;
-      const arr = youthCache[grp] ? [...youthCache[grp]] : [];
-      arr.push(name); youthCache[grp] = arr;
-      localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache));
-      input.value = ""; renderAdminYouthList();
+      const arr = youthCache[grp] ? [...youthCache[grp]] : []; arr.push(name); youthCache[grp] = arr;
+      localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache)); input.value = ""; renderAdminYouthList();
       if (db) db.collection("youth_groups").doc(grp).set({ members: arr }).then(() => showToast("Joven agregado")).catch(() => {});
     }
     function removeYouth(grp, idx) {
-      const arr = (youthCache[grp] || []).filter((_, i) => i !== idx);
-      youthCache[grp] = arr; localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache));
-      renderAdminYouthList();
+      const arr = (youthCache[grp] || []).filter((_, i) => i !== idx); youthCache[grp] = arr;
+      localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache)); renderAdminYouthList();
       if (db) db.collection("youth_groups").doc(grp).set({ members: arr }).catch(() => {});
     }
     function renderCounselorYouthList() {
       const grp = currentSession.group;
-      const draw = (arr) => {
-        const el = document.getElementById("counselorYouthList");
-        if (!arr.length) { el.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);">Aún no hay jóvenes asignados.</p>`; return; }
-        el.innerHTML = arr.map((name, i) => `<div class="youth-item"><span>${i+1}. ${name}</span></div>`).join("");
-      };
+      const draw = (arr) => { document.getElementById("counselorYouthList").innerHTML = arr.length ? arr.map((name, i) => `<div class="youth-item"><span>${i+1}. ${name}</span></div>`).join("") : `<p style="font-size:0.84rem; color:var(--muted);">Aún no hay jóvenes asignados.</p>`; };
       draw(youthCache[grp] || []);
       if (db) db.collection("youth_groups").doc(grp).get().then(doc => { if (doc.exists && Array.isArray(doc.data().members)) { youthCache[grp] = doc.data().members; localStorage.setItem("pfj_youth_groups", JSON.stringify(youthCache)); draw(youthCache[grp]); } setSyncBadge(true, "Actualizado"); }).catch(() => setSyncBadge(false, "Respaldo local"));
     }
     function saveCounselorNote() { localStorage.setItem("pfj_cnote_" + currentSession.group, document.getElementById("counselorLocalNote").value); showToast("Nota guardada"); }
     function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
 
-    // Init
-    renderDays();
-    renderActivities();
-    renderFaq();
-    renderChecklist();
-    updateTimerUI();
-    updateHeaderAuth();
+    renderDays(); renderActivities(); renderFaq(); renderChecklist(); updateTimerUI(); updateHeaderAuth();
   </script>
 </body>
 </html>
