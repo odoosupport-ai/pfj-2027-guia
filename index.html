@@ -1038,6 +1038,7 @@
             box.textContent = "";
             const map = {};
             snap.forEach(doc => { map[doc.id] = doc.data(); });
+            adminRecuentosCache = map;
 
             let pendientes = 0;
             let incidencias = 0;
