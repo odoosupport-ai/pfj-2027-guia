@@ -1,0 +1,9 @@
+{
+  "name": "PFJ Santa Fe 1 · Guía de Bolsillo",
+  "short_name": "PFJ Santa Fe 1",
+  "description": "Guía digital de las Compañías 7 y 8 — Regocíjate en Cristo (Filipenses 4:4)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EAEAEA",
+  "theme_color": "#141413"
+}
