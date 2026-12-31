@@ -1142,66 +1142,123 @@
         updatedAt: new Date().toISOString()
       }).then(() => showToast("Notas guardadas en nube"));
     }
+    let adminRecuentosCache = {};
+    let adminYouthCache = {};
+
     function copyWhatsAppSummary() {
+      const dayText = document.getElementById("adminDaySelect").selectedOptions[0].text;
       const d = document.getElementById("noteDia").value.trim() || "(sin notas)";
       const r = document.getElementById("noteReunion").value.trim() || "(sin notas)";
-      navigator.clipboard.writeText(`*PFJ Santa Fe 1 · Cías. 7 y 8*\n\n📝 *Día:*\n${d}\n\n🌙 *Reunión nocturna:*\n${r}`).then(() => showToast("Copiado para WhatsApp"));
+
+      const groups = ["c7g1h", "c7g2h", "c7g1m", "c8g1h", "c8g2h", "c8g1m"];
+      const recLines = groups.map(g => {
+        const rec = adminRecuentosCache[g];
+        if (!rec) return `• ${g.toUpperCase()}: ⏳ Pendiente`;
+        const ico = rec.status === "Todos presentes" ? "✅" : "⚠️";
+        return `• ${g.toUpperCase()}: ${ico} ${rec.present ?? "-"}/${rec.expected ?? "-"} (${rec.time || ""})`;
+      }).join("\n");
+
+      const msg = `*PFJ Santa Fe 1 · Cías. 7 y 8 — ${dayText}*\n\n` +
+        `📋 *Estado de recuentos:*\n${recLines}\n\n` +
+        `📝 *Observaciones del día:*\n${d}\n\n` +
+        `🌙 *Reunión nocturna coord. auxiliares:*\n${r}`;
+
+      navigator.clipboard.writeText(msg)
+        .then(() => showToast("Resumen diario copiado para WhatsApp"))
+        .catch(() => showToast("No se pudo copiar. Verificá permisos."));
     }
 
     function renderAdminTasks() {
       const grp = document.getElementById("assignGroupSelect").value;
       db.collection("group_tasks").doc(grp).get().then(doc => {
-        const box = document.getElementById("adminTasksList"); box.textContent = "";
+        const box = document.getElementById("adminTasksList");
+        box.textContent = "";
         const arr = (doc.exists && Array.isArray(doc.data().tasks)) ? doc.data().tasks : [];
-        arr.forEach((t, i) => {
+        if (!arr.length) {
+          box.appendChild(el("p", "", `Sin tareas asignadas para ${grp.toUpperCase()}.`));
+          return;
+        }
+        arr.forEach(t => {
           const row = el("div", "youth-item");
           row.appendChild(el("span", "", t));
           const del = el("button", "btn btn-danger", "Quitar");
           del.onclick = () => {
-            const next = arr.filter((_, idx) => idx !== i);
-            db.collection("group_tasks").doc(grp).set({ tasks: next }).then(() => renderAdminTasks());
+            if (!confirm(`¿Quitar la tarea "${t}"?`)) return;
+            db.collection("group_tasks").doc(grp).update({
+              tasks: firebase.firestore.FieldValue.arrayRemove(t)
+            }).then(() => {
+              renderAdminTasks();
+              showToast("Tarea eliminada");
+            }).catch(() => showToast("Error al quitar tarea"));
           };
-          row.appendChild(del); box.appendChild(row);
+          row.appendChild(del);
+          box.appendChild(row);
         });
-      }).catch(() => {});
+      }).catch(() => showToast("Sin conexión para leer tareas"));
     }
+
     function addGroupTask() {
       const grp = document.getElementById("assignGroupSelect").value;
       const inp = document.getElementById("newTaskInput");
-      const txt = inp.value.trim(); if (!txt) return;
-      db.collection("group_tasks").doc(grp).get().then(doc => {
-        const arr = (doc.exists && Array.isArray(doc.data().tasks)) ? doc.data().tasks : [];
-        arr.push(txt);
-        return db.collection("group_tasks").doc(grp).set({ tasks: arr });
-      }).then(() => { inp.value = ""; renderAdminTasks(); showToast("Tarea asignada"); });
+      const txt = inp.value.trim();
+      if (!txt) return;
+
+      db.collection("group_tasks").doc(grp).set({
+        tasks: firebase.firestore.FieldValue.arrayUnion(txt)
+      }, { merge: true }).then(() => {
+        inp.value = "";
+        renderAdminTasks();
+        showToast("Tarea asignada sin sobrescribir");
+      }).catch(() => showToast("Error al asignar tarea"));
     }
 
     function renderAdminYouthList() {
       const grp = document.getElementById("adminGroupSelect").value;
+      const q = (document.getElementById("adminYouthSearch")?.value || "").trim().toLowerCase();
+
       db.collection("youth_groups").doc(grp).get().then(doc => {
-        const box = document.getElementById("adminYouthList"); box.textContent = "";
+        const box = document.getElementById("adminYouthList");
+        box.textContent = "";
         const arr = (doc.exists && Array.isArray(doc.data().members)) ? doc.data().members : [];
-        arr.forEach((n, i) => {
+        adminYouthCache[grp] = arr;
+
+        const filtered = arr.filter(n => !q || n.toLowerCase().includes(q));
+        if (!filtered.length) {
+          box.appendChild(el("p", "", q ? `Sin resultados para "${q}".` : "Aún no hay jóvenes cargados."));
+          return;
+        }
+        filtered.forEach((n, i) => {
           const row = el("div", "youth-item");
           row.appendChild(el("span", "", `${i + 1}. ${n}`));
           const del = el("button", "btn btn-danger", "Quitar");
           del.onclick = () => {
-            const next = arr.filter((_, idx) => idx !== i);
-            db.collection("youth_groups").doc(grp).set({ members: next }).then(() => renderAdminYouthList());
+            if (!confirm(`¿Quitar a "${n}" de ${grp.toUpperCase()}?`)) return;
+            db.collection("youth_groups").doc(grp).update({
+              members: firebase.firestore.FieldValue.arrayRemove(n)
+            }).then(() => {
+              renderAdminYouthList();
+              showToast("Joven quitado");
+            }).catch(() => showToast("Error al quitar"));
           };
-          row.appendChild(del); box.appendChild(row);
+          row.appendChild(del);
+          box.appendChild(row);
         });
-      }).catch(() => {});
+      }).catch(() => showToast("Sin conexión para leer jóvenes"));
     }
+
     function addYouth() {
       const grp = document.getElementById("adminGroupSelect").value;
       const inp = document.getElementById("newYouthName");
-      const txt = inp.value.trim(); if (!txt) return;
-      db.collection("youth_groups").doc(grp).get().then(doc => {
-        const arr = (doc.exists && Array.isArray(doc.data().members)) ? doc.data().members : [];
-        arr.push(txt);
-        return db.collection("youth_groups").doc(grp).set({ members: arr });
-      }).then(() => { inp.value = ""; renderAdminYouthList(); showToast("Joven agregado"); });
+      const txt = inp.value.trim();
+      if (!txt) return;
+
+      db.collection("youth_groups").doc(grp).set({
+        members: firebase.firestore.FieldValue.arrayUnion(txt)
+      }, { merge: true }).then(() => {
+        inp.value = "";
+        renderAdminYouthList();
+        showToast("Joven agregado");
+      }).catch(() => showToast("Error al agregar joven"));
     }
 
     // MINI-CHAT (100% textContent seguro)
