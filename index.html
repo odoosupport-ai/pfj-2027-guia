@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1A2B4C" />
+  <meta name="theme-color" content="#141413" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>PFJ 2027 · Santa Fe 1 — Compañías 7 y 8</title>
+  <title>PFJ Santa Fe 1 · Regocíjate en Cristo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FFFFFF;
-      --stone: #EAEAEA;
-      --stone-soft: #F5F5F4;
+      --stone: #E8E9E4;
+      --stone-bg: #F3F4F0;
       --ink: #141413;
-      --muted: #5C5B57;
-      --gold: #D4AF37;
-      --gold-soft: #FBF6E6;
-      --navy: #1A2B4C;
-      --border: #DFDFDD;
+      --muted: #5E5E58;
+      --gold: #C9B058;
+      --gold-dark: #9B8434;
+      --gold-soft: #F9F5E6;
+      --gold-border: #E5D79E;
+      --border: #E1E2DC;
       --ok: #1E6B45;
       --danger: #9B2C2C;
       --radius: 14px;
@@ -28,37 +29,66 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--stone-soft);
+      background: var(--stone-bg);
       color: var(--ink);
       line-height: 1.5;
-      padding-bottom: 90px;
+      padding-bottom: 96px;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Header editorial con Logo del Templo */
     header {
       background: var(--bg);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
     }
     .header-inner {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-    .brand h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
-    .brand p { font-size: 0.72rem; color: var(--muted); }
-    .gold-dot { color: var(--gold); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .logo-badge {
+      width: 40px;
+      height: 46px;
+      background: var(--stone);
+      border-radius: 20px 20px 4px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .brand-text h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .brand-text p {
+      font-size: 0.7rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
     .btn-login {
-      background: var(--stone-soft);
+      background: var(--stone-bg);
       border: 1px solid var(--border);
       color: var(--ink);
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -66,40 +96,41 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: all 0.15s ease;
     }
     .btn-login:hover { border-color: var(--gold); background: var(--gold-soft); }
-    .btn-login.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-login.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    main { max-width: 820px; margin: 0 auto; padding: 16px; }
+    main { max-width: 840px; margin: 0 auto; padding: 16px; }
     .tab-panel { display: none; animation: fadeIn 0.2s ease; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
-    .card-gold { border-left: 4px solid var(--gold); background: linear-gradient(to right, var(--gold-soft), #FFFFFF 45%); }
-    .section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; margin-bottom: 4px; }
-    .section-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .card-gold { border-left: 3px solid var(--gold); background: linear-gradient(to right, var(--gold-soft), #FFFFFF 45%); }
+    .section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; font-weight: 600; margin-bottom: 3px; color: var(--ink); }
+    .section-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
     .badge {
       display: inline-block;
       font-size: 0.68rem;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--stone);
       color: var(--ink);
       margin-right: 4px;
       margin-bottom: 4px;
     }
-    .badge-gold { background: var(--gold-soft); color: #7C6008; border: 1px solid #EBD48A; }
+    .badge-gold { background: var(--gold-soft); color: var(--gold-dark); border: 1px solid var(--gold-border); }
     .ref-page { font-size: 0.72rem; color: var(--muted); font-style: italic; margin-top: 8px; }
     .tip-box {
       margin-top: 10px;
       padding: 10px 12px;
       border-radius: 10px;
       background: var(--gold-soft);
-      border: 1px solid #EBD48A;
+      border: 1px solid var(--gold-border);
       font-size: 0.8rem;
-      color: #4A3A05;
+      color: #4A3E10;
     }
 
     .search-box {
@@ -117,10 +148,11 @@
     .pills::-webkit-scrollbar { display: none; }
     .pill {
       flex: 0 0 auto;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
+      color: var(--ink);
       font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
@@ -129,8 +161,8 @@
 
     .sched-row { display: grid; grid-template-columns: 98px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--stone); align-items: start; }
     .sched-row:last-child { border-bottom: none; }
-    .sched-time { font-size: 0.78rem; font-weight: 600; color: var(--navy); }
-    .sched-title { font-size: 0.88rem; font-weight: 600; }
+    .sched-time { font-size: 0.78rem; font-weight: 700; color: var(--gold-dark); }
+    .sched-title { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
     .sched-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
 
     .acc-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
@@ -149,7 +181,7 @@
       gap: 10px;
       cursor: pointer;
     }
-    .acc-btn:hover { background: var(--stone-soft); }
+    .acc-btn:hover { background: var(--stone-bg); }
     .acc-body { display: none; padding: 12px 15px 14px; font-size: 0.85rem; color: #2F2E2B; border-top: 1px solid var(--stone); }
     .acc-item.open .acc-body { display: block; }
     .acc-item.open .acc-arrow { transform: rotate(180deg); }
@@ -161,32 +193,32 @@
       justify-content: space-between;
       gap: 10px;
       padding: 6px 10px;
-      background: var(--stone-soft);
+      background: var(--stone-bg);
       border-radius: 8px;
       margin-bottom: 5px;
       font-size: 0.82rem;
     }
-    .block-list li strong { color: var(--navy); }
+    .block-list li strong { color: var(--ink); }
 
     table.simple-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 8px; }
     table.simple-tbl th, table.simple-tbl td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--stone); }
-    table.simple-tbl th { font-weight: 700; color: var(--navy); background: var(--stone-soft); }
+    table.simple-tbl th { font-weight: 700; color: var(--ink); background: var(--stone-bg); }
 
     .timer-sticky {
       position: sticky;
-      top: 62px;
+      top: 66px;
       z-index: 25;
-      border-left: 4px solid var(--gold);
+      border-left: 3px solid var(--gold);
       background: var(--bg);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
     }
     .timer-box { text-align: center; padding: 6px 0; }
-    .timer-act-title { font-size: 0.78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; }
-    .timer-display { font-family: 'Inter', monospace; font-size: 2.2rem; font-weight: 700; color: var(--navy); letter-spacing: 1px; margin: 2px 0; }
-    .timer-label { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .timer-act-title { font-size: 0.76rem; font-weight: 700; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.6px; }
+    .timer-display { font-family: 'Inter', monospace; font-size: 2.3rem; font-weight: 700; color: var(--ink); letter-spacing: 1px; margin: 2px 0; }
+    .timer-label { font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
     .btn {
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -195,11 +227,11 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .btn-gold { background: var(--gold); color: var(--ink); border-color: #C29E2B; }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-gold { background: var(--gold); color: var(--ink); border-color: #B69B42; }
     .btn-ok { background: #E6F4EC; color: var(--ok); border-color: #9AD4B5; }
     .btn-danger { background: #FFF5F5; color: var(--danger); border-color: #FEB2B2; }
-    .btn-pill-active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-pill-active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
     input[type="text"], input[type="password"], textarea, select {
@@ -218,10 +250,10 @@
 
     .check-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--stone); font-size: 0.86rem; }
     .check-row:last-child { border-bottom: none; }
-    .check-row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--gold); }
+    .check-row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--gold-dark); }
     .check-row.done span { text-decoration: line-through; color: var(--muted); }
 
-    .youth-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; background: var(--stone-soft); border-radius: 9px; margin-bottom: 6px; font-size: 0.85rem; }
+    .youth-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; background: var(--stone-bg); border-radius: 9px; margin-bottom: 6px; font-size: 0.85rem; }
     .sync-status { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: var(--stone); color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
     .sync-status.online { background: #E6F4EC; color: var(--ok); }
 
@@ -233,7 +265,7 @@
       display: flex;
       justify-content: space-around;
       padding: 8px 4px max(8px, env(safe-area-inset-bottom));
-      z-index: 40;
+      z-index: 60;
     }
     .nav-btn {
       background: none;
@@ -246,17 +278,18 @@
       font-weight: 500;
       color: var(--muted);
       cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 4px 12px;
+      border-radius: 10px;
     }
     .nav-btn span.ico { font-size: 1.15rem; }
-    .nav-btn.active { color: var(--navy); font-weight: 700; }
+    .nav-btn.active { color: var(--ink); font-weight: 700; background: var(--gold-soft); }
 
+    /* Mini-Chat Flotante (siempre visible) */
     .chat-fab {
       position: fixed;
       right: 16px;
-      bottom: 78px;
-      background: var(--navy);
+      bottom: 84px;
+      background: var(--ink);
       color: #fff;
       border: 2px solid var(--gold);
       border-radius: 999px;
@@ -264,8 +297,8 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(26,43,76,0.28);
-      z-index: 50;
+      box-shadow: 0 8px 22px rgba(20,20,19,0.28);
+      z-index: 9999;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -273,7 +306,7 @@
     .chat-drawer {
       position: fixed;
       right: 16px;
-      bottom: 132px;
+      bottom: 138px;
       width: min(360px, calc(100vw - 32px));
       height: 430px;
       background: var(--bg);
@@ -283,25 +316,25 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
-      z-index: 60;
+      z-index: 10000;
     }
     .chat-drawer.open { display: flex; }
-    .chat-head { background: var(--navy); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600; }
+    .chat-head { background: var(--ink); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600; border-bottom: 2px solid var(--gold); }
     .chat-head button { background: none; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
-    .chat-msgs { flex: 1; overflow-y: auto; padding: 12px; background: var(--stone-soft); display: flex; flex-direction: column; gap: 8px; }
+    .chat-msgs { flex: 1; overflow-y: auto; padding: 12px; background: var(--stone-bg); display: flex; flex-direction: column; gap: 8px; }
     .msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; font-size: 0.82rem; line-height: 1.45; }
     .msg-bot { background: var(--bg); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
-    .msg-user { background: var(--navy); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .msg-user { background: var(--ink); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
     .chat-quick { display: flex; gap: 5px; overflow-x: auto; padding: 6px 10px; background: var(--bg); border-top: 1px solid var(--stone); scrollbar-width: none; }
     .chat-quick::-webkit-scrollbar { display: none; }
-    .chat-chip { flex: 0 0 auto; font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--stone-soft); cursor: pointer; }
+    .chat-chip { flex: 0 0 auto; font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--gold-soft); color: var(--gold-dark); cursor: pointer; font-weight: 600; }
     .chat-input-row { display: flex; gap: 6px; padding: 8px; background: var(--bg); border-top: 1px solid var(--border); }
     .chat-input-row input { margin-bottom: 0; padding: 8px 10px; font-size: 0.82rem; border-radius: 999px; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 19, 0.52); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 19, 0.52); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 11000; }
     .modal-backdrop.open { display: flex; }
     .modal { background: var(--bg); border-radius: 16px; max-width: 400px; width: 100%; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.18); }
-    .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; display: none; z-index: 120; }
+    .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; display: none; z-index: 12000; }
     .toast.show { display: block; }
   </style>
 </head>
@@ -310,8 +343,20 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>Regocíjate en Cristo <span class="gold-dot">✦</span></h1>
-        <p>PFJ 2027 · Santa Fe 1 · Compañías 7 y 8</p>
+        <!-- Logo vectorial del templo con puerta dorada -->
+        <div class="logo-badge" aria-hidden="true">
+          <svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2L14 5" stroke="#C9B058" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 5L11 16H17L14 5Z" fill="#FFFFFF" stroke="#141413" stroke-width="1.2" stroke-linejoin="round"/>
+            <rect x="6" y="16" width="16" height="17" fill="#FFFFFF" stroke="#141413" stroke-width="1.2"/>
+            <path d="M8 16V12M11 16V13M17 16V13M20 16V12" stroke="#141413" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M11.5 33V25.5C11.5 24.1 12.6 23 14 23C15.4 23 16.5 24.1 16.5 25.5V33H11.5Z" fill="#C9B058" stroke="#141413" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>REGOCÍJATE EN CRISTO</h1>
+          <p id="headerSubtitle">PFJ Santa Fe 1 · Compañías 7 y 8</p>
+        </div>
       </div>
       <button id="loginOpenBtn" class="btn-login" onclick="openLoginOrPanel()">
         <span id="loginBtnIcon">🔒</span>
@@ -325,18 +370,17 @@
     <section id="tab-horario" class="tab-panel active">
       <div class="card card-gold" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
         <div>
-          <div style="font-size:0.72rem; font-weight:700; color:var(--navy); text-transform:uppercase;">Acceso rápido</div>
+          <div style="font-size:0.7rem; font-weight:700; color:var(--gold-dark); text-transform:uppercase; letter-spacing:0.5px;">Filipenses 4:4 · Acceso rápido</div>
           <div style="font-size:0.9rem; font-weight:600;" id="nowQuickLabel">¿Qué sigue ahora? Toca para ir al bloque del día.</div>
         </div>
         <button class="btn btn-gold" onclick="jumpToNow()">Ir al horario →</button>
       </div>
 
       <h2 class="section-title">Horario Argentino</h2>
-      <p class="section-sub">Cronograma semanal completo para las Compañías 7 y 8.</p>
+      <p class="section-sub" id="scheduleSub">Cronograma semanal completo para PFJ Santa Fe 1 (Compañías 7 y 8).</p>
       <div class="pills" id="dayPills"></div>
       <div class="card" id="scheduleList"></div>
 
-      <!-- Anuncios sugeridos del día -->
       <div class="card">
         <h3 style="font-size:0.98rem; margin-bottom:4px;">📣 Anuncios sugeridos del día</h3>
         <div id="dayAnnouncements" style="font-size:0.84rem; color:#2F2E2B;"></div>
@@ -368,24 +412,21 @@
       <div id="activitiesList"></div>
     </section>
 
-    <!-- TAB 3: CHECKLIST PERSONALIZADO POR ROL -->
+    <!-- TAB 3: CHECKLIST -->
     <section id="tab-checklist" class="tab-panel">
       <h2 class="section-title" id="checklistTitle">Checklist de Bolsillo</h2>
-      <p class="section-sub" id="checklistSub">Inicia sesión con tu clave (auxh, auxm, c7g1h...) para ver tus tareas personalizadas.</p>
+      <p class="section-sub" id="checklistSub">Inicia sesión con tu clave (auxh, auxm, c7g1h...) para ver tu compañía y tareas.</p>
 
-      <!-- Tareas asignadas por Admin (solo se muestra si es consejero logueado) -->
       <div class="card card-gold" id="assignedTasksCard" style="display:none;">
         <h3 style="font-size:0.98rem; margin-bottom:6px;">📌 Mis tareas asignadas (en vivo)</h3>
         <div id="myAssignedTasksList"></div>
       </div>
 
-      <!-- Checklist del rol -->
       <div class="card" id="checklistContainer"></div>
 
-      <!-- Tabla de puestos de baile -->
       <div class="card">
         <h3 style="font-size:0.98rem; margin-bottom:4px;">💃 Puestos de Baile (Día 2 y Día 5)</h3>
-        <p style="font-size:0.78rem; color:var(--muted);">Asignaciones de supervisión para las Compañías 7 y 8.</p>
+        <p style="font-size:0.78rem; color:var(--muted);" id="danceSub">Asignaciones de supervisión.</p>
         <table class="simple-tbl" id="dancePostsTable">
           <thead><tr><th>Puesto</th><th>Grupo / Responsable</th></tr></thead>
           <tbody></tbody>
@@ -419,7 +460,6 @@
         </div>
       </div>
 
-      <!-- ADMIN (auxh / auxm) -->
       <div id="adminView" style="display:none;">
         <div class="card card-gold">
           <h3 style="font-size:1rem; margin-bottom:6px;">📝 Notas del día (Compañías 7 y 8)</h3>
@@ -443,10 +483,8 @@
           </div>
         </div>
 
-        <!-- Asignar tareas al Checklist de cada grupo -->
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:6px;">📌 Asignar tareas al Checklist por grupo</h3>
-          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Lo que cargues aquí aparecerá arriba de todo en el Checklist de ese consejero.</p>
           <label for="assignGroupSelect">Grupo / Consejero</label>
           <select id="assignGroupSelect" onchange="renderAdminTasks()">
             <option value="c7g1h">Compañía 7 · Grupo 1 Hombres (c7g1h)</option>
@@ -463,28 +501,22 @@
           <div id="adminTasksList" style="margin-top:10px;"></div>
         </div>
 
-        <!-- Estado de recuentos -->
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:6px;">📋 Estado de Recuentos (reportes rápidos)</h3>
           <div id="adminRecuentosList"><p style="font-size:0.82rem; color:var(--muted);">Aún no hay reportes de recuento hoy.</p></div>
         </div>
 
-        <!-- Observación de consejeros -->
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:6px;">👁️ Checklist de Observación de Consejeros</h3>
-          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Preguntas clave: ¿Cómo cree que le fue? ¿Cómo reaccionaron los jóvenes? ¿Qué salió bien? ¿Qué mejorar?</p>
           <div id="obsChecklist"></div>
         </div>
 
-        <!-- Notas de agradecimiento -->
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:6px;">💛 Notas de agradecimiento (Día 1 al 6)</h3>
-          <p style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">Anota personas a agradecer al final de la sesión (matrimonio director, maestros, comedor, limpieza).</p>
           <textarea id="thanksNote" placeholder="Ej: Personal del comedor, Hermano Pérez (audiovisuales)..."></textarea>
           <button class="btn btn-primary" onclick="saveThanksNote()">Guardar agradecimientos</button>
         </div>
 
-        <!-- Jóvenes asignados -->
         <div class="card">
           <h3 style="font-size:1rem; margin-bottom:6px;">👥 Jóvenes asignados por grupo</h3>
           <label for="adminGroupSelect">Seleccionar grupo</label>
@@ -504,7 +536,6 @@
         </div>
       </div>
 
-      <!-- CONSEJERO -->
       <div id="counselorView" style="display:none;">
         <div class="card card-gold">
           <h3 style="font-size:1rem; margin-bottom:6px;">📣 Reporte rápido de recuento</h3>
@@ -529,11 +560,11 @@
     </section>
   </main>
 
-  <!-- Mini-Chat Offline -->
+  <!-- Mini-Chat Flotante (siempre visible) -->
   <button class="chat-fab" onclick="toggleChat()">💬 Ayuda PFJ</button>
   <div class="chat-drawer" id="chatDrawer">
     <div class="chat-head">
-      <span>🤖 Ayuda PFJ (Offline)</span>
+      <span>🤖 Ayuda PFJ · Santa Fe 1 (Offline)</span>
       <button onclick="toggleChat()">✕</button>
     </div>
     <div class="chat-msgs" id="chatMsgs">
@@ -599,16 +630,16 @@
     }
 
     const ACCOUNTS = {
-      auxh:  { role: "admin", label: "Leonel Carrera (Coord. Auxiliar)" },
-      auxm:  { role: "admin", label: "Ludmila Morizon (Coord. Auxiliar)" },
-      c7g1h: { role: "counselor", group: "c7g1h", label: "Compañía 7 · Grupo 1 Hombres" },
-      c7g2h: { role: "counselor", group: "c7g2h", label: "Compañía 7 · Grupo 2 Hombres" },
-      c7g1m: { role: "counselor", group: "c7g1m", label: "Compañía 7 · Grupo 1 Mujeres" },
-      c7m:   { role: "counselor", group: "c7g1m", label: "Compañía 7 · Grupo 1 Mujeres" },
-      c8g1h: { role: "counselor", group: "c8g1h", label: "Compañía 8 · Grupo 1 Hombres" },
-      c8g2h: { role: "counselor", group: "c8g2h", label: "Compañía 8 · Grupo 2 Hombres" },
-      c8g1m: { role: "counselor", group: "c8g1m", label: "Compañía 8 · Grupo 1 Mujeres" },
-      c8m:   { role: "counselor", group: "c8g1m", label: "Compañía 8 · Grupo 1 Mujeres" }
+      auxh:  { role: "admin", company: "7 y 8", label: "Leonel Carrera (Coord. Auxiliar)" },
+      auxm:  { role: "admin", company: "7 y 8", label: "Ludmila Morizon (Coord. Auxiliar)" },
+      c7g1h: { role: "counselor", company: "7", group: "c7g1h", label: "Compañía 7 · Grupo 1 Hombres" },
+      c7g2h: { role: "counselor", company: "7", group: "c7g2h", label: "Compañía 7 · Grupo 2 Hombres" },
+      c7g1m: { role: "counselor", company: "7", group: "c7g1m", label: "Compañía 7 · Grupo 1 Mujeres" },
+      c7m:   { role: "counselor", company: "7", group: "c7g1m", label: "Compañía 7 · Grupo 1 Mujeres" },
+      c8g1h: { role: "counselor", company: "8", group: "c8g1h", label: "Compañía 8 · Grupo 1 Hombres" },
+      c8g2h: { role: "counselor", company: "8", group: "c8g2h", label: "Compañía 8 · Grupo 2 Hombres" },
+      c8g1m: { role: "counselor", company: "8", group: "c8g1m", label: "Compañía 8 · Grupo 1 Mujeres" },
+      c8m:   { role: "counselor", company: "8", group: "c8g1m", label: "Compañía 8 · Grupo 1 Mujeres" }
     };
     let currentSession = JSON.parse(localStorage.getItem("pfj_session") || "null");
 
@@ -760,10 +791,9 @@
       { q: "¿Qué pasa con el comedor si un joven ensaya el Programa musical?", a: "Deben comer rápido; pueden pasar al frente de la fila de PFJ si es necesario, pero NUNCA delante de personas ajenas a la conferencia.", ref: "Manual personal, pág. 45." },
       { q: "¿Qué se cuida en las fotos y presentación de diapositivas?", a: "Que no se vean claramente las tarjetas de identificación, evitar señas/gestos con las manos, cuidar la privacidad y usar música acorde a Para la Fortaleza de la Juventud.", ref: "Manual personal, pág. 103." },
       { q: "¿Cuándo y cómo se devuelven las llaves y se informan daños?", a: "El Día 1 se revisan e informan daños previos. El Día 6 se revisan habitaciones, se entregan las bolsas de llaves al coordinador auxiliar en la reunión final y se reporta cualquier pérdida o daño.", ref: "Manual personal, págs. 25, 77–78 y 134." },
-      { q: "¿Qué es la guardia nocturna del Día 5?", a: "Mayor supervisión la última noche en salidas, pasillos y dormitorios para cuidar el descanso y seguridad de los jóvenes.", ref: "Manual personal, pág. 9 y 133." }
+      { q: "¿Qué es la guardia nocturna del Día 5?", a: "Mayor supervisión la última noche en salidas, pasillos y dormitorios para cuidar el descanso y seguridad de los jóvenes.", ref: "Manual personal, págs. 9 y 133." }
     ];
 
-    // CHECKLISTS DIFERENCIADOS POR ROL
     const CHECKLIST_ADMIN = [
       "Recopilar informes de daños de habitaciones antes de la tarde del Día 1",
       "Anotar teléfonos de consejeros y compartir la lista con coordinadores",
@@ -799,6 +829,34 @@
 
     const OBS_GROUPS = ["c7g1h (Cía. 7 G1 H)", "c7g2h (Cía. 7 G2 H)", "c7g1m (Cía. 7 Mujeres)", "c8g1h (Cía. 8 G1 H)", "c8g2h (Cía. 8 G2 H)", "c8g1m (Cía. 8 Mujeres)"];
 
+    // APLICAR FILTRO DE COMPAÑÍA SEGÚN USUARIO
+    function getCompanyLabel() {
+      if (!currentSession || currentSession.role === "admin") return "Compañías 7 y 8";
+      return "Compañía " + currentSession.company;
+    }
+
+    function updateHeaderAuth() {
+      const btn = document.getElementById("loginOpenBtn"), txt = document.getElementById("loginBtnText"), ico = document.getElementById("loginBtnIcon");
+      const sub = document.getElementById("headerSubtitle");
+      const schSub = document.getElementById("scheduleSub");
+      const danceSub = document.getElementById("danceSub");
+      const compLbl = getCompanyLabel();
+
+      sub.textContent = `PFJ Santa Fe 1 · ${compLbl}`;
+      schSub.textContent = `Cronograma semanal completo para ${compLbl}.`;
+      danceSub.textContent = `Asignaciones de supervisión para ${compLbl}.`;
+
+      if (currentSession) {
+        btn.classList.add("active");
+        txt.textContent = currentSession.role === "admin" ? "Admin" : `Cía. ${currentSession.company} · ${currentSession.group.slice(2).toUpperCase()}`;
+        ico.textContent = "👤";
+      } else {
+        btn.classList.remove("active");
+        txt.textContent = "Acceso";
+        ico.textContent = "🔒";
+      }
+    }
+
     // RENDER UI
     let activeDay = "Día 1";
     function renderDays() {
@@ -832,7 +890,7 @@
             <span class="acc-arrow">▼</span>
           </button>
           <div class="acc-body">
-            <p style="font-size:0.78rem; color:var(--navy); font-weight:600; margin-bottom:6px;">Dirige: ${act.dirige}</p>
+            <p style="font-size:0.78rem; color:var(--gold-dark); font-weight:600; margin-bottom:6px;">Dirige: ${act.dirige}</p>
             <p>${act.desc}</p>
             <ul class="block-list">${act.blocks.map(b => `<li><span>${b.name}</span><strong>${b.min} min</strong></li>`).join("")}</ul>
             ${act.tip ? `<div class="tip-box">💡 ${act.tip}</div>` : ""}
@@ -854,7 +912,6 @@
       `).join("");
     }
 
-    // CHECKLIST POR ROL + TAREAS ASIGNADAS
     let tasksCache = JSON.parse(localStorage.getItem("pfj_group_tasks") || "{}");
     function renderChecklist() {
       const isAdmin = currentSession && currentSession.role === "admin";
@@ -863,11 +920,11 @@
       const items = isAdmin ? CHECKLIST_ADMIN : CHECKLIST_COUNSELOR;
 
       document.getElementById("checklistTitle").textContent = isAdmin
-        ? "Checklist · Coord. Auxiliares"
-        : (isCounselor ? `Checklist · ${currentSession.group.toUpperCase()}` : "Checklist de Bolsillo");
+        ? "Checklist · Coord. Auxiliares (Cías. 7 y 8)"
+        : (isCounselor ? `Checklist · Compañía ${currentSession.company} (${currentSession.group.slice(2).toUpperCase()})` : "Checklist de Bolsillo");
       document.getElementById("checklistSub").textContent = isAdmin
         ? "Tareas clave de Leonel y Ludmila según el manual."
-        : (isCounselor ? "Tus tareas base más las asignaciones en vivo." : "Inicia sesión para ver tu checklist personalizado.");
+        : (isCounselor ? "Tus tareas base de compañía más las asignaciones en vivo." : "Inicia sesión para ver tu compañía y tareas.");
 
       const saved = JSON.parse(localStorage.getItem("pfj_chk_" + roleKey) || "{}");
       document.getElementById("checklistContainer").innerHTML = items.map((txt, i) => `
@@ -877,10 +934,8 @@
         </label>
       `).join("");
 
-      // Mostrar tabla de puestos de baile
       document.querySelector("#dancePostsTable tbody").innerHTML = DANCE_POSTS.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join("");
 
-      // Si es consejero, cargar tareas asignadas desde Firebase
       const card = document.getElementById("assignedTasksCard");
       if (isCounselor) {
         card.style.display = "block";
@@ -965,18 +1020,13 @@
       closeLoginModal(); updateHeaderAuth(); renderChecklist(); renderPrivatePanel(); switchTab("panel"); showToast("Bienvenido/a: " + acc.label);
     }
     function logout() { currentSession = null; localStorage.removeItem("pfj_session"); updateHeaderAuth(); renderChecklist(); switchTab("horario"); showToast("Sesión cerrada"); }
-    function updateHeaderAuth() {
-      const btn = document.getElementById("loginOpenBtn"), txt = document.getElementById("loginBtnText"), ico = document.getElementById("loginBtnIcon");
-      if (currentSession) { btn.classList.add("active"); txt.textContent = currentSession.role === "admin" ? "Admin" : currentSession.group.toUpperCase(); ico.textContent = "👤"; }
-      else { btn.classList.remove("active"); txt.textContent = "Acceso"; ico.textContent = "🔒"; }
-    }
 
     let notesCache = JSON.parse(localStorage.getItem("pfj_admin_notes") || "{}");
     let youthCache = JSON.parse(localStorage.getItem("pfj_youth_groups") || "{}");
 
     function renderPrivatePanel() {
       if (!currentSession) return;
-      document.getElementById("panelTitle").textContent = currentSession.role === "admin" ? "Panel Admin · Auxiliares" : currentSession.label;
+      document.getElementById("panelTitle").textContent = currentSession.role === "admin" ? "Panel Admin · Auxiliares" : `Compañía ${currentSession.company}`;
       document.getElementById("panelSub").textContent = currentSession.label;
       document.getElementById("adminView").style.display = currentSession.role === "admin" ? "block" : "none";
       document.getElementById("counselorView").style.display = currentSession.role === "counselor" ? "block" : "none";
@@ -989,7 +1039,6 @@
       }
     }
 
-    // Asignar tareas a grupos desde Admin
     function renderAdminTasks() {
       const grp = document.getElementById("assignGroupSelect").value;
       const draw = (arr) => {
@@ -1046,7 +1095,7 @@
     }
     function copyWhatsAppSummary() {
       const dayText = document.getElementById("adminDaySelect").selectedOptions[0].text, d = document.getElementById("noteDia").value.trim() || "(sin notas)", r = document.getElementById("noteReunion").value.trim() || "(sin notas)";
-      navigator.clipboard.writeText(`*PFJ 2027 · Cías. 7 y 8 — ${dayText}*\n\n📝 *Observaciones del día:*\n${d}\n\n🌙 *Reunión nocturna coord. auxiliares:*\n${r}`).then(() => showToast("Resumen copiado para WhatsApp"));
+      navigator.clipboard.writeText(`*PFJ Santa Fe 1 · Cías. 7 y 8 — ${dayText}*\n\n📝 *Observaciones del día:*\n${d}\n\n🌙 *Reunión nocturna coord. auxiliares:*\n${r}`).then(() => showToast("Resumen copiado para WhatsApp"));
     }
     function renderAdminYouthList() {
       const grp = document.getElementById("adminGroupSelect").value;
