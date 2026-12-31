@@ -810,7 +810,7 @@
     function renderActivities() {
       const q = (document.getElementById("actSearch").value || "").toLowerCase();
       const pills = document.getElementById("actDayPills"); pills.textContent = "";
-      ["Todos", "Día 2", "Día 5"].forEach(d => {
+      ["Todos", "Día 1", "Día 2", "Día 3", "Día 4", "Día 5"].forEach(d => {
         const b = el("button", "pill" + (d === activeActDay ? " active" : ""), d);
         b.onclick = () => { activeActDay = d; renderActivities(); };
         pills.appendChild(b);
