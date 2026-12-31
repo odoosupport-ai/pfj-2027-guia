@@ -596,6 +596,53 @@
       }
     });
 
+    function renderBottomNav() {
+      const nav = document.getElementById("bottomNav");
+      if (!nav) return;
+      nav.textContent = "";
+
+      let items = [];
+      if (currentRole === "admin") {
+        items = [
+          { tab: "home-admin", ico: "🏠", label: "Inicio" },
+          { tab: "panel", ico: "👥", label: "Grupos" },
+          { tab: "checklist", ico: "📌", label: "Tareas" },
+          { tab: "horario", ico: "📅", label: "Horario" },
+          { tab: "actividades", ico: "✨", label: "Actividades" }
+        ];
+      } else if (currentRole === "counselor") {
+        items = [
+          { tab: "home-counselor", ico: "🏠", label: "Inicio" },
+          { tab: "horario", ico: "📅", label: "Horario" },
+          { tab: "panel", ico: "👥", label: "Jóvenes" },
+          { tab: "checklist", ico: "✅", label: "Tareas" },
+          { tab: "faq", ico: "❓", label: "Ayuda" }
+        ];
+      } else {
+        items = [
+          { tab: "horario", ico: "📅", label: "Horario" },
+          { tab: "actividades", ico: "✨", label: "Actividades" },
+          { tab: "checklist", ico: "✅", label: "Checklist" },
+          { tab: "faq", ico: "❓", label: "FAQ" },
+          { tab: "login", ico: "🔒", label: "Panel" }
+        ];
+      }
+
+      items.forEach(it => {
+        const b = el("button", "nav-btn");
+        b.dataset.tab = it.tab;
+        b.appendChild(el("span", "ico", it.ico));
+        b.appendChild(el("span", "", it.label));
+        b.onclick = () => {
+          if (it.tab === "login") openLoginOrPanel();
+          else if (it.tab === "checklist") { switchTab("checklist"); renderChecklist(); }
+          else if (it.tab === "panel") { renderPrivatePanel(); switchTab("panel"); }
+          else switchTab(it.tab);
+        };
+        nav.appendChild(b);
+      });
+    }
+
     function updateUIForRole() {
       const btn = document.getElementById("loginOpenBtn");
       const sub = document.getElementById("headerSubtitle");
@@ -603,13 +650,23 @@
       const compTxt = currentRole === "counselor" ? `Compañía ${currentCompany}` : "Compañías 7 y 8";
       sub.textContent = `PFJ Santa Fe 1 · ${compTxt}`;
       schSub.textContent = `Cronograma semanal para ${compTxt}.`;
+
       if (currentUser) {
         btn.classList.add("active");
         btn.textContent = currentRole === "admin" ? "Admin" : currentGroup.toUpperCase();
+        if (currentRole === "counselor") {
+          document.getElementById("consHomeGroupBadge").textContent = `COMPAÑÍA ${currentCompany} · ${currentGroup.toUpperCase()}`;
+          document.getElementById("consHomeTitle").textContent = `Mi compañía (${currentGroup.toUpperCase()})`;
+        }
       } else {
         btn.classList.remove("active");
         btn.textContent = "Acceso";
       }
+
+      renderBottomNav();
+      if (currentRole === "admin") switchTab("home-admin");
+      else if (currentRole === "counselor") switchTab("home-counselor");
+    }
     }
 
     function openLoginOrPanel() {
