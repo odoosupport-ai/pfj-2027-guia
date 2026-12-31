@@ -1301,6 +1301,97 @@
     }
 
     renderDays(); renderActivities(); renderFaq(); renderChecklist(); updateTimerUI(pausedRemaining);
+    let unsubAnuncios = null;
+
+    function listenAnuncios() {
+      if (unsubAnuncios || !currentUser) return;
+      unsubAnuncios = db.collection("anuncios").orderBy("createdAt", "desc").limit(5).onSnapshot(snap => {
+        const card = document.getElementById("liveAnunciosCard");
+        const list = document.getElementById("liveAnunciosList");
+        const adminList = document.getElementById("adminAnunciosList");
+        list.textContent = "";
+        if (adminList) adminList.textContent = "";
+
+        if (snap.empty) {
+          card.style.display = "none";
+          return;
+        }
+        card.style.display = "block";
+        snap.forEach(doc => {
+          const d = doc.data();
+          const row = el("div", "youth-item");
+          row.appendChild(el("span", "", d.text));
+          row.appendChild(el("span", "badge badge-gold", d.time || ""));
+          list.appendChild(row);
+
+          if (adminList && currentRole === "admin") {
+            const aRow = el("div", "youth-item");
+            aRow.appendChild(el("span", "", `${d.text} (${d.time || ""})`));
+            const del = el("button", "btn btn-danger", "Borrar");
+            del.onclick = () => {
+              if (!confirm("¿Borrar este aviso?")) return;
+              db.collection("anuncios").doc(doc.id).delete().then(() => showToast("Aviso borrado"));
+            };
+            aRow.appendChild(del);
+            adminList.appendChild(aRow);
+          }
+        });
+      });
+    }
+
+    function publishAnuncio() {
+      const inp = document.getElementById("newAnuncioInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const time = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+      db.collection("anuncios").add({
+        text,
+        time,
+        by: currentUser.email,
+        createdAt: Date.now()
+      }).then(() => {
+        inp.value = "";
+        showToast("Aviso publicado a todos");
+      }).catch(() => showToast("Error al publicar"));
+    }
+
+    function renderIncidencias() {
+      if (currentRole !== "admin") return;
+      db.collection("incidencias").orderBy("createdAt", "desc").limit(10).get().then(snap => {
+        const box = document.getElementById("adminIncList");
+        box.textContent = "";
+        if (snap.empty) { box.appendChild(el("p", "", "Sin incidencias abiertas.")); return; }
+        snap.forEach(doc => {
+          const d = doc.data();
+          const row = el("div", "youth-item");
+          row.appendChild(el("span", "", `${d.text} (${d.time || ""})`));
+          const del = el("button", "btn btn-ok", "Resolver");
+          del.onclick = () => {
+            if (!confirm("¿Marcar incidencia como resuelta y eliminarla?")) return;
+            db.collection("incidencias").doc(doc.id).delete().then(() => renderIncidencias());
+          };
+          row.appendChild(del);
+          box.appendChild(row);
+        });
+      }).catch(() => {});
+    }
+
+    function addIncidencia() {
+      const inp = document.getElementById("newIncInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      const time = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+      db.collection("incidencias").add({
+        text,
+        time,
+        by: currentUser.email,
+        createdAt: Date.now()
+      }).then(() => {
+        inp.value = "";
+        renderIncidencias();
+        showToast("Incidencia registrada");
+      }).catch(() => showToast("Error al registrar"));
+    }
   </script>
 </body>
 </html>
