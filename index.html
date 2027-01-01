@@ -1182,6 +1182,45 @@
             const map = {};
             snap.forEach(doc => { map[doc.id] = doc.data(); });
             adminRecuentosCache = map;
+            const attEl = document.getElementById("adminHomeAttention");
+            const gridEl = document.getElementById("adminHomeGroupsGrid");
+            if (gridEl) {
+              gridEl.textContent = "";
+              ALL_GROUPS.forEach(g => {
+                const d = map[g.id];
+                const card = el("div", "");
+                card.style.padding = "10px";
+                card.style.borderRadius = "10px";
+                card.style.border = "1px solid var(--border)";
+                card.style.background = !d ? "var(--gold-soft)" : (d.status === "Todos presentes" ? "#E6F4EC" : "#FFF5F5");
+
+                const title = el("div", "", g.id.toUpperCase());
+                title.style.fontWeight = "700";
+                title.style.fontSize = "0.84rem";
+                const sub = el("div", "", g.label);
+                sub.style.fontSize = "0.7rem";
+                sub.style.color = "var(--muted)";
+
+                const st = el("div", "", !d ? "⏳ Pendiente" : `${d.status === "Todos presentes" ? "✅" : "⚠️"} ${d.present ?? "-"}/${d.expected ?? "-"}`);
+                st.style.fontSize = "0.78rem";
+                st.style.fontWeight = "600";
+                st.style.marginTop = "4px";
+
+                card.appendChild(title);
+                card.appendChild(sub);
+                card.appendChild(st);
+                gridEl.appendChild(card);
+              });
+            }
+            if (attEl) {
+              if (incidencias > 0) {
+                attEl.textContent = `⚠️ Atención: ${incidencias} grupo(s) con incidencia · ${pendientes} sin recuento.`;
+              } else if (pendientes > 0) {
+                attEl.textContent = `⏳ Faltan ${pendientes} de ${ALL_GROUPS.length} grupos por enviar recuento.`;
+              } else {
+                attEl.textContent = `✅ Todo al día: los ${ALL_GROUPS.length} grupos reportaron todos presentes.`;
+              }
+            }
 
             let pendientes = 0;
             let incidencias = 0;
