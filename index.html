@@ -226,7 +226,17 @@
           <button class="btn" onclick="copyWhatsAppSummary()">📝 Informe diario</button>
         </div>
       </div>
-
+      
+<div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="font-size:0.95rem;">👥 Estado operativo (6 grupos)</h3>
+          <button class="btn" onclick="renderPrivatePanel(); switchTab('panel');" style="padding:4px 10px; font-size:0.72rem;">Gestionar →</button>
+        </div>
+        <div id="adminHomeGroupsGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+          <p style="font-size:0.8rem; color:var(--muted);">Cargando grupos...</p>
+        </div>
+      </div>
+      
       <div class="card">
         <h3 style="font-size:0.95rem; margin-bottom:6px;">📅 Actividad actual / próxima</h3>
         <div style="font-size:0.92rem; font-weight:700;" id="adminHomeNowTitle">Cargando...</div>
