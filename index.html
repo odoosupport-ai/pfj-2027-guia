@@ -1212,15 +1212,7 @@
                 gridEl.appendChild(card);
               });
             }
-            if (attEl) {
-              if (incidencias > 0) {
-                attEl.textContent = `⚠️ Atención: ${incidencias} grupo(s) con incidencia · ${pendientes} sin recuento.`;
-              } else if (pendientes > 0) {
-                attEl.textContent = `⏳ Faltan ${pendientes} de ${ALL_GROUPS.length} grupos por enviar recuento.`;
-              } else {
-                attEl.textContent = `✅ Todo al día: los ${ALL_GROUPS.length} grupos reportaron todos presentes.`;
-              }
-            }
+            
 
             let pendientes = 0;
             let incidencias = 0;
@@ -1246,7 +1238,15 @@
               }
               box.appendChild(row);
             });
-
+if (attEl) {
+              if (incidencias > 0) {
+                attEl.textContent = `⚠️ Atención: ${incidencias} grupo(s) con incidencia · ${pendientes} sin recuento.`;
+              } else if (pendientes > 0) {
+                attEl.textContent = `⏳ Faltan ${pendientes} de ${ALL_GROUPS.length} grupos por enviar recuento.`;
+              } else {
+                attEl.textContent = `✅ Todo al día: los ${ALL_GROUPS.length} grupos reportaron todos presentes.`;
+              }
+            }
             const summary = el(
               "div",
               "tip-box",
