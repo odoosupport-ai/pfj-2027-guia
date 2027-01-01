@@ -1481,20 +1481,32 @@ if (attEl) {
         const card = document.getElementById("liveAnunciosCard");
         const list = document.getElementById("liveAnunciosList");
         const adminList = document.getElementById("adminAnunciosList");
+        const adminHomeCard = document.getElementById("adminHomeAnunciosCard");
+        const adminHomeList = document.getElementById("adminHomeAnunciosList");
+        const consHomeCard = document.getElementById("consHomeAnunciosCard");
+        const consHomeList = document.getElementById("consHomeAnunciosList");
+        if (adminHomeList) adminHomeList.textContent = "";
+        if (consHomeList) consHomeList.textContent = "";
         list.textContent = "";
         if (adminList) adminList.textContent = "";
 
         if (snap.empty) {
           card.style.display = "none";
+          if (adminHomeCard) adminHomeCard.style.display = "none";
+          if (consHomeCard) consHomeCard.style.display = "none";
           return;
         }
         card.style.display = "block";
+        if (adminHomeCard) adminHomeCard.style.display = "block";
+        if (consHomeCard) consHomeCard.style.display = "block";
         snap.forEach(doc => {
           const d = doc.data();
           const row = el("div", "youth-item");
           row.appendChild(el("span", "", d.text));
           row.appendChild(el("span", "badge badge-gold", d.time || ""));
           list.appendChild(row);
+          if (adminHomeList) adminHomeList.appendChild(row.cloneNode(true));
+          if (consHomeList) consHomeList.appendChild(row.cloneNode(true));
 
           if (adminList && currentRole === "admin") {
             const aRow = el("div", "youth-item");
