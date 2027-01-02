@@ -1631,7 +1631,14 @@ async function sendChat() {
   box.scrollTop = box.scrollHeight;
 }
 
-
+function goToAdminSection(sectionId) {
+      if (currentRole === "admin") renderPrivatePanel();
+      switchTab("panel");
+      setTimeout(() => {
+        const elTarget = document.getElementById(sectionId);
+        if (elTarget) elTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    }
     function switchTab(tab) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.getElementById("tab-" + tab).classList.add("active");
