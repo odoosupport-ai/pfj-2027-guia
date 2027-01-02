@@ -165,6 +165,22 @@
     .chat-msgs { flex: 1; overflow-y: auto; padding: 12px; background: var(--stone-bg); display: flex; flex-direction: column; gap: 8px; }
     .msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; font-size: 0.82rem; line-height: 1.45; }
     .msg-bot { background: var(--bg); border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .copy-btn {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 9px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.copy-btn:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
     .msg-user { background: var(--ink); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
     .chat-quick { display: flex; gap: 5px; overflow-x: auto; padding: 6px 10px; background: var(--bg); border-top: 1px solid var(--stone); scrollbar-width: none; }
     .chat-chip { flex: 0 0 auto; font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--gold-soft); color: var(--gold-dark); cursor: pointer; font-weight: 600; }
@@ -1503,6 +1519,18 @@ async function sendChat() {
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     loadingMsg.innerHTML = formatBotText(data.answer || offlineFallback);
+    const plainAnswer = data.answer || offlineFallback;
+const copyBtn = document.createElement("button");
+copyBtn.className = "copy-btn";
+copyBtn.textContent = "📋 Copiar";
+copyBtn.onclick = () => {
+  navigator.clipboard.writeText(plainAnswer).then(() => {
+    copyBtn.textContent = "✅ ¡Copiado!";
+    setTimeout(() => { copyBtn.textContent = "📋 Copiar"; }, 1800);
+  });
+};
+loadingMsg.appendChild(document.createElement("br"));
+loadingMsg.appendChild(copyBtn);
   } catch (err) {
     loadingMsg.textContent = "📡 Sin señal con la IA. Respuesta offline:\n\n" + offlineFallback;
   }
