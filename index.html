@@ -1381,9 +1381,10 @@ if (attEl) {
       const groups = ["c7g1h", "c7g2h", "c7g1m", "c8g1h", "c8g2h", "c8g1m"];
       const recLines = groups.map(g => {
         const rec = adminRecuentosCache[g];
-        if (!rec) return `• ${g.toUpperCase()}: ⏳ Pendiente`;
+        const name = getUserName(g);
+        if (!rec) return `• ${name} (${g.toUpperCase()}): ⏳ Pendiente`;
         const ico = rec.status === "Todos presentes" ? "✅" : "⚠️";
-        return `• ${g.toUpperCase()}: ${ico} ${rec.present ?? "-"}/${rec.expected ?? "-"} (${rec.time || ""})`;
+        return `• ${name} (${g.toUpperCase()}): ${ico} ${rec.present ?? "-"}/${rec.expected ?? "-"} (${rec.time || ""})`;
       }).join("\n");
 
       const msg = `*PFJ Santa Fe 1 · Cías. 7 y 8 — ${dayText}*\n\n` +
