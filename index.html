@@ -406,23 +406,24 @@
             <button class="btn btn-primary" onclick="saveAdminNotes()">Guardar en nube</button>
             <button class="btn btn-gold" onclick="copyWhatsAppSummary()">Copiar WhatsApp</button>
           </div>
-          <div class="card">
+          </div>
+          <div class="card" id="sec-admin-anuncios">
           <h3 style="font-size:1rem; margin-bottom:6px;">📢 Publicar aviso a consejeros</h3>
           <input type="text" id="newAnuncioInput" placeholder="Ej: Cambio de sala para Estudio del Evangelio..." />
           <button class="btn btn-primary" onclick="publishAnuncio()">Publicar aviso</button>
           <div id="adminAnunciosList" style="margin-top:10px;"></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="sec-admin-incidencias">
           <h3 style="font-size:1rem; margin-bottom:6px;">🛠️ Registro privado de incidencias</h3>
           <p style="font-size:0.76rem; color:var(--muted); margin-bottom:6px;">Solo visible para coordinación. Evitar datos médicos o sensibles.</p>
           <input type="text" id="newIncInput" placeholder="Ej: C7G1H · Falta llave habitación 14..." />
           <button class="btn btn-danger" onclick="addIncidencia()">Registrar incidencia</button>
           <div id="adminIncList" style="margin-top:10px;"></div>
         </div>
-        </div>
 
-        <div class="card">
+
+        <div class="card" id="sec-admin-tareas">
           <h3 style="font-size:1rem; margin-bottom:6px;">📌 Asignar tareas por grupo</h3>
           <select id="assignGroupSelect" onchange="renderAdminTasks()">
             <option value="c7g1h">Cía. 7 · G1 Hombres (c7g1h)</option>
@@ -439,7 +440,7 @@
           <div id="adminTasksList" style="margin-top:10px;"></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="sec-admin-recuentos">
           <h3 style="font-size:1rem; margin-bottom:6px;">📋 Estado de Recuentos (en vivo)</h3>
           <div id="adminRecuentosList"><p style="font-size:0.82rem; color:var(--muted);">Esperando reportes...</p></div>
         </div>
