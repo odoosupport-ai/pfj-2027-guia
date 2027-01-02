@@ -1456,7 +1456,17 @@ if (attEl) {
     function toggleChat() { document.getElementById("chatDrawer").classList.toggle("open"); }
     function quickAsk(t) { document.getElementById("chatInput").value = t; sendChat(); }
    const PFJ_ASSISTANT_URL = "https://asistente-pfj-sf1.leonel-carrera-ban.workers.dev";
-
+function formatBotText(raw) {
+  const safe = raw
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return safe
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/\n\* /g, "<br>• ")
+    .replace(/\n/g, "<br>");
+}
 async function sendChat() {
   const inp = document.getElementById("chatInput");
   const text = inp.value.trim();
@@ -1492,7 +1502,7 @@ async function sendChat() {
 
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
-    loadingMsg.textContent = data.answer || offlineFallback;
+    loadingMsg.innerHTML = formatBotText(data.answer || offlineFallback);
   } catch (err) {
     loadingMsg.textContent = "📡 Sin señal con la IA. Respuesta offline:\n\n" + offlineFallback;
   }
