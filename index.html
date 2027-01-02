@@ -1474,43 +1474,161 @@ if (attEl) {
       }).catch(() => showToast("Error al agregar joven"));
     }
 
-    // MINI-CHAT (100% textContent seguro)
-    function toggleChat() { document.getElementById("chatDrawer").classList.toggle("open"); }
-    function quickAsk(t) { document.getElementById("chatInput").value = t; sendChat(); }
-   const PFJ_ASSISTANT_URL = "https://asistente-pfj-sf1.leonel-carrera-ban.workers.dev";
+    
+// MINI-CHAT CON CONTEXTO CONVERSACIONAL
+
+const PFJ_ASSISTANT_URL =
+  "https://asistente-pfj-sf1.leonel-carrera-ban.workers.dev";
+
+// Historial temporal: no se guarda en Firestore ni localStorage.
+let chatHistory = [];
+
+function toggleChat() {
+  document.getElementById("chatDrawer").classList.toggle("open");
+}
+
+function newChat() {
+  chatHistory = [];
+
+  const box = document.getElementById("chatMsgs");
+  box.textContent = "";
+
+  box.appendChild(
+    el(
+      "div",
+      "msg msg-bot",
+      "¡Hola! Soy el Asistente PFJ. ¿En qué puedo ayudarte?"
+    )
+  );
+
+  document.getElementById("chatInput").value = "";
+  showToast("Nueva conversación iniciada");
+}
+
+function quickAsk(t) {
+  document.getElementById("chatInput").value = t;
+  sendChat();
+}
+
 function formatBotText(raw) {
-  const safe = raw
+  const safe = String(raw || "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
+
   return safe
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
     .replace(/\n\* /g, "<br>• ")
     .replace(/\n/g, "<br>");
 }
+
 async function sendChat() {
   const inp = document.getElementById("chatInput");
-  const text = inp.value.trim();
-  if (!text) return;
+  const question = inp.value.trim();
+
+  if (!question) return;
 
   const box = document.getElementById("chatMsgs");
-  box.appendChild(el("div", "msg msg-user", text));
+
+  box.appendChild(el("div", "msg msg-user", question));
   inp.value = "";
 
-  const loadingMsg = el("div", "msg msg-bot", "⏳ Consultando manuales y horarios PFJ...");
+  const loadingMsg = el(
+    "div",
+    "msg msg-bot",
+    "⏳ Consultando manuales y horarios PFJ..."
+  );
+
   box.appendChild(loadingMsg);
   box.scrollTop = box.scrollHeight;
 
-  const low = text.toLowerCase();
-  const hit = CHAT_KB.find(it => it.k.some(kw => low.includes(kw)));
-  const offlineFallback = hit ? hit.r : "Probá con: estandarte, estudio, baile, llaves.";
+  const low = question.toLowerCase();
+  const hit = CHAT_KB.find(it =>
+    it.k.some(kw => low.includes(kw))
+  );
+
+  const offlineFallback = hit
+    ? hit.r
+    : "Probá con: estandarte, estudio, baile, llaves.";
 
   if (!navigator.onLine) {
-    loadingMsg.textContent = "📡 Sin conexión. Respuesta offline:\n\n" + offlineFallback;
+    loadingMsg.textContent =
+      "📡 Sin conexión. Respuesta offline:\n\n" + offlineFallback;
     box.scrollTop = box.scrollHeight;
     return;
   }
+
+  try {
+    const roleLabel =
+      currentRole === "admin"
+        ? "coordinador auxiliar"
+        : "consejero";
+
+    const groupLabel =
+      currentGroup || "general";
+
+    // Enviamos los mensajes anteriores.
+    // El Worker recibe como máximo 8 mensajes.
+    const previousHistory = chatHistory.slice(-8);
+
+    const res = await fetch(PFJ_ASSISTANT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question,
+        role: roleLabel,
+        group: groupLabel,
+        history: previousHistory
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error("HTTP " + res.status);
+    }
+
+    const data = await res.json();
+    const answer = data.answer || offlineFallback;
+
+    // Guardamos el intercambio únicamente si la IA respondió.
+    chatHistory.push(
+      { role: "user", text: question },
+      { role: "model", text: answer }
+    );
+
+    // Conservamos los últimos 8 mensajes: 4 intercambios.
+    chatHistory = chatHistory.slice(-8);
+
+    loadingMsg.innerHTML = formatBotText(answer);
+
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "copy-btn";
+    copyBtn.textContent = "📋 Copiar";
+
+    copyBtn.onclick = () => {
+      navigator.clipboard.writeText(answer).then(() => {
+        copyBtn.textContent = "✅ ¡Copiado!";
+
+        setTimeout(() => {
+          copyBtn.textContent = "📋 Copiar";
+        }, 1800);
+      });
+    };
+
+    loadingMsg.appendChild(document.createElement("br"));
+    loadingMsg.appendChild(copyBtn);
+
+  } catch (err) {
+    loadingMsg.textContent =
+      "📡 No pude conectar con el asistente. " +
+      "Respuesta offline:\n\n" + offlineFallback;
+  }
+
+  box.scrollTop = box.scrollHeight;
+}
+
 
   try {
     const roleLabel = typeof currentRole !== "undefined" && currentRole === "admin" ? "coordinador auxiliar" : "consejero";
