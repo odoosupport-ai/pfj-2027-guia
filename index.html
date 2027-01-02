@@ -1630,38 +1630,6 @@ async function sendChat() {
 }
 
 
-  try {
-    const roleLabel = typeof currentRole !== "undefined" && currentRole === "admin" ? "coordinador auxiliar" : "consejero";
-    const groupLabel = typeof currentGroup !== "undefined" && currentGroup ? currentGroup : "general";
-
-    const res = await fetch(PFJ_ASSISTANT_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: text, role: roleLabel, group: groupLabel })
-    });
-
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const data = await res.json();
-    loadingMsg.innerHTML = formatBotText(data.answer || offlineFallback);
-    const plainAnswer = data.answer || offlineFallback;
-const copyBtn = document.createElement("button");
-copyBtn.className = "copy-btn";
-copyBtn.textContent = "📋 Copiar";
-copyBtn.onclick = () => {
-  navigator.clipboard.writeText(plainAnswer).then(() => {
-    copyBtn.textContent = "✅ ¡Copiado!";
-    setTimeout(() => { copyBtn.textContent = "📋 Copiar"; }, 1800);
-  });
-};
-loadingMsg.appendChild(document.createElement("br"));
-loadingMsg.appendChild(copyBtn);
-  } catch (err) {
-    loadingMsg.textContent = "📡 Sin señal con la IA. Respuesta offline:\n\n" + offlineFallback;
-  }
-
-  box.scrollTop = box.scrollHeight;
-}
-
     function switchTab(tab) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
       document.getElementById("tab-" + tab).classList.add("active");
