@@ -584,6 +584,17 @@
     let currentGroup = null;
     let currentCompany = "7 y 8";
     let unsubRecuentos = null;
+    const USER_NAMES = {
+      auxh: "Leonel Carrera",
+      auxm: "Ludmila Morrizon",
+      c7g1h: "Yerko Norris",
+      c7g2h: "Franco Díaz",
+      c7g1m: "Irina Leiva",
+      c8g1h: "Nahuel Alfonso",
+      c8g2h: "Adán Ferrari",
+      c8g1m: "Emma Leonello"
+    };
+    const getUserName = (id) => USER_NAMES[id] || (id ? id.toUpperCase() : "Invitado");
 
     function el(tag, cls, text) {
       const n = document.createElement(tag);
@@ -690,10 +701,11 @@
 
       if (currentUser) {
         btn.classList.add("active");
-        btn.textContent = currentRole === "admin" ? "Admin" : currentGroup.toUpperCase();
+       const uid = currentUser.email.split("@")[0].toLowerCase();
+        btn.textContent = getUserName(uid);
         if (currentRole === "counselor") {
           document.getElementById("consHomeGroupBadge").textContent = `COMPAÑÍA ${currentCompany} · ${currentGroup.toUpperCase()}`;
-          document.getElementById("consHomeTitle").textContent = `Mi compañía (${currentGroup.toUpperCase()})`;
+          document.getElementById("consHomeTitle").textContent = `¡Hola, ${getUserName(currentGroup)}!`;
         }
       } else {
         btn.classList.remove("active");
