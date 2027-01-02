@@ -620,14 +620,15 @@
         }
         setSyncBadge(true, "Sesión segura");
         updateUIForRole();
+        listenAnuncios();
         renderChecklist();
         if (document.getElementById("tab-panel").classList.contains("active")) renderPrivatePanel();
       } else {
         currentRole = null; currentGroup = null; currentCompany = "7 y 8";
         if (unsubRecuentos) { unsubRecuentos(); unsubRecuentos = null; }
+        if (unsubAnuncios) { unsubAnuncios(); unsubAnuncios = null; }
         setSyncBadge(false, "Sin sesión");
         updateUIForRole();
-        listenAnuncios();
         renderChecklist();
       }
     });
