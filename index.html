@@ -1455,15 +1455,50 @@ if (attEl) {
     // MINI-CHAT (100% textContent seguro)
     function toggleChat() { document.getElementById("chatDrawer").classList.toggle("open"); }
     function quickAsk(t) { document.getElementById("chatInput").value = t; sendChat(); }
-    function sendChat() {
-      const inp = document.getElementById("chatInput"), text = inp.value.trim(); if (!text) return;
-      const box = document.getElementById("chatMsgs");
-      box.appendChild(el("div", "msg msg-user", text)); inp.value = "";
-      const low = text.toLowerCase();
-      const hit = CHAT_KB.find(it => it.k.some(kw => low.includes(kw)));
-      box.appendChild(el("div", "msg msg-bot", hit ? hit.r : "Probá con: estandarte, estudio, baile, llaves."));
-      box.scrollTop = box.scrollHeight;
-    }
+   const PFJ_ASSISTANT_URL = "https://asistente-pfj-sf1.leonel-carrera-ban.workers.dev";
+
+async function sendChat() {
+  const inp = document.getElementById("chatInput");
+  const text = inp.value.trim();
+  if (!text) return;
+
+  const box = document.getElementById("chatMsgs");
+  box.appendChild(el("div", "msg msg-user", text));
+  inp.value = "";
+
+  const loadingMsg = el("div", "msg msg-bot", "⏳ Consultando manuales y horarios PFJ...");
+  box.appendChild(loadingMsg);
+  box.scrollTop = box.scrollHeight;
+
+  const low = text.toLowerCase();
+  const hit = CHAT_KB.find(it => it.k.some(kw => low.includes(kw)));
+  const offlineFallback = hit ? hit.r : "Probá con: estandarte, estudio, baile, llaves.";
+
+  if (!navigator.onLine) {
+    loadingMsg.textContent = "📡 Sin conexión. Respuesta offline:\n\n" + offlineFallback;
+    box.scrollTop = box.scrollHeight;
+    return;
+  }
+
+  try {
+    const roleLabel = typeof currentRole !== "undefined" && currentRole === "admin" ? "coordinador auxiliar" : "consejero";
+    const groupLabel = typeof currentGroup !== "undefined" && currentGroup ? currentGroup : "general";
+
+    const res = await fetch(PFJ_ASSISTANT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: text, role: roleLabel, group: groupLabel })
+    });
+
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    loadingMsg.textContent = data.answer || offlineFallback;
+  } catch (err) {
+    loadingMsg.textContent = "📡 Sin señal con la IA. Respuesta offline:\n\n" + offlineFallback;
+  }
+
+  box.scrollTop = box.scrollHeight;
+}
 
     function switchTab(tab) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
