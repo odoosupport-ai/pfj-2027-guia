@@ -494,9 +494,15 @@
   <button class="chat-fab" onclick="toggleChat()">💬 Ayuda PFJ</button>
   <div class="chat-drawer" id="chatDrawer">
     <div class="chat-head">
-      <span>🤖 Asistente PFJ — Regocíjate en Cristo</span>
-      <button onclick="toggleChat()">✕</button>
-    </div>
+  <span>🤖 Asistente PFJ</span>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button onclick="newChat()" title="Nueva conversación"
+      style="font-size:0.75rem; white-space:nowrap;">
+      ↻ Nueva
+    </button>
+    <button onclick="toggleChat()" aria-label="Cerrar asistente">✕</button>
+  </div>
+</div>
     <div class="chat-msgs" id="chatMsgs">
       <div class="msg msg-bot">Pregúntame sobre estandartes, Estudio del Evangelio, baile, llaves, celulares o recuento.</div>
     </div>
